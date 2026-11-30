@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "fb779536a472103feca2b93869523319",
+    "content-hash": "9690f969797db0481408c9c2c1d38209",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -1621,16 +1621,16 @@
         },
         {
             "name": "foxws/laravel-podman",
-            "version": "8.0.0",
+            "version": "8.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/foxws/laravel-podman.git",
-                "reference": "c2bbfa581871dea6a16ef48f985dc67ad0900928"
+                "reference": "69659eac800156c29426f0f7000ca14a5a9105e7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/foxws/laravel-podman/zipball/c2bbfa581871dea6a16ef48f985dc67ad0900928",
-                "reference": "c2bbfa581871dea6a16ef48f985dc67ad0900928",
+                "url": "https://api.github.com/repos/foxws/laravel-podman/zipball/69659eac800156c29426f0f7000ca14a5a9105e7",
+                "reference": "69659eac800156c29426f0f7000ca14a5a9105e7",
                 "shasum": ""
             },
             "require": {
@@ -1694,7 +1694,7 @@
             ],
             "support": {
                 "issues": "https://github.com/foxws/laravel-podman/issues",
-                "source": "https://github.com/foxws/laravel-podman/tree/8.0.0"
+                "source": "https://github.com/foxws/laravel-podman/tree/8.1.0"
             },
             "funding": [
                 {
@@ -1702,8 +1702,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-30T15:18:46+00:00",
-            "published-time": "2026-11-30T15:20:04+00:00"
+            "time": "2026-11-30T17:22:45+00:00",
+            "published-time": "2026-11-30T17:39:54+00:00"
         },
         {
             "name": "foxws/laravel-pwa",

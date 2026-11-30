@@ -21,7 +21,7 @@
         "foxws/laravel-essentials": "^3.3.0",
         "foxws/laravel-media": "^0.7.1",
         "foxws/laravel-modelcache": "^3.0",
-        "foxws/laravel-podman": "^8.0",
+        "foxws/laravel-podman": "^8.1",
         "foxws/laravel-pwa": "^3.0",
         "foxws/laravel-relatable": "^3.0",
         "foxws/laravel-scout-builder": "^2.1",
