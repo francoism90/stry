@@ -67,7 +67,9 @@ pnpm install
 
 ### Another checkout folder
 
-If your checkout isn't in `~/projects/stry`, give `stry-dev.build` and `stry-dev-source.volume` a drop-in with its path, instead of editing the files: an update, with Pods or `podman quadlet install --replace`, replaces those files, but keeps your drop-ins. Use absolute paths, as `podman build` looks for a relative `File=` in the service's own directory. For a checkout in `~/code/stry`, create `~/.config/containers/systemd/stry-dev.build.d/path.conf`:
+In Pods, enter the checkout's folder when installing the development source, or use **Move** on the Folders card of the application page later: Pods writes the drop-ins below, for `stry-dev-source` and `stry-dev.build`, and removes and recreates the volume when it moves it. The library volumes (`stry-dev-videos`, `stry-dev-import` and `stry-dev-exports`) are in `storage/app/library/*` of the checkout by default, so give them the new checkout's folders too, or your real library.
+
+By hand, if your checkout isn't in `~/projects/stry`, give `stry-dev.build` and `stry-dev-source.volume` a drop-in with its path, instead of editing the files: an update, with Pods or `podman quadlet install --replace`, replaces those files, but keeps your drop-ins. Use absolute paths, as `podman build` looks for a relative `File=` in the service's own directory. For a checkout in `~/code/stry`, create `~/.config/containers/systemd/stry-dev.build.d/folder.local.conf`:
 
 ```ini
 [Build]
@@ -76,14 +78,14 @@ File=%h/code/stry/containers/runtimes/development/Containerfile
 IgnoreFile=%h/code/stry/containers/runtimes/development/dockerignore
 ```
 
-and `~/.config/containers/systemd/stry-dev-source.volume.d/path.conf`:
+and `~/.config/containers/systemd/stry-dev-source.volume.d/folder.local.conf`:
 
 ```ini
 [Volume]
 Device=%h/code/stry
 ```
 
-Then run `systemctl --user daemon-reload`. The `stry-dev-source` volume is created once, so if you move your checkout later, stop `stry-dev` and remove it (`podman volume rm stry-dev-source`) before you start it again. Removing it never deletes your checkout.
+Then run `systemctl --user daemon-reload`. The `stry-dev-source` volume is created once, so if you move your checkout later, stop `stry-dev` and remove it (`podman volume rm stry-dev-source`) before you start it again. Removing it never deletes your checkout. Give `stry-dev-videos`, `stry-dev-import` and `stry-dev-exports` a drop-in with their folders too, as in [Another library folder](podman.md#another-library-folder).
 
 ### Admin account
 

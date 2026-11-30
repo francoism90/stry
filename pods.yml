@@ -12,7 +12,7 @@ sources:
     description: The published image from ghcr.io/francoism90/stry
   development:
     path: containers/quadlets/development
-    description: Builds and runs a checkout in ~/projects/stry on the host, as stry-dev
+    description: Builds and runs your checkout of stry on the host (~/projects/stry unless you change it), as stry-dev
 
 secrets:
   stry-env:
@@ -42,6 +42,21 @@ secrets:
     description: RustFS secret key
     from: stry-env
     key: AWS_SECRET_ACCESS_KEY
+
+# The folders of your library on the host. Pods asks for them when installing,
+# /srv/library/* unless you change them, and writes a drop-in with Device= for
+# another folder. Create them first, and label them on SELinux hosts (see
+# docs/podman.md). The application page in Pods can move them later.
+volumes:
+  stry-videos:
+    label: Videos
+    description: Your video library, mounted as /media
+  stry-import:
+    label: Import
+    description: Files waiting to be imported, mounted as /import
+  stry-exports:
+    label: Exports
+    description: Exported files, mounted as /exports
 
 # Steps the application page in Pods offers once the units are up. Each one
 # runs in the container of a Quadlet, and is safe to run again.

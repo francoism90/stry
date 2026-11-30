@@ -60,16 +60,16 @@ Then point your reverse proxy at that port. A few services need to be reachable 
 The units don't hard-code anything about your host:
 
 - **Your user.** The app containers run as your own user through `UserNS=keep-id`, with `%U` and `%G` (systemd's specifiers for your user and group ID) wherever an ID is needed.
-- **Your library.** `/media`, `/import` and `/exports` are the `stry-videos`, `stry-import` and `stry-exports` volumes. Each one is a folder on the host: `/srv/library/videos`, `/srv/library/import` and `/srv/library/exports` in production, which you create once (see below), and `storage/app/library/*` in your checkout in development, which the volumes create themselves. To use another folder, give its volume a drop-in (see [Another library folder](#another-library-folder)).
+- **Your library.** `/media`, `/import` and `/exports` are the `stry-videos`, `stry-import` and `stry-exports` volumes. Each one is a folder on the host: `/srv/library/videos`, `/srv/library/import` and `/srv/library/exports` in production, which you create once (see below), and `storage/app/library/*` in your checkout in development, which Git keeps there. To use another folder, give its volume a drop-in (see [Another library folder](#another-library-folder)).
 - **Your secrets.** Passwords and the `.env` file are Podman secrets, which the units read with `Secret=`.
 
 ## Install
 
 ### With Pods
 
-In [Pods](https://github.com/foxws/pods), add an application from Git with the repository `https://github.com/francoism90/stry.git` and `main` or a release tag. Pods reads stry's `pods.yml` and offers its two sources: choose **production** (or **development**, which needs a checkout in `~/projects/stry` on the host).
+In [Pods](https://github.com/foxws/pods), add an application from Git with the repository `https://github.com/francoism90/stry.git` and `main` or a release tag. Pods reads stry's `pods.yml` and offers its two sources: choose **production** (or **development**, which needs a checkout of stry on the host).
 
-Pods then shows the units and asks for the secrets they use. Paste your `.env` file as `stry-env`: Pods fills the database, Typesense and RustFS secrets in from its `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `TYPESENSE_API_KEY`, `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`, so the app and the services use the same values. It creates the secrets, then installs and starts the units.
+Pods then shows the units, asks where your library is (`/srv/library/videos`, `/srv/library/import` and `/srv/library/exports` unless you change them, see [Another library folder](#another-library-folder)) and asks for the secrets they use. Paste your `.env` file as `stry-env`: Pods fills the database, Typesense and RustFS secrets in from its `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `TYPESENSE_API_KEY`, `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`, so the app and the services use the same values. It creates the secrets, then installs and starts the units.
 
 `pods.yml` only tells Pods how to offer stry; the units are the same ones you'd install by hand.
 
@@ -175,7 +175,9 @@ The app, Horizon and the scheduler share these mounts:
 
 ### Another library folder
 
-To keep your library somewhere other than `/srv/library`, give `stry-videos`, `stry-import` and `stry-exports` a drop-in that sets their `Device=`, instead of editing the `.volume` files: an update, with Pods or `podman quadlet install --replace`, replaces those files, but keeps your drop-ins. For example, `~/.config/containers/systemd/stry-videos.volume.d/path.conf`:
+In Pods, enter the folders when installing, or use **Move** on the Folders card of the application page later: Pods writes the drop-ins below for you, and removes and recreates the volume when it moves one.
+
+By hand, to keep your library somewhere other than `/srv/library`, give `stry-videos`, `stry-import` and `stry-exports` a drop-in that sets their `Device=`, instead of editing the `.volume` files: an update, with Pods or `podman quadlet install --replace`, replaces those files, but keeps your drop-ins. For example, `~/.config/containers/systemd/stry-videos.volume.d/folder.local.conf`:
 
 ```ini
 [Volume]
