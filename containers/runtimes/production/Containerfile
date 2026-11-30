@@ -8,14 +8,20 @@
 ARG PHP_VERSION=8.5
 ARG NODE_VERSION=26
 
-# FFmpeg release branch of the BtbN builds. Pass --build-arg
-# FFMPEG_VERSION=... for another one.
+# FFmpeg build from BtbN's dated releases. Their "latest" release only keeps
+# the newest minor of each branch, so a version pinned there disappears;
+# month-end releases are kept for years. For another one, pass all three:
+# the release tag, the build in its file names, and the release branch.
+ARG FFMPEG_RELEASE=autobuild-2026-10-31-12-59
+ARG FFMPEG_BUILD=n9.0.2-39-g7adfbe40dc
 ARG FFMPEG_VERSION=9.0
 
 FROM docker.io/library/node:${NODE_VERSION}-trixie-slim AS node
 
 FROM docker.io/rust:latest AS builder
 
+ARG FFMPEG_RELEASE
+ARG FFMPEG_BUILD
 ARG FFMPEG_VERSION
 
 WORKDIR /tmp
@@ -27,7 +33,7 @@ RUN arch="$(uname -m)" && case "$arch" in \
       aarch64) ARCH="linuxarm64" ;; \
       *) echo "Unsupported architecture: $arch"; exit 1 ;; \
     esac \
-    && FFMPEG_URL="https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n${FFMPEG_VERSION}-latest-${ARCH}-gpl-shared-${FFMPEG_VERSION}.tar.xz" \
+    && FFMPEG_URL="https://github.com/BtbN/FFmpeg-Builds/releases/download/${FFMPEG_RELEASE}/ffmpeg-${FFMPEG_BUILD}-${ARCH}-gpl-shared-${FFMPEG_VERSION}.tar.xz" \
     && mkdir -p /opt/ffmpeg \
     && curl -fsSL "${FFMPEG_URL}" | tar -xJ --no-same-owner --strip-components=1 -C /opt/ffmpeg --wildcards '*/bin/ffmpeg' '*/bin/ffprobe' '*/lib/*.so.*' \
     && chmod +x /opt/ffmpeg/bin/ffmpeg /opt/ffmpeg/bin/ffprobe
