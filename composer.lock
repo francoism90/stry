@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7fb18ae98f4610fadc0daa229dd5cdcc",
+    "content-hash": "ea6f99ad2e471c60e4e6403ac9fbf6a8",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -1618,6 +1618,92 @@
             ],
             "time": "2026-11-23T08:13:52+00:00",
             "published-time": "2026-11-23T08:22:12+00:00"
+        },
+        {
+            "name": "foxws/laravel-podman",
+            "version": "8.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/foxws/laravel-podman.git",
+                "reference": "c2bbfa581871dea6a16ef48f985dc67ad0900928"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/foxws/laravel-podman/zipball/c2bbfa581871dea6a16ef48f985dc67ad0900928",
+                "reference": "c2bbfa581871dea6a16ef48f985dc67ad0900928",
+                "shasum": ""
+            },
+            "require": {
+                "composer-runtime-api": "^2.0",
+                "illuminate/console": "^13.0",
+                "illuminate/contracts": "^13.0",
+                "illuminate/filesystem": "^13.0",
+                "illuminate/process": "^13.0",
+                "illuminate/support": "^13.0",
+                "php": "^8.5",
+                "spatie/laravel-package-tools": "^1.16",
+                "symfony/console": "^6.0|^7.0|^8.0"
+            },
+            "require-dev": {
+                "larastan/larastan": "^3.0",
+                "laravel/pint": "^1.14",
+                "nunomaduro/collision": "^8.8",
+                "orchestra/testbench": "^11.0",
+                "pestphp/pest": "^5.0",
+                "pestphp/pest-plugin-arch": "^5.0",
+                "pestphp/pest-plugin-laravel": "^5.0",
+                "phpstan/extension-installer": "^1.4",
+                "phpstan/phpstan-deprecation-rules": "^2.0",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "spatie/laravel-ray": "^1.35"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Foxws\\Podman\\PodmanServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Foxws\\Podman\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "francoism90",
+                    "email": "francoism90@users.noreply.github.com",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Podman Quadlet support to your Laravel application",
+            "homepage": "https://github.com/foxws/laravel-podman",
+            "keywords": [
+                "foxws",
+                "laravel",
+                "laravel-podman",
+                "podman",
+                "podman-quadlet",
+                "podman-quadlets",
+                "systemd"
+            ],
+            "support": {
+                "issues": "https://github.com/foxws/laravel-podman/issues",
+                "source": "https://github.com/foxws/laravel-podman/tree/8.0.0"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/Foxws",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-11-30T15:18:46+00:00",
+            "published-time": "2026-11-30T15:20:04+00:00"
         },
         {
             "name": "foxws/laravel-pwa",

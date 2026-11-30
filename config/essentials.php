@@ -58,7 +58,7 @@ return [
     |
     | Whose X-Forwarded-For, -Port and -Proto headers stry believes: addresses
     | or networks, separated by commas. The Pods proxy reaches it from a
-    | private address, through Podman's network or the on-demand socket.
+    | private address, through Podman's network.
     | X-Forwarded-Host is never trusted.
     |
     */

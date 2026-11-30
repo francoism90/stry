@@ -101,32 +101,25 @@ lpod stry artisan app:install
 
 See [Production Setup](production.md) for the full walkthrough. Once the units are installed, the checkout isn't needed on the server anymore.
 
-## On-demand services
+## Pausing Horizon when quiet
 
-The app can start on its first request and stop after 10 minutes without traffic, so it and the services it needs only use memory while someone uses **stry**. This is optional. [lpod](https://github.com/foxws/lpod) writes the units from the settings in the `ondemand:` section of `pods.yml`:
+[Pods](https://github.com/foxws/pods) can pause Horizon while nobody visits **stry**, and start it again on the next visit. This is optional, and only Horizon pauses: the app, the scheduler, the database and the other services keep running, so scheduled tasks run on time.
 
-- a socket on port 8000 that starts the app on the first request, and a proxy that forwards to it on `127.0.0.1:18000` and exits after 10 minutes without connections;
-- an idle check that stops Horizon once the app sleeps and `php artisan app:idle` finds no work left, so the database and cache can sleep too;
-- a timer that starts the scheduler only in the minutes a task is due, as a `schedule:run`.
+The settings are in the `suspend:` section of `pods.yml`. Turn it on from stry's application page in Pods (**Pause background work when quiet**), which suggests them:
 
-Turn it on for an installed `production` or `development` app:
+- Horizon pauses after 10 minutes without a visit through the Pods proxy. Health checks such as `/up` and uptime monitors don't count as visits.
+- Before pausing, Pods runs [laravel-podman](https://github.com/foxws/laravel-podman)'s `php artisan podman:idle` in the Horizon container. It keeps Horizon running while jobs are waiting, running or delayed, another client has a query or transaction open, or Scout is indexing. In production, the command runs through `gosu docker`, since the image starts as root and its entrypoint only then drops to the `docker` user.
+- A visit to stry, or to any of its routes, starts Horizon again within seconds.
+
+Run the idle check yourself to see what keeps Horizon busy:
 
 ```bash
-lpod stry ondemand enable --json \
-    --port 8000 --app-port 8000 --idle-timeout 10min \
-    --worker stry-horizon \
-    --idle-container stry-horizon --idle-user docker \
-    --idle-command "php -d variables_order=EGPCS /app/artisan app:idle" \
-    --schedule stry-schedule --schedule-at "*:00" --schedule-at 01:00 --schedule-at 02:00 \
-    --schedule-env "APP_COMMAND=php -d variables_order=EGPCS /app/artisan schedule:run" \
-    --schedule-env APP_OPTIMIZE=false
+lpod container systemd-stry-horizon exec --user docker --json -- php artisan podman:idle | jq -r .stdout
 ```
 
-Pick another `--port` when 8000 is taken on the host. Your proxy then sends stry's hostname to that port on the host, not to the `stry` container. The Pods proxy does that by itself: while stry is on demand, lpod sends its main route to `host.containers.internal:PORT`. The socket must listen on an address the proxy container reaches, so don't pass `--listen 127.0.0.1` then. `lpod stry ondemand status --json` shows the settings and whether the app is awake, and `lpod stry ondemand disable --json` turns it off again and starts the app.
+In development, only visits through the Pods proxy count: Vite's hot reload talks to its own container. Pick a longer quiet time, such as `60min`, or leave it off on a development machine.
 
-A sleeping app skips nothing on the schedule: the scheduler timer still starts the database and cache for the minutes a task is due. Keep `schedule.at` in `pods.yml` (and `--schedule-at`) in sync when you change the schedule, then run `enable` again. The first request after a sleep waits for every service to start.
-
-In development, only page loads count as traffic: Vite's hot reload talks to its own container, so the app falls asleep while you edit. Pass a longer `--idle-timeout`, such as `60min`, or leave on-demand off on a development machine.
+**Coming from on-demand:** Pods 2.0 moves an app that was on demand to suspend by itself (`pods:sync`), with its workers, idle timeout and idle check. stry's idle check runs as `docker`, so Pods leaves it out: add the idle command from `pods.yml` on the application page afterwards.
 
 ## Day to day
 
@@ -164,7 +157,7 @@ The app, Horizon and the scheduler share these mounts:
 | `/data`    | `stry-data` volume            | App data                                                                   |
 | `/cache`   | `stry-cache` volume           | Packaged stream segments, and media temporary files in `/cache/temp/media` |
 
-**Ownership.** The containers run as root only long enough for the entrypoint to switch to the `docker` user (your `PUID`/`PGID`). With `UserNS=keep-id`, your host user and the container user have the same ID, so files line up on both sides. Don't add Podman's `U` option to these mounts: it hands the volume to the image's user, which is root, on every start. With [on-demand services](#on-demand-services) that's every time the app wakes up, and a root-owned `/cache/temp` breaks streaming (see [Troubleshooting](#troubleshooting)). On each start, the entrypoint gives `/config`, `/data`, `/cache`, `/cache/temp` and `/cache/temp/media` back to the `docker` user if something else owns them.
+**Ownership.** The containers run as root only long enough for the entrypoint to switch to the `docker` user (your `PUID`/`PGID`). With `UserNS=keep-id`, your host user and the container user have the same ID, so files line up on both sides. Don't add Podman's `U` option to these mounts: it hands the volume to the image's user, which is root, on every start, and a root-owned `/cache/temp` breaks streaming (see [Troubleshooting](#troubleshooting)). On each start, the entrypoint gives `/config`, `/data`, `/cache`, `/cache/temp` and `/cache/temp/media` back to the `docker` user if something else owns them.
 
 **SELinux.** On hosts with SELinux, such as Fedora, a container can only use a mount that has a container label:
 

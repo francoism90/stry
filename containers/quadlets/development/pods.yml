@@ -78,21 +78,12 @@ routes:
     upstream: systemd-stry-dev-rustfs:9001
     description: The RustFS console (RUSTFS_CONSOLE_HOST)
 
-# Optional: start the app on its first request, and let it and its services
-# sleep when idle, as in the root pods.yml.
-ondemand:
-  port: 8000
-  app_port: 8000
-  idle_timeout: 10min
-  workers:
+# Optional: pause Horizon while nobody visits stry, as in the root pods.yml.
+# The development image already runs as "docker".
+suspend:
+  containers:
     - stry-dev-horizon
-  idle_check:
+  after: 10min
+  idle_command:
     container: stry-dev-horizon
-    user: docker
-    command: php -d variables_order=EGPCS /app/artisan app:idle
-  schedule:
-    container: stry-dev-schedule
-    at: ['*:00', '01:00', '02:00']
-    environment:
-      APP_COMMAND: php -d variables_order=EGPCS /app/artisan schedule:run
-      APP_OPTIMIZE: 'false'
+    command: php -d variables_order=EGPCS /app/artisan podman:idle

@@ -87,9 +87,9 @@ after_update:
 # The containers the Pods proxy can give a hostname. Pods asks for the
 # hostnames when installing; they must match APP_URL, VITE_REVERB_HOST and
 # AWS_URL in your .env. Leave one empty for no route. The first is the main
-# one: while stry is on demand, lpod sends it to the socket, so a request
-# wakes the app. "via: main" routes go there too, and stry's own Caddy
-# (Support\Octane\CaddySites) forwards them, so they wake the app as well.
+# one. "via: main" routes go there too, and stry's own Caddy (laravel-podman's
+# CaddySites, in config/octane.php) forwards them. A visit to any of them wakes
+# Horizon when it's paused (see suspend below).
 routes:
   app:
     upstream: systemd-stry:8000
@@ -103,29 +103,17 @@ routes:
     via: main
     description: RustFS's S3 API (the host in AWS_URL)
 
-# Optional: start the app on its first request, and let it and its services
-# sleep when idle. lpod writes the units (`lpod stry ondemand enable`, see
-# docs/podman.md); the keys match its flags.
-ondemand:
-  # The socket listens here, and a proxy sends stry's hostname to it.
-  port: 8000
-  # Where Octane listens inside the app container.
-  app_port: 8000
-  idle_timeout: 10min
-  # Keeps running after the app stops, until the idle check stops it.
-  workers:
+# Optional: pause Horizon while nobody visits stry, and start it again on the
+# next visit through the Pods proxy. Turn it on from the application page in
+# Pods, which suggests these settings.
+suspend:
+  containers:
     - stry-horizon
-  # Succeeds when no jobs or queries are in progress.
-  idle_check:
+  # Without a visit for this long.
+  after: 10min
+  # Succeeds when no jobs, queries or Scout indexing are in progress
+  # (laravel-podman). The image runs as root until its entrypoint drops to
+  # "docker", so the command does the same, and leaves no root-owned files.
+  idle_command:
     container: stry-horizon
-    user: docker
-    command: php -d variables_order=EGPCS /app/artisan app:idle
-  # Runs "schedule:run" only in the minutes a task is due, so the database
-  # and cache can sleep in between. "at" is in UTC. Keep it in sync with the
-  # schedule (routes/console.php and the packages' scheduled tasks).
-  schedule:
-    container: stry-schedule
-    at: ['*:00', '01:00', '02:00']
-    environment:
-      APP_COMMAND: php -d variables_order=EGPCS /app/artisan schedule:run
-      APP_OPTIMIZE: 'false'
+    command: gosu docker php -d variables_order=EGPCS /app/artisan podman:idle

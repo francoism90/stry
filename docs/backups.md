@@ -30,10 +30,6 @@ Snapshots are created at 04:30 UTC, after the other nightly maintenance tasks. W
 
 The `schedule` service creates them, so it must be running. A changed frequency applies from the next minute, without a restart.
 
-:::note
-With the [on-demand socket](podman.md), the scheduler timer stops while the app is asleep, so no snapshot is made then. Run `app:snapshot` yourself, for example from a host cron job or a systemd timer, if the app is often idle at night.
-:::
-
 ## Where snapshots are stored
 
 Snapshots go to the disk that's the default for **Snapshots** under **Admin → Storage**. When you migrate, stry adds a `snapshots` disk in the `snapshots` folder of your exports disk, `/exports/snapshots` on a default install. An S3 exports disk passes on its bucket and credentials.

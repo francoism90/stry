@@ -1,5 +1,6 @@
 <?php
 
+use Foxws\Podman\Support\CaddySites;
 use Laravel\Octane\Contracts\OperationTerminated;
 use Laravel\Octane\Events\OperationReleased;
 use Laravel\Octane\Events\RequestHandled;
@@ -24,7 +25,6 @@ use Laravel\Octane\Listeners\ReleaseFreedMemory;
 use Laravel\Octane\Listeners\ReportException;
 use Laravel\Octane\Listeners\StopWorkerIfNecessary;
 use Laravel\Octane\Octane;
-use Support\Octane\CaddySites;
 
 return [
 
