@@ -39,7 +39,7 @@ systemctl --user start stry-dev
 
 The units, containers and volumes are named `stry-dev`, `systemd-stry-dev-pgsql`, `stry-dev-pgsql` and so on, so they can run next to an installed stry. The first start builds the development image, which takes a while. To test a production build locally, install `containers/quadlets/production/` instead (see [Production Setup](production.md)).
 
-The development units read `.env` from your checkout, so there are no secrets to create. Each container also answers to its production name on the `systemd-stry-dev` network, such as `systemd-stry-pgsql`, so the hosts in `.env.example` work as they are. Set `APP_ENV=local`, `APP_DEBUG=true` and `PWA_ENABLED=false` in it, plus any other local settings you need.
+The development units read `.env` from your checkout, so there are no secrets to create. Each container also answers to its production name on the `systemd-stry-dev` network, such as `systemd-stry-pgsql`, so the hosts in `.env.example` work as they are. Set `APP_ENV=local`, `APP_DEBUG=true` and `PWA_ENABLED=false` in it, and `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` to `rustfsadmin`, the keys `stry-dev-rustfs.container` gives RustFS. Without them, creating the S3 buckets times out asking a cloud metadata service for credentials. Add any other local settings you need.
 
 The units don't publish any port on the host, so they don't clash with another user's apps on the same machine. To open the app in your browser, publish its port with a drop-in, for example on port 28000 in `~/.config/containers/systemd/stry-dev.container.d/port.conf`:
 
