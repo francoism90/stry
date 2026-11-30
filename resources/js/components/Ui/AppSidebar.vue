@@ -6,7 +6,7 @@ import { useGroups } from '@/composables/groups'
 import type { CollectionItem } from '@/types'
 import { usePage } from '@inertiajs/vue3'
 import type { NavigationMenuItem } from '@nuxt/ui'
-import { computed, defineProps } from 'vue'
+import { computed } from 'vue'
 
 defineProps<{
   mode: 'drawer' | 'slideover' | 'modal'
