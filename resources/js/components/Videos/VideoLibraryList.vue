@@ -4,7 +4,7 @@ import VideoEditModal from '@/components/Videos/VideoEditModal.vue'
 import VideoRow from '@/components/Videos/VideoRow.vue'
 import { show } from '@/routes/videos'
 import type { OptionItem, Video } from '@/types'
-import { defineProps, ref } from 'vue'
+import { ref } from 'vue'
 
 defineProps<{
   items?: Video[] | undefined

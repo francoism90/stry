@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { QueryInjectionKey } from '@/composables/query'
 import type { OptionItem } from '@/types'
-import { defineProps, inject } from 'vue'
+import { inject } from 'vue'
 
 defineProps<{
   scopes?: OptionItem[]
