@@ -117,7 +117,7 @@ Run the idle check yourself to see what keeps Horizon busy:
 lpod container systemd-stry-horizon exec --user docker --json -- php artisan podman:idle | jq -r .stdout
 ```
 
-In development, only visits through the Pods proxy count: Vite's hot reload talks to its own container. Pick a longer quiet time, such as `60min`, or leave it off on a development machine.
+In development, Vite and Mailpit pause too, after 60 minutes: only visits through the Pods proxy count, and Vite's hot reload isn't one. Reload the page if hot reload stops after a long quiet time, and expect mail sent while Mailpit is paused to fail. Pick another quiet time on the application page, or leave suspend off on a development machine.
 
 **Coming from on-demand:** Pods 2.0 moves an app that was on demand to suspend by itself (`pods:sync`), with its workers, idle timeout and idle check. stry's idle check runs as `docker`, so Pods leaves it out: add the idle command from `pods.yml` on the application page afterwards.
 
