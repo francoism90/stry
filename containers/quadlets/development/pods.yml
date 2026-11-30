@@ -79,16 +79,15 @@ routes:
     description: The RustFS console (RUSTFS_CONSOLE_HOST)
 
 # Optional: pause background work while nobody visits stry, as in the root
-# pods.yml, plus the development-only Vite and Mailpit. Vite's hot reload
-# doesn't count as a visit, hence the longer quiet time. Reverb keeps running,
-# since the scheduler broadcasts. The development image already runs as
-# "docker".
+# pods.yml, plus the development-only Mailpit. Vite keeps running: once its dev
+# server stops, Laravel looks for a production build, so the first page after
+# a pause fails. Reverb keeps running too, since the scheduler broadcasts. The
+# development image already runs as "docker".
 suspend:
   containers:
     - stry-dev-horizon
-    - stry-dev-vite
     - stry-dev-mailpit
-  after: 60min
+  after: 10min
   idle_command:
     container: stry-dev-horizon
     command: php -d variables_order=EGPCS /app/artisan podman:idle
