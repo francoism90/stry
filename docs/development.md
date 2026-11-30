@@ -67,7 +67,7 @@ pnpm install
 
 ### Another checkout folder
 
-In Pods, enter the checkout's folder when installing the development source, or use **Move** on the Folders card of the application page later: Pods writes the drop-ins below, for `stry-dev-source` and `stry-dev.build`, and removes and recreates the volume when it moves it. The library volumes (`stry-dev-videos`, `stry-dev-import` and `stry-dev-exports`) are in `storage/app/library/*` of the checkout by default, so give them the new checkout's folders too, or your real library.
+In Pods, enter the checkout's folder when installing the development source, or use **Move** on the Folders card of the application page later: Pods writes the drop-ins below, for `stry-dev-source` and `stry-dev.build`, and removes and recreates the volume when it moves it. The library volumes (`stry-dev-videos`, `stry-dev-import` and `stry-dev-exports`) are in `storage/app/library/*` of the checkout by default, and move along with it while they're there (with a Pods that reads `follows`, foxws/pods#168). Point them at your real library instead if you like.
 
 By hand, if your checkout isn't in `~/projects/stry`, give `stry-dev.build` and `stry-dev-source.volume` a drop-in with its path, instead of editing the files: an update, with Pods or `podman quadlet install --replace`, replaces those files, but keeps your drop-ins. Use absolute paths, as `podman build` looks for a relative `File=` in the service's own directory. For a checkout in `~/code/stry`, create `~/.config/containers/systemd/stry-dev.build.d/folder.local.conf`:
 
