@@ -10,6 +10,30 @@ description: Self-hosted video library and streaming, built from your checkout
 # The development units read .env from your checkout, so there are no
 # secrets to enter.
 
+# Where your checkout and the library are on the host. Pods asks when
+# installing, ~/projects/stry unless you change it, and writes drop-ins for
+# another folder: the checkout moves stry-dev.build's paths along, and the
+# library, which is in the checkout by default (Git keeps the folders empty),
+# while it's still there. Point the library at your real one instead if you
+# like. The application page in Pods can move them later.
+volumes:
+  stry-dev-source:
+    label: Checkout
+    description: Your checkout of stry, mounted as /app
+    build: stry-dev
+  stry-dev-videos:
+    label: Videos
+    description: Your video library, mounted as /media (storage/app/library/videos in your checkout)
+    follows: stry-dev-source
+  stry-dev-import:
+    label: Import
+    description: Files waiting to be imported, mounted as /import (storage/app/library/import in your checkout)
+    follows: stry-dev-source
+  stry-dev-exports:
+    label: Exports
+    description: Exported files, mounted as /exports (storage/app/library/exports in your checkout)
+    follows: stry-dev-source
+
 # Steps the application page in Pods offers once the units are up. Each one
 # runs in the container of a Quadlet, and is safe to run again.
 after_install:
