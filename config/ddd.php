@@ -121,6 +121,18 @@ return [
             'path' => env('DDD_SUPPORT_PATH', 'src/Support'),
         ],
 
+        // Concrete adapters to external systems (repositories, storage, queues).
+        'Infrastructure' => [
+            'namespace' => env('DDD_INFRASTRUCTURE_NAMESPACE', 'Infrastructure'),
+            'path' => env('DDD_INFRASTRUCTURE_PATH', 'src/Infrastructure'),
+        ],
+
+        // Third-party service integrations (payments, notifications, etc.).
+        'Integrations' => [
+            'namespace' => env('DDD_INTEGRATIONS_NAMESPACE', 'Integrations'),
+            'path' => env('DDD_INTEGRATIONS_PATH', 'src/Integrations'),
+        ],
+
     ],
 
 ];
