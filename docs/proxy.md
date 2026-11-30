@@ -22,7 +22,7 @@ It works by hostname. You send every subdomain to the app on port `8000`, and Ca
 | `VITE_HMR_HOST` (optional)         | `systemd-{app}-vite:5173`    | Vite dev server (HMR)      |
 | `VITE_REVERB_HOST` / `REVERB_HOST` | `systemd-{app}-reverb:6001`  | Laravel Reverb (WebSocket) |
 
-This mapping is set in `config/octane.php` (`caddy.env.CADDY_EXTRA_CONFIG`) and turned into Caddy config by `Support\Octane\CaddySites`. If you leave `MAILPIT_UI_HOST`, `RUSTFS_CONSOLE_HOST` or `VITE_HMR_HOST` empty, that service isn't exposed at all: `CaddySites::render()` skips any entry without a hostname.
+This mapping is set in `config/octane.php` (`caddy.env.CADDY_EXTRA_CONFIG`) and turned into Caddy config by [laravel-podman](https://github.com/foxws/laravel-podman)'s `CaddySites`. If you leave `MAILPIT_UI_HOST`, `RUSTFS_CONSOLE_HOST` or `VITE_HMR_HOST` empty, that service isn't exposed at all: `CaddySites::render()` skips any entry without a hostname.
 
 ## With the Pods proxy
 

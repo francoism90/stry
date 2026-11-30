@@ -53,7 +53,7 @@ class FortifyServiceProvider extends ServiceProvider
         RateLimiter::for('login', function (Request $request) {
             $account = Str::transliterate(Str::lower($request->string(Fortify::username())->value()));
 
-            // The address can be spoofed behind the on-demand socket, so the account has a limit of its own
+            // The address can be spoofed behind a proxy, so the account has a limit of its own
             return [
                 Limit::perMinute(5)->by("address:{$account}|{$request->ip()}"),
                 Limit::perMinute(20)->by("account:{$account}"),

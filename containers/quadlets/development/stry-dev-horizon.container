@@ -1,7 +1,8 @@
 [Unit]
 Description=Laravel Horizon (development)
 # Started with the app (through its Wants=), but not stopped with it, so
-# long-running jobs like transcodes finish while the on-demand app is idle.
+# long-running jobs like transcodes finish when the app restarts. Pods'
+# suspend pauses it while nobody visits stry, once "podman:idle" finds no work.
 Requires=stry-dev-pgsql.container stry-dev-valkey.container
 After=stry-dev-pgsql.container stry-dev-valkey.container stry-dev-rustfs.container stry-dev-typesense.container
 Wants=stry-dev-rustfs.container stry-dev-typesense.container stry-dev-reverb.container stry-dev-mailpit.container
