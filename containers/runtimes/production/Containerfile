@@ -12,9 +12,9 @@ ARG NODE_VERSION=26
 # the newest minor of each branch, so a version pinned there disappears;
 # month-end releases are kept for years. For another one, pass all three:
 # the release tag, the build in its file names, and the release branch.
-ARG FFMPEG_RELEASE=autobuild-2026-10-31-12-59
-ARG FFMPEG_BUILD=n9.0.2-39-g7adfbe40dc
-ARG FFMPEG_VERSION=9.0
+ARG FFMPEG_RELEASE=autobuild-2026-11-30-12-45
+ARG FFMPEG_BUILD=n9.1-7-gb19b76de55
+ARG FFMPEG_VERSION=9.1
 
 FROM docker.io/library/node:${NODE_VERSION}-trixie-slim AS node
 
