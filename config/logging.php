@@ -131,6 +131,17 @@ return [
             'handler' => NullHandler::class,
         ],
 
+        /*
+         * Laravel adds this channel to the config on the first deprecation, but under Octane a request
+         * runs on a copy made before, which then has none and writes to the emergency logger. env()
+         * reads "null" as null, hence the fallback.
+         */
+        'deprecations' => [
+            'driver' => 'stack',
+            'channels' => [env('LOG_DEPRECATIONS_CHANNEL') ?? 'null'],
+            'ignore_exceptions' => false,
+        ],
+
         'emergency' => [
             'path' => storage_path('logs/laravel.log'),
         ],
