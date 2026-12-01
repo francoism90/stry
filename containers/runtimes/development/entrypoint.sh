@@ -75,8 +75,8 @@ done
 # number instead. OCTANE_WORKERS ("auto" for FrankenPHP's default),
 # OCTANE_MAX_REQUESTS (requests a worker serves before it restarts, which
 # returns memory it has grown) and OCTANE_MEMORY_LIMIT (PHP's memory_limit
-# for the web server only, through php-web.ini) are read from the container
-# environment or /app/.env.
+# for the web server only, through php-frankenphp.ini) are read from the
+# container environment or /app/.env.
 if [[ "${APP_COMMAND}" == *octane:frankenphp* ]]; then
     OCTANE_WORKERS="$(env_setting OCTANE_WORKERS 2)"
     OCTANE_MAX_REQUESTS="$(env_setting OCTANE_MAX_REQUESTS 500)"
@@ -93,7 +93,7 @@ if [[ "${APP_COMMAND}" == *octane:frankenphp* ]]; then
     fi
 
     export OCTANE_MEMORY_LIMIT
-    export PHP_INI_SCAN_DIR=":${PHP_INI_DIR}/web.d"
+    export PHP_INI_SCAN_DIR=":${PHP_INI_DIR}/frankenphp.d"
 
     APP_COMMAND+=" --workers=${OCTANE_WORKERS} --max-requests=${OCTANE_MAX_REQUESTS}"
 fi
