@@ -108,7 +108,7 @@ See [Production Setup](production.md) for the full walkthrough. Once the units a
 The settings are in the `suspend:` section of `pods.yml`. Turn it on from stry's application page in Pods (**Pause background work when quiet**), which suggests them:
 
 - Horizon pauses after 10 minutes without a visit through the Pods proxy. Health checks such as `/up` and uptime monitors don't count as visits.
-- Before pausing, Pods runs [laravel-podman](https://github.com/foxws/laravel-podman)'s `php artisan podman:idle` in the Horizon container. It keeps Horizon running while jobs are waiting, running or delayed, another client has a query or transaction open, or Scout is indexing. In production, the command runs through `gosu docker`, since the image starts as root and its entrypoint only then drops to the `docker` user.
+- Before pausing, Pods runs [laravel-podman](https://github.com/foxws/laravel-podman)'s `php artisan podman:idle` in the Horizon container. It keeps Horizon running while jobs are waiting, running or delayed, another client has a query or transaction open, or Scout is indexing. It runs as `docker`, like Horizon itself.
 - A visit to stry, or to any of its routes, starts Horizon again within seconds.
 
 Run the idle check yourself to see what keeps Horizon busy:

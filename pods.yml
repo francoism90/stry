@@ -127,8 +127,8 @@ suspend:
   # Without a visit for this long.
   after: 10min
   # Succeeds when no jobs, queries or Scout indexing are in progress
-  # (laravel-podman). The image runs as root until its entrypoint drops to
-  # "docker", so the command does the same, and leaves no root-owned files.
+  # (laravel-podman). Horizon already runs as "docker" (UserNS=keep-id), so
+  # the command does too, and leaves no root-owned files.
   idle_command:
     container: stry-horizon
-    command: gosu docker php -d variables_order=EGPCS /app/artisan podman:idle
+    command: php -d variables_order=EGPCS /app/artisan podman:idle
