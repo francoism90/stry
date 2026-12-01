@@ -165,9 +165,16 @@ RUN if [ -n "$PHP_EXTENSIONS" ]; then \
     install-php-extensions $PHP_EXTENSIONS; \
 fi
 
-# Custom PHP configuration
+# Custom PHP configuration. The memory limit differs per SAPI: PHP reads
+# php-cli.ini (Horizon, the scheduler, artisan) or php-frankenphp.ini (the web
+# server) instead of php.ini, so both are php.ini with their own settings
+# appended. conf.d is read after them, so it must not set memory_limit.
 COPY containers/runtimes/production/php-production.ini ${PHP_INI_DIR}/conf.d/xx-php-user.ini
-COPY containers/runtimes/production/php-frankenphp.ini ${PHP_INI_DIR}/frankenphp.d/php-frankenphp.ini
+COPY containers/runtimes/production/php-cli.ini containers/runtimes/production/php-frankenphp.ini /tmp/php-sapi/
+RUN for sapi in cli frankenphp; do \
+    { cat ${PHP_INI_DIR}/php.ini; echo; cat /tmp/php-sapi/php-${sapi}.ini; } > ${PHP_INI_DIR}/php-${sapi}.ini; \
+    done \
+    && rm -rf /tmp/php-sapi
 
 # Copy FFmpeg and ab-av1 from builder stage
 COPY --from=builder /opt/ffmpeg/bin/ /usr/local/bin/
