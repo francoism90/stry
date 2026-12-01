@@ -71,6 +71,18 @@ fi
 
 log "INFO" "Loading runtime environment configuration from /app/.env..."
 
+# PHP's memory limit (php-*.ini reads PHP_MEMORY_LIMIT, 512M by default).
+# Read here so it can also be set in /app/.env; a container's own
+# Environment= (Horizon and the scheduler set 4096M) comes first.
+PHP_MEMORY_LIMIT="$(env_setting PHP_MEMORY_LIMIT 512M)"
+
+if [[ ! "${PHP_MEMORY_LIMIT}" =~ ^([1-9][0-9]*[KMG]?|-1)$ ]]; then
+    log "ERROR" "PHP_MEMORY_LIMIT must be a size such as 512M, or -1 for no limit."
+    exit 1
+fi
+
+export PHP_MEMORY_LIMIT
+
 # Ensure APP_KEY is provided in runtime configuration
 if ! grep -q '^APP_KEY=.' /app/.env && [ -z "${APP_KEY:-}" ]; then
     GENERATED_KEY="$(${PHP_CLI} key:generate --show || true)"
@@ -109,27 +121,18 @@ fi
 
 # Size the web server. Every Octane worker keeps a booted copy of the app in
 # memory, and FrankenPHP's default starts two per CPU core, so start a fixed
-# number instead. OCTANE_WORKERS ("auto" for FrankenPHP's default),
+# number instead. OCTANE_WORKERS ("auto" for FrankenPHP's default) and
 # OCTANE_MAX_REQUESTS (requests a worker serves before it restarts, which
-# returns memory it has grown) and OCTANE_MEMORY_LIMIT (PHP's memory_limit
-# for the web server only, see php-frankenphp.ini) are read from the
-# container environment or /app/.env.
+# returns memory it has grown) are read from the container environment or
+# /app/.env.
 if [[ "${APP_COMMAND}" == *octane:frankenphp* ]]; then
     OCTANE_WORKERS="$(env_setting OCTANE_WORKERS 4)"
     OCTANE_MAX_REQUESTS="$(env_setting OCTANE_MAX_REQUESTS 500)"
-    OCTANE_MEMORY_LIMIT="$(env_setting OCTANE_MEMORY_LIMIT 512M)"
 
     if [[ ! "${OCTANE_WORKERS}" =~ ^([1-9][0-9]*|auto)$ ]] || [[ ! "${OCTANE_MAX_REQUESTS}" =~ ^[1-9][0-9]*$ ]]; then
         log "ERROR" "OCTANE_WORKERS must be a positive number or auto, and OCTANE_MAX_REQUESTS a positive number."
         exit 1
     fi
-
-    if [[ ! "${OCTANE_MEMORY_LIMIT}" =~ ^([1-9][0-9]*[KMG]?|-1)$ ]]; then
-        log "ERROR" "OCTANE_MEMORY_LIMIT must be a size such as 512M, or -1 for no limit."
-        exit 1
-    fi
-
-    export OCTANE_MEMORY_LIMIT
 
     APP_COMMAND+=" --workers=${OCTANE_WORKERS} --max-requests=${OCTANE_MAX_REQUESTS}"
 fi

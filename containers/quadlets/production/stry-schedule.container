@@ -17,6 +17,7 @@ HealthCmd=none
 Environment=PUID=%U
 Environment=PGID=%G
 Environment=APP_COMMAND="php -d variables_order=EGPCS /app/artisan schedule:work"
+Environment=PHP_MEMORY_LIMIT=4096M
 UserNS=keep-id
 Secret=stry-env,target=/app/.env,mode=0400,uid=%U,gid=%G
 Volume=stry-exports.volume:/exports:rw

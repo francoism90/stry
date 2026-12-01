@@ -223,12 +223,13 @@ OCTANE_WORKERS=4
 # Requests a worker handles before it restarts, which frees memory it has grown
 OCTANE_MAX_REQUESTS=500
 
-# PHP memory limit of each worker. Only the web server uses it; queue workers
-# keep the 4G that encoding jobs need. Use -1 for no limit.
-OCTANE_MEMORY_LIMIT=512M
+# PHP memory limit, 512M by default. Use -1 for no limit.
+PHP_MEMORY_LIMIT=512M
 ```
 
 Restart the `app` service after changing them.
+
+`PHP_MEMORY_LIMIT` applies to every container that runs PHP. The `stry-horizon` and `stry-schedule` units set it to 4096M with `Environment=PHP_MEMORY_LIMIT=4096M`, for jobs that need more memory, and a unit's own setting comes before `.env`. To change it for one of them, add a drop-in (see [Changing a unit](podman.md#changing-a-unit)). Artisan commands you run in the `app` container, such as with `lpod stry artisan`, get 512M.
 
 ## Config file reference
 
