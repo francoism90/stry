@@ -211,6 +211,21 @@ AB_AV1_MIN_VMAF=94
 AB_AV1_TIMEOUT=14400
 ```
 
+### Web server
+
+The `app` container serves stry with Laravel Octane on FrankenPHP. Each Octane worker keeps a booted copy of the app in memory and handles one request at a time, so the number of workers sets both how much memory the web server uses and how many requests it handles at once. FrankenPHP's own default starts two workers per CPU core, which is more than most installs need, so stry starts 4 in production and 2 in development.
+
+```env
+# Number of workers, or "auto" for two per CPU core. Raise it when many people
+# stream at the same time and pages or segments start to wait.
+OCTANE_WORKERS=4
+
+# Requests a worker handles before it restarts, which frees memory it has grown
+OCTANE_MAX_REQUESTS=500
+```
+
+Restart the `app` service after changing them.
+
 ## Config file reference
 
 | Config file         | What it configures     | Main settings                                                      |

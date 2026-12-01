@@ -13,6 +13,20 @@ log() {
     echo "[$type] $message"
 }
 
+# Read a setting from the container environment, then from /app/.env, then
+# fall back to the given default
+env_setting() {
+    local name="$1"
+    local default="$2"
+    local value="${!name:-}"
+
+    if [ -z "${value}" ]; then
+        value="$(grep -E "^${name}=" /app/.env | tail -n 1 | cut -d= -f2- | tr -d "\"' " || true)"
+    fi
+
+    echo "${value:-${default}}"
+}
+
 # Set up SQLite database
 if [ ! -f "/app/database/database.sqlite" ]; then
     log "INFO" "Creating SQLite database..."
@@ -55,6 +69,24 @@ for file in "${!STALE_CACHES[@]}"; do
         ${PHP_CLI} "${STALE_CACHES[$file]}"
     fi
 done
+
+# Size the web server. Every Octane worker keeps a booted copy of the app in
+# memory, and FrankenPHP's default starts two per CPU core, so start a fixed
+# number instead. OCTANE_WORKERS ("auto" for FrankenPHP's default) and
+# OCTANE_MAX_REQUESTS (requests a worker serves before it restarts, which
+# returns memory it has grown) are read from the container environment or
+# /app/.env.
+if [[ "${APP_COMMAND}" == *octane:frankenphp* ]]; then
+    OCTANE_WORKERS="$(env_setting OCTANE_WORKERS 2)"
+    OCTANE_MAX_REQUESTS="$(env_setting OCTANE_MAX_REQUESTS 500)"
+
+    if [[ ! "${OCTANE_WORKERS}" =~ ^([1-9][0-9]*|auto)$ ]] || [[ ! "${OCTANE_MAX_REQUESTS}" =~ ^[1-9][0-9]*$ ]]; then
+        log "ERROR" "OCTANE_WORKERS must be a positive number or auto, and OCTANE_MAX_REQUESTS a positive number."
+        exit 1
+    fi
+
+    APP_COMMAND+=" --workers=${OCTANE_WORKERS} --max-requests=${OCTANE_MAX_REQUESTS}"
+fi
 
 # Run the provided command
 log "INFO" "Starting command..."
