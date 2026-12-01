@@ -20,7 +20,8 @@
         "foxws/laravel-scout-relations",
         "foxws/laravel-modelcache",
         "foxws/laravel-pwa",
-        "foxws/laravel-scout-builder"
+        "foxws/laravel-scout-builder",
+        "foxws/laravel-podman"
     ],
     "sail": false,
     "skills": [
@@ -42,6 +43,7 @@
         "laravel-essentials-development",
         "laravel-media-development",
         "modelcache-development",
+        "podman-upgrade",
         "pwa-development",
         "relatable-development",
         "scout-builder-development",
