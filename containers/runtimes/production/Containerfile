@@ -61,7 +61,7 @@ WORKDIR /app
 
 # Main dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    gnupg curl ca-certificates gosu \
+    gnupg curl ca-certificates \
     libavif-bin jpegoptim optipng pngquant gifsicle webp \
     && apt-get -y autoremove \
     && apt-get clean \
@@ -208,9 +208,8 @@ RUN ${PHP_CLI} key:generate
 RUN ${PHP_CLI} storage:link
 
 # Installs Octane's worker script into public/, which "octane:frankenphp"
-# would otherwise do on start. At runtime the "docker" user may be
-# renumbered to the host's PUID, which can't write to the image's public/.
-# The binary is the official image's.
+# would otherwise do on start, so the image's public/ never has to be
+# written at runtime. The binary is the official image's.
 RUN ${PHP_CLI} octane:install --server=frankenphp --no-interaction
 
 # Install Node.js dependencies, build frontend assets, then prune
@@ -225,10 +224,6 @@ RUN --mount=type=cache,target=/home/docker/.local/share/pnpm/store,uid=${UID},gi
 
 # Remove .env file if it exists
 RUN rm -f .env
-
-# Run as root so the entrypoint can renumber the "docker" user to the
-# runtime PUID/PGID before dropping privileges
-USER root
 
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 CMD []

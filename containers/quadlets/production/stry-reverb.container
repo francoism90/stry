@@ -12,11 +12,9 @@ StartLimitBurst=5
 Image=ghcr.io/francoism90/stry:4
 AutoUpdate=registry
 HealthCmd=none
-Environment=PUID=%U
-Environment=PGID=%G
 Environment=APP_COMMAND="php -d variables_order=EGPCS /app/artisan reverb:start"
-UserNS=keep-id
-Secret=stry-env,target=/app/.env,mode=0400,uid=%U,gid=%G
+UserNS=keep-id:uid=1000,gid=1000
+Secret=stry-env,target=/app/.env,mode=0400,uid=1000,gid=1000
 Network=stry.network
 ExposeHostPort=6001
 

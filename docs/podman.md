@@ -59,7 +59,7 @@ Then point your reverse proxy at that port. A few services need to be reachable 
 
 The units don't hard-code anything about your host:
 
-- **Your user.** The app containers run as your own user through `UserNS=keep-id`, with `%U` and `%G` (systemd's specifiers for your user and group ID) wherever an ID is needed.
+- **Your user.** The app containers run as your own user: `UserNS=keep-id:uid=1000,gid=1000` maps it onto the image's `docker` user (1000), whatever your user's ID is on the host.
 - **Your library.** `/media`, `/import` and `/exports` are the `stry-videos`, `stry-import` and `stry-exports` volumes. Each one is a folder on the host: `/srv/library/videos`, `/srv/library/import` and `/srv/library/exports` in production, which you create once (see below), and `storage/app/library/*` in your checkout in development, which Git keeps there. To use another folder, give its volume a drop-in (see [Another library folder](#another-library-folder)).
 - **Your secrets.** Passwords and the `.env` file are Podman secrets, which the units read with `Secret=`.
 
@@ -157,7 +157,7 @@ The app, Horizon and the scheduler share these mounts:
 | `/data`    | `stry-data` volume            | App data                                                                   |
 | `/cache`   | `stry-cache` volume           | Packaged stream segments, and media temporary files in `/cache/temp/media` |
 
-**Ownership.** The containers run as root only long enough for the entrypoint to switch to the `docker` user (your `PUID`/`PGID`). With `UserNS=keep-id`, your host user and the container user have the same ID, so files line up on both sides. Don't add Podman's `U` option to these mounts: it hands the volume to the image's user, which is root, on every start, and a root-owned `/cache/temp` breaks streaming (see [Troubleshooting](#troubleshooting)). On each start, the entrypoint gives `/config`, `/data`, `/cache`, `/cache/temp` and `/cache/temp/media` back to the `docker` user if something else owns them.
+**Ownership.** The containers run as the image's `docker` user, never as root. `UserNS=keep-id:uid=1000,gid=1000` makes your host user and `docker` the same user, so files line up on both sides: the folders on the host stay yours, and the image's own folders and the named volumes are writable in the container. Don't add Podman's `U` option to these mounts, and don't run commands in the containers as root: a root-owned `/cache/temp` breaks streaming (see [Troubleshooting](#troubleshooting)).
 
 **SELinux.** On hosts with SELinux, such as Fedora, a container can only use a mount that has a container label:
 
@@ -188,13 +188,13 @@ Do the same for `stry-import.volume.d/` and `stry-exports.volume.d/`, then run `
 
 ### Troubleshooting
 
-**Streams fail with `Error opening output /cache/temp/media/…/fragment.mp4: No such file or directory`**: the app can't create its temporary folders, because something running as root owns `/cache/temp`. This happens after a command run with `podman exec` (which runs as root unless you pass `--user`), or on installs that still have `U` on the `/cache` volume. Fix it without restarting:
+**Streams fail with `Error opening output /cache/temp/media/…/fragment.mp4: No such file or directory`**: the app can't create its temporary folders, because something running as root owns `/cache/temp`. This happens after a command run with `podman exec --user root`, or on installs that still have `U` on the `/cache` volume. Fix it without restarting:
 
 ```bash
-podman exec systemd-stry chown -R docker:docker /cache/temp
+podman exec --user root systemd-stry chown -R docker:docker /cache/temp
 ```
 
-When you run your own commands with `podman exec`, pass `--user docker` so they don't leave root-owned files behind.
+`podman exec` runs commands as `docker` by default, so they don't leave root-owned files behind.
 
 **Permission denied on `/media`, `/import` or `/exports`**: the folders aren't labeled for containers yet. Run the `semanage` and `restorecon` commands above.
 

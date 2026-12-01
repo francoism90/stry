@@ -1,39 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Renumber the "docker" user/group to match the host's PUID/PGID, then drop
-# from root down to it. The image itself is always built with UID/GID 1000;
-# this is what lets one shared, prebuilt image still write correctly-owned
-# files on hosts where the deploying user isn't 1000.
-if [ "$(id -u)" = '0' ]; then
-    PUID=${PUID:-1000}
-    PGID=${PGID:-1000}
-
-    if [ "$(id -g docker)" != "${PGID}" ]; then
-        groupmod -o -g "${PGID}" docker
-    fi
-
-    if [ "$(id -u docker)" != "${PUID}" ]; then
-        usermod -o -u "${PUID}" docker
-    fi
-
-    # The image's own directories follow the renumbered user, and so must
-    # volumes written by anything running as root. Only when the top-level
-    # directory is still owned by someone else: containers start often (the
-    # scheduler runs every minute), and /cache can be large. /cache/temp and
-    # /cache/temp/media are checked on their own, because the media temporary
-    # files live there and a root-owned folder breaks every ffmpeg run while
-    # /cache itself looks fine.
-    # Skipped for /media, /import and /exports: those are host bind mounts that already
-    # line up via UserNS=keep-id.
-    for dir in /app/storage /app/bootstrap/cache /config /data /cache /cache/temp /cache/temp/media; do
-        if [ -d "${dir}" ] && [ "$(stat -c '%u:%g' "${dir}")" != "${PUID}:${PGID}" ]; then
-            chown -R docker:docker "${dir}"
-        fi
-    done
-
-    exec gosu docker "$0" "$@"
-fi
+# The image ends as USER docker (UID/GID 1000), and the units map your host
+# user onto it with UserNS=keep-id:uid=1000,gid=1000, so its own directories
+# and the bind mounts line up whatever your host user's ID is.
 
 APP_COMMAND=${APP_COMMAND:-'/usr/bin/bash'}
 
