@@ -13,6 +13,7 @@ Image=stry-dev.build
 AutoUpdate=local
 HealthCmd=none
 Environment=APP_COMMAND="php -d variables_order=EGPCS /app/artisan schedule:work"
+Environment=PHP_MEMORY_LIMIT=4096M
 UserNS=keep-id
 Volume=stry-dev-source.volume:/app:rw,z
 Volume=stry-dev-exports.volume:/exports:rw

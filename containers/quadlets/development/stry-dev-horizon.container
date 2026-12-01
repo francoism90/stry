@@ -17,6 +17,7 @@ Image=stry-dev.build
 AutoUpdate=local
 HealthCmd=none
 Environment=APP_COMMAND="php -d variables_order=EGPCS /app/artisan horizon:listen"
+Environment=PHP_MEMORY_LIMIT=4096M
 UserNS=keep-id
 AddDevice=/dev/dri:/dev/dri
 GroupAdd=keep-groups

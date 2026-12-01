@@ -16,6 +16,7 @@ HealthCmd=none
 Environment=PUID=%U
 Environment=PGID=%G
 Environment=APP_COMMAND="php -d variables_order=EGPCS /app/artisan horizon --quiet"
+Environment=PHP_MEMORY_LIMIT=4096M
 UserNS=keep-id
 AddDevice=/dev/dri:/dev/dri
 GroupAdd=keep-groups

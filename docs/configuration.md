@@ -211,6 +211,26 @@ AB_AV1_MIN_VMAF=94
 AB_AV1_TIMEOUT=14400
 ```
 
+### Web server
+
+The `app` container serves stry with Laravel Octane on FrankenPHP. Each Octane worker keeps a booted copy of the app in memory and handles one request at a time, so the number of workers sets both how much memory the web server uses and how many requests it handles at once. FrankenPHP's own default starts two workers per CPU core, which is more than most installs need, so stry starts 4 in production and 2 in development.
+
+```env
+# Number of workers, or "auto" for two per CPU core. Raise it when many people
+# stream at the same time and pages or segments start to wait.
+OCTANE_WORKERS=4
+
+# Requests a worker handles before it restarts, which frees memory it has grown
+OCTANE_MAX_REQUESTS=500
+
+# PHP memory limit, 512M by default. Use -1 for no limit.
+PHP_MEMORY_LIMIT=512M
+```
+
+Restart the `app` service after changing them.
+
+`PHP_MEMORY_LIMIT` applies to every container that runs PHP. The `stry-horizon` and `stry-schedule` units set it to 4096M with `Environment=PHP_MEMORY_LIMIT=4096M`, for jobs that need more memory, and a unit's own setting comes before `.env`. To change it for one of them, add a drop-in (see [Changing a unit](podman.md#changing-a-unit)). Artisan commands you run in the `app` container, such as with `lpod stry artisan`, get 512M.
+
 ## Config file reference
 
 | Config file         | What it configures     | Main settings                                                      |
