@@ -222,6 +222,10 @@ OCTANE_WORKERS=4
 
 # Requests a worker handles before it restarts, which frees memory it has grown
 OCTANE_MAX_REQUESTS=500
+
+# PHP memory limit of each worker. Only the web server uses it; queue workers
+# keep the 4G that encoding jobs need. Use -1 for no limit.
+OCTANE_MEMORY_LIMIT=512M
 ```
 
 Restart the `app` service after changing them.

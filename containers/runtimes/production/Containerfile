@@ -167,6 +167,7 @@ fi
 
 # Custom PHP configuration
 COPY containers/runtimes/production/php-production.ini ${PHP_INI_DIR}/conf.d/xx-php-user.ini
+COPY containers/runtimes/production/php-web.ini ${PHP_INI_DIR}/web.d/php-web.ini
 
 # Copy FFmpeg and ab-av1 from builder stage
 COPY --from=builder /opt/ffmpeg/bin/ /usr/local/bin/
