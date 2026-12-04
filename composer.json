@@ -16,10 +16,10 @@
     "license": "MIT",
     "require": {
         "php": "^8.5",
-        "foxws/laravel-ab-av1": "^4.1",
+        "foxws/laravel-ab-av1": "^4.2.0",
         "foxws/laravel-ddd": "^2.0.1",
         "foxws/laravel-essentials": "^3.3.0",
-        "foxws/laravel-media": "^0.7.1",
+        "foxws/laravel-media": "^0.8.0",
         "foxws/laravel-modelcache": "^3.0",
         "foxws/laravel-podman": "^8.1",
         "foxws/laravel-pwa": "^3.0",

@@ -692,6 +692,7 @@ Publish with `php artisan vendor:publish --tag=media-config`.
 | `ladder.hardware`, `.vaapi_device` | GPU encoding for `ladder()` (`MEDIA_LADDER_HARDWARE`: `none`, `vaapi`, `nvenc`, `qsv`), falling back to the CPU when the device can't be opened |
 | `delivery.hardware` | GPU for renditions encoded on request (`MEDIA_DELIVERY_HARDWARE`), defaulting to `ladder.hardware` |
 | `playback.video_codecs`, `.audio_codecs`, `.video_codec`, `.crf`, `.preset`, `.audio_bitrate`, `.hardware` | What browsers play through a direct stream, and how `makePlayable()` re-encodes the rest |
+| `threads` | Threads each ffmpeg encode may use (`MEDIA_THREADS`); `0` lets every encoder pick, empty leaves it to ffmpeg |
 | `timeout` | Process timeout in seconds; keep it at or below the queue job's `$timeout` |
 | `idle_timeout` | Seconds an ffmpeg export or ladder may write no progress before it's stopped (`MEDIA_IDLE_TIMEOUT`, off); thumbnail sheets don't use it |
 | `log_channel` | Log channel, `false` to disable |
