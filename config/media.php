@@ -150,6 +150,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Threads
+    |--------------------------------------------------------------------------
+    |
+    | The number of threads each ffmpeg encode may use, e.g. to leave cores
+    | free for the web server. 0 lets every encoder pick its own number.
+    | Leave empty to leave it to ffmpeg, which also picks automatically.
+    |
+    */
+
+    'threads' => env('MEDIA_THREADS'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Timeout
     |--------------------------------------------------------------------------
     |
