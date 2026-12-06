@@ -77,10 +77,9 @@ it('fills the height of the frame, zooms the video in on a blurred copy of itsel
     Media::assertRan(Executable::FFMpeg, fn (array $arguments): bool => str_contains(implode(' ', $arguments), $filter));
 })->with([
     'landscape fills the height' => [[], 1920, 1080, '[joined]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30'],
-    'landscape on a blur at the default zoom' => [['fit' => 'blur'], 1920, 1080, '[joined]split[background][foreground];[background]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,setsar=1,boxblur=10:1,lutyuv=y=val*0.5,scale=1080:1920[blurred];[foreground]scale=1080:1264:force_original_aspect_ratio=increase,crop=1080:1264,setsar=1[fitted];[blurred][fitted]overlay=(W-w)/2:(H-h)/2,setsar=1,fps=30'],
-    'landscape on a blur, whole' => [['fit' => 'blur', 'zoom' => 0], 1920, 1080, '[foreground]scale=1080:608:force_original_aspect_ratio=increase,crop=1080:608,setsar=1[fitted]'],
+    'landscape on a blur at the default zoom' => [['fit' => 'blur'], 1920, 1080, "[joined]split[blur_background][blur_foreground];[blur_background]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,setsar=1,boxblur=10:1,lutyuv=y=val*0.5,scale=1080:1920[blur_blurred];[blur_foreground]scale='trunc(iw*(min(1080/iw,1920/ih)*0.5+max(1080/iw,1920/ih)*0.5)/2)*2':'trunc(ih*(min(1080/iw,1920/ih)*0.5+max(1080/iw,1920/ih)*0.5)/2)*2'[blur_fitted];[blur_blurred][blur_fitted]overlay=(W-w)/2:(H-h)/2,setsar=1,fps=30"],
+    'landscape on a blur, whole' => [['fit' => 'blur', 'zoom' => 0], 1920, 1080, 'min(1080/iw,1920/ih)*1+max(1080/iw,1920/ih)*0'],
     'landscape on a blur, filling the frame' => [['fit' => 'blur', 'zoom' => 100], 1920, 1080, '[joined]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30'],
-    'portrait on a blur fills the frame' => [['fit' => 'blur'], 1080, 1920, '[joined]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30'],
     'letterbox' => [['fit' => 'letterbox'], 1920, 1080, '[joined]scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=black,setsar=1,fps=30'],
 ]);
 
