@@ -8,8 +8,8 @@ use Domain\Media\Models\Media;
 use Domain\Shared\Enums\DiskContent;
 
 /**
- * A short, silent, looping animated WebP of evenly spaced moments of the video, kept in the "previews" collection
- * and played when its card is hovered.
+ * A short, silent video of evenly spaced moments of the video, kept in the "previews" collection and looped when
+ * its card is hovered.
  */
 trait InteractsWithPreviews
 {

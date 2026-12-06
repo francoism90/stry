@@ -28,8 +28,8 @@ const isPreviewing = ref(false)
 const isPreviewLoaded = ref(false)
 
 /**
- * Plays the preview while a mouse hovers the card. It only loads on the first hover, and touch
- * screens and visitors who prefer less motion keep the still thumbnail.
+ * Loops the preview while a mouse hovers the card, and removes it when the mouse leaves, which
+ * stops its download. Touch screens and visitors who prefer less motion keep the still thumbnail.
  */
 const startPreview = (event: PointerEvent): void => {
   if (!props.item.preview || event.pointerType !== 'mouse' || reducedMotion.value === 'reduce') return
@@ -87,15 +87,19 @@ const save = (): void => {
           class="aspect-video w-full"
         />
 
-        <img
+        <video
           v-if="isPreviewing && item.preview"
           :src="item.preview"
-          alt=""
           aria-hidden="true"
           class="absolute inset-0 size-full object-cover transition-opacity duration-200"
           :class="isPreviewLoaded ? 'opacity-100' : 'opacity-0'"
-          decoding="async"
-          @load="isPreviewLoaded = true"
+          autoplay
+          muted
+          loop
+          playsinline
+          disablepictureinpicture
+          disableremoteplayback
+          @playing="isPreviewLoaded = true"
         />
 
         <div

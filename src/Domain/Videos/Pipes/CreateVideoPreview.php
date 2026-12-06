@@ -8,14 +8,15 @@ use Closure;
 use Domain\Media\Models\Media;
 use Domain\Videos\Models\Video;
 use Domain\Videos\Settings\ProcessingSettings;
+use Foxws\Media\Encoding\Format;
 use Foxws\Media\Exceptions\InvalidMediaException;
 use Foxws\Media\MediaFactory;
 use Illuminate\Support\Str;
 
 /**
- * Joins evenly spaced moments of the best clip into a short, silent, looping animated WebP, kept in the video's
- * "previews" collection and played when its card is hovered. HDR clips are tone mapped, so the preview doesn't
- * look washed out.
+ * Joins evenly spaced moments of the best clip into a short, silent H.264 video, kept in the video's "previews"
+ * collection and looped when its card is hovered. Browsers decode it on the GPU, and it's a fraction of the size of
+ * an animated image. HDR clips are tone mapped, so the preview doesn't look washed out.
  */
 class CreateVideoPreview
 {
@@ -28,9 +29,11 @@ class CreateVideoPreview
 
     public const float MOMENT_DURATION = 1.0;
 
-    public const int WIDTH = 480;
+    public const int WIDTH = 640;
 
-    public const float FPS = 12;
+    public const float FPS = 24;
+
+    public const int QUALITY = 28;
 
     public function __construct(
         private readonly ProcessingSettings $settings,
@@ -56,12 +59,12 @@ class CreateVideoPreview
      */
     public function create(Video $video, Media $clip): ?Media
     {
-        $path = 'previews/'.Str::ulid().'.webp';
+        $path = 'previews/'.Str::ulid().'.mp4';
 
         try {
             $this->media->fromDisk($clip->disk)
                 ->open($clip->getPathRelativeToRoot())
-                ->preview(self::MOMENTS, self::MOMENT_DURATION, self::WIDTH, self::FPS)
+                ->preview(self::MOMENTS, self::MOMENT_DURATION, self::WIDTH, self::FPS, $this->format())
                 ->toneMap()
                 ->withContext(['video_id' => $video->getKey()])
                 ->timeout(self::TIMEOUT)
@@ -74,7 +77,18 @@ class CreateVideoPreview
         return $video
             ->addMediaFromDisk($path, $clip->disk)
             ->usingName((string) $video->title)
-            ->usingFileName("{$video->getRouteKey()}.webp")
+            ->usingFileName("{$video->getRouteKey()}.mp4")
             ->toMediaCollection('previews');
+    }
+
+    /**
+     * Silent 8-bit H.264 that every browser plays, with the index up front so playback starts
+     * while it downloads.
+     */
+    protected function format(): Format
+    {
+        return Format::h264(crf: self::QUALITY)
+            ->withoutAudio()
+            ->withArguments(['-pix_fmt', 'yuv420p', '-movflags', '+faststart']);
     }
 }

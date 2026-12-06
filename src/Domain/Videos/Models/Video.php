@@ -190,7 +190,7 @@ class Video extends Model implements HasMedia
             ->addMediaCollection('previews')
             ->useDisk(static::getPreviewsDisk())
             ->singleFile()
-            ->acceptsMimeTypes(['image/webp']);
+            ->acceptsMimeTypes(['video/mp4']);
     }
 
     public function registerMediaConversions(?BaseMedia $media = null): void

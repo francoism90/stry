@@ -36,7 +36,7 @@ function createPreviewClip(Video $video): Domain\Media\Models\Media
     ]);
 }
 
-it('joins evenly spaced moments of the clip into an animated webp kept on the video', function () {
+it('joins evenly spaced moments of the clip into a silent h264 video kept on the video', function () {
     $video = Video::factory()->create();
     createPreviewClip($video);
 
@@ -46,10 +46,12 @@ it('joins evenly spaced moments of the clip into an animated webp kept on the vi
 
     expect($preview)->not->toBeNull()
         ->and($preview->disk)->toBe('conversions')
-        ->and($preview->file_name)->toBe("{$video->getRouteKey()}.webp");
+        ->and($preview->file_name)->toBe("{$video->getRouteKey()}.mp4");
     Storage::disk('conversions')->assertExists($preview->getPathRelativeToRoot());
-    Media::assertRan(Executable::FFMpeg, fn (array $arguments): bool => in_array('libwebp_anim', $arguments, true)
-        && str_contains(implode(' ', $arguments), 'concat=n=6:v=1:a=0[joined];[joined]scale=480:-2[v]'));
+    Media::assertRan(Executable::FFMpeg, fn (array $arguments): bool => str_contains(implode(' ', $arguments), 'concat=n=6:v=1:a=0[joined];[joined]scale=640:-2[v]')
+        && str_contains(implode(' ', $arguments), '-c:v libx264 -crf 28')
+        && str_contains(implode(' ', $arguments), '-movflags +faststart')
+        && in_array('-an', $arguments, true));
 });
 
 it('offers the preview with the video', function () {
