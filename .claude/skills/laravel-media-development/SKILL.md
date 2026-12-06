@@ -1,6 +1,6 @@
 ---
 name: laravel-media-development
-description: Probe, process and package audio and video with foxws/laravel-media (ffprobe and ffmpeg), including typed stream and chapter info, upload validation, progress reporting and cancelling, export events, clips, frames, subtitle extraction, scene detection, clip reels and concatenation, several outputs in one run, seek-preview thumbnail sprites with WebVTT, filters (scale, crop, fade, loudnorm, watermark, HDR to SDR tone mapping), encoding presets with bitrate and two-pass control, rendition ladders with hardware encoding, audio-only output, packaging into HLS and DASH with ClearKey encryption, signed manifests through DynamicHLSPlaylist and DynamicDASHManifest, streaming HLS and DASH straight from stored files (nginx-vod-module style) with per-request AES-128 or ClearKey (CENC) encryption, subtitles, thumbnail tracks and chapter or scene markers, and exporting to local or S3 disks. Use when working with the Media facade, Foxws\Media classes, config/media.php, or replacing pbmedia/laravel-ffmpeg and php-ffmpeg.
+description: Probe, process and package audio and video with foxws/laravel-media (ffprobe and ffmpeg), including typed stream and chapter info, upload validation, progress reporting and cancelling, export events, clips, frames, subtitle extraction, scene detection, clip reels and concatenation, animated WebP or GIF previews, several outputs in one run, seek-preview thumbnail sprites with WebVTT, filters (scale, crop, fade, loudnorm, watermark, HDR to SDR tone mapping), encoding presets with bitrate and two-pass control, rendition ladders with hardware encoding, audio-only output, packaging into HLS and DASH with ClearKey encryption, signed manifests through DynamicHLSPlaylist and DynamicDASHManifest, streaming HLS and DASH straight from stored files (nginx-vod-module style) with per-request AES-128 or ClearKey (CENC) encryption, subtitles, thumbnail tracks and chapter or scene markers, and exporting to local or S3 disks. Use when working with the Media facade, Foxws\Media classes, config/media.php, or replacing pbmedia/laravel-ffmpeg and php-ffmpeg.
 license: MIT
 metadata:
   author: foxws
@@ -108,7 +108,7 @@ MediaStream::chaptersUrl('videos', ['video' => $video]);   // the chapters as We
 
 - **Resolvers:** parameters typed as a model (any `UrlRoutable`) are bound like implicit route model binding (404 when missing, with the route's binding fields and `scopeBindings()`); other parameters are injected by the container. Return an `Opener` or a configured `DirectStream`. Authorize inside the resolver or with route middleware.
 - **Routes:** `Route::mediaStream($uri, $name)` names its routes `media.{name}.cmaf`, `.hls`, `.dash`, `.playlist`, `.segment`, `.key`, `.license`, `.track-playlist`, `.init`, `.fragment` and `.chapters` (tracks are `video`, `audio`, `audio-{n}` and `iframes`), and works inside `Route::name()`/`prefix()` groups. Playlists link to each other with absolute URLs, and are sent with `private, no-cache`.
-- **Signed streams:** `signed($lifetime)` rejects requests without a valid signature (403) and signs every playlist, segment and key URL for `$lifetime` seconds (default `media.delivery.url_lifetime`).
+- **Signed streams:** `signed($lifetime)` rejects requests without a valid signature (403) and signs every playlist, segment and key URL for `$lifetime` seconds (default `media.delivery.url_lifetime`). Every URL method takes an optional expiry for one link, e.g. `MediaStream::url('videos', ['video' => $video], now()->addMinutes(5))`; the URLs in its playlists last until that link expires or the stream's lifetime from each request, whichever is later. Passing an expiry for an unsigned stream throws.
 
 For full control, call the stream yourself from your own routes:
 
@@ -297,6 +297,23 @@ $media->ffmpeg()
 - **`clips()` builds its own inputs and graph,** so it can't be combined with `map()`, `watermark()`, `addOutput()`, `clip()`, `frame()` or `addInputArgs()` (`InvalidFilterException`).
 - **`concat()` joins whole files without re-encoding,** using ffmpeg's concat demuxer and copying streams unless a format is set. The files must share codecs, dimensions and audio layout. Otherwise it throws `InvalidMediaException` and you should use `clips()`.
 - **`clip($from, $to)` on a single file** with `Format::copy()` starts at the keyframe before `$from`. Use a re-encoding format for exact cuts.
+- **A format `withoutAudio()` makes the reel silent,** even when every file has audio.
+
+## Animated previews
+
+<!-- A hover preview -->
+```php
+$media = Media::fromDisk('s3')->open('videos/movie.mp4');
+
+$media->preview()->toDisk('previews')->save("{$video->id}.webp");       // 6 evenly spaced 1s moments, 480 wide, 12 fps, animated WebP
+$media->preview(4, duration: 1.5, width: 320, fps: 10, format: Format::gif())->save("{$video->id}.gif");
+$media->preview($media->scenes(), duration: 1)->save("{$video->id}.webp"); // or a list<Clip>
+```
+
+- **`preview(int|array $clips = 6, float $duration = 1.0, int $width = 480, float $fps = 12, ?Format $format = null)`** returns the usual `FFMpegBuilder` built with `clips()`, so save it in a queued job like any export. Use it instead of building a short reel and converting it to WebP or GIF yourself.
+- **A number** spreads that many moments evenly over the video (fewer for a short video; one shorter than a moment is shown whole). **A list of `Clip` or `Scene`** shows those, with scenes cut to `$duration`.
+- **WebP (the default) is much smaller than GIF.** `Format::gif()` gets a generated palette. Neither encodes on the GPU, so don't call `hardware()` on a preview.
+- An unknown duration throws `InvalidMediaException`. Zero moments, or a non-positive duration, width or frame rate, throws `InvalidArgumentException`.
 
 ## Progress
 
@@ -537,6 +554,7 @@ $media->ffmpeg()
 - **Video filters:**
   - `Scale::to($width, $height)` (a missing side keeps the aspect ratio)
   - `Scale::fit()` (letterbox to an exact size) and `Scale::fill()` (crop to an exact size)
+  - `Scale::fitOnBlur($width, $height, zoom: 0, brightness: 0.5)` (an exact size on a blurred, darkened copy of the picture instead of bars; zoom 0 shows the whole picture, 100 fills the frame). Use it instead of a hand-written `split`/`boxblur`/`overlay` graph in `Custom::video()`
   - `new Crop(...)`, `new Pad(...)`, `Rotate::clockwise()`/`counterClockwise()`/`upsideDown()`/`flipHorizontally()`/`flipVertically()`
   - `new Fps(30)`, `Fade::in()`/`out()`
 - **Audio filters:** `Fade::audioIn()`/`audioOut()`, `Volume::times(0.5)`/`decibels(-6)`, `new Loudnorm(-16, -1.5, 11)`. `Loudnorm` resamples to 48 kHz afterwards (`sampleRate:`, null keeps loudnorm's 192 kHz in dynamic mode).
@@ -567,7 +585,7 @@ $media->ffmpeg()->toneMap(new Tonemap(ToneMapAlgorithm::Mobius, desaturation: 0.
 
 ## Formats
 
-Presets: `Format::copy()`, `h264()`, `hevc()`, `av1()`, `vp9()`, audio-only `aac()`, `mp3()`, `opus()`, `flac()`, plus `webVtt()` and `jpeg()`. Formats are immutable, so every method returns a changed copy:
+Presets: `Format::copy()`, `h264()`, `hevc()`, `av1()`, `vp9()`, audio-only `aac()`, `mp3()`, `opus()`, `flac()`, plus `webVtt()`, `jpeg()` and the looping, silent animations `webp($quality)` and `gif()`. Formats are immutable, so every method returns a changed copy:
 
 <!-- Rate control and streams -->
 ```php
