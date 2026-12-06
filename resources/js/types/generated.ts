@@ -90,6 +90,7 @@ export type PaginatedDataCollection<TKey, TValue> = LengthAwarePaginator<TKey, T
 export type PlaybackSettings = {
   text_language: Language
   encryption: boolean
+  url_lifetime: number
   refresh_before: number
   completion_threshold: number
   renditions: number[]

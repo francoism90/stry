@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace Domain\Videos\Concerns;
 
+use Carbon\CarbonInterface;
 use Domain\Videos\Settings\PlaybackSettings;
 use Foxws\Media\Facades\MediaStream;
-use Illuminate\Support\Facades\Config;
 
 /**
  * Plays the video straight from its best clip through the "videos" media stream, with signed
- * URLs that the player renews before they expire.
+ * URLs that last the URL lifetime in the playback settings and that the player renews before
+ * they expire.
  */
 trait InteractsWithDirectPlay
 {
@@ -24,7 +25,7 @@ trait InteractsWithDirectPlay
      */
     public function getDirectPlayDashUrl(): string
     {
-        return MediaStream::dashUrl('videos', ['video' => $this]);
+        return MediaStream::dashUrl('videos', ['video' => $this], $this->getDirectPlayExpiresAt());
     }
 
     /**
@@ -32,7 +33,7 @@ trait InteractsWithDirectPlay
      */
     public function getDirectPlayHlsUrl(): string
     {
-        return MediaStream::url('videos', ['video' => $this]);
+        return MediaStream::url('videos', ['video' => $this], $this->getDirectPlayExpiresAt());
     }
 
     /**
@@ -40,7 +41,7 @@ trait InteractsWithDirectPlay
      */
     public function getDirectPlayChaptersUrl(): string
     {
-        return MediaStream::chaptersUrl('videos', ['video' => $this]);
+        return MediaStream::chaptersUrl('videos', ['video' => $this], $this->getDirectPlayExpiresAt());
     }
 
     /**
@@ -48,8 +49,17 @@ trait InteractsWithDirectPlay
      */
     public function getDirectPlayRefreshIn(): int
     {
-        $lifetime = Config::integer('media.delivery.url_lifetime', 3600);
+        $settings = app(PlaybackSettings::class);
 
-        return max($lifetime - app(PlaybackSettings::class)->refresh_before, 0);
+        return max($settings->url_lifetime - $settings->refresh_before, 0);
+    }
+
+    /**
+     * When the signed URLs expire, the URL lifetime in the playback settings from now. The URLs in
+     * the playlists they lead to expire with them.
+     */
+    public function getDirectPlayExpiresAt(): CarbonInterface
+    {
+        return now()->addSeconds(app(PlaybackSettings::class)->url_lifetime);
     }
 }

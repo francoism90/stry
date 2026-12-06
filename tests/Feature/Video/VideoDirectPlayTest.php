@@ -54,6 +54,41 @@ it('plays the clip directly', function () {
         ->where('playlist.asset_hls', fn (string $url) => str_contains($url, "/api/v1/direct/{$video->getRouteKey()}/cmaf.m3u8?")));
 });
 
+it('signs the urls for the url lifetime and refreshes them before they expire', function () {
+    $this->freezeTime();
+    PlaybackSettings::fake(['url_lifetime' => 1800, 'refresh_before' => 300]);
+
+    $user = User::factory()->create();
+    $video = Video::factory()->create();
+    createDirectPlayClip($video);
+    $expires = 'expires='.now()->addMinutes(30)->getTimestamp();
+
+    $response = $this->actingAs($user)->get(action([VideoController::class, 'show'], $video));
+
+    $response->assertInertia(fn (Assert $page) => $page
+        ->where('playlist.asset', fn (string $url) => str_contains($url, $expires))
+        ->where('playlist.asset_hls', fn (string $url) => str_contains($url, $expires))
+        ->where('playlist.asset_refresh_in', 1500));
+});
+
+it('keeps the segments valid as long as the link they came from', function () {
+    $this->freezeTime();
+    PlaybackSettings::fake(['url_lifetime' => 1800]);
+
+    $user = User::factory()->create();
+    $video = Video::factory()->create();
+    createDirectPlayClip($video);
+
+    $manifest = simplexml_load_string((string) $this->actingAs($user)->get($video->getDirectPlayDashUrl())->assertOk()->getContent());
+    $segmentUrl = (string) $manifest->Period->AdaptationSet[0]->Representation->SegmentList->SegmentURL[1]['media'];
+
+    $this->travel(20)->minutes();
+    $this->actingAs($user)->get($segmentUrl)->assertOk();
+
+    $this->travel(11)->minutes();
+    $this->actingAs($user)->get($segmentUrl)->assertForbidden();
+});
+
 it('has nothing to play before the video has a clip', function () {
     $user = User::factory()->create();
     $video = Video::factory()->create();
