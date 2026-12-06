@@ -44,6 +44,7 @@ class VideoResource extends JsonResource
             'captioned' => $this->captioned,
             'thumb' => $this->thumb,
             'thumb_srcset' => $this->thumb_srcset,
+            'preview' => $this->preview,
             'chapters_vtt' => $this->chapters_vtt,
             'duration' => $this->duration,
             'timestamp' => $this->timestamp,

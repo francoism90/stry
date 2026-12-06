@@ -110,6 +110,7 @@ export type ProcessingSettings = {
   extract_captions: boolean
   extract_chapters: boolean
   extract_storyboard: boolean
+  create_previews: boolean
   create_renditions: boolean
   warm_streams: boolean
   import_batch_size: number

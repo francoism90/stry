@@ -237,6 +237,7 @@ export type Video = Model & {
   snapshot?: number
   thumb: string | null
   thumb_srcset: string | null
+  preview: string | null
   chapters_vtt: string | null
   adult: boolean
   captioned: boolean
