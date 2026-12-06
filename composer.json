@@ -19,7 +19,7 @@
         "foxws/laravel-ab-av1": "^4.3.0",
         "foxws/laravel-ddd": "^2.0.1",
         "foxws/laravel-essentials": "^3.3.0",
-        "foxws/laravel-media": "^0.9.0",
+        "foxws/laravel-media": "^0.9.1",
         "foxws/laravel-modelcache": "^3.0",
         "foxws/laravel-podman": "^8.1",
         "foxws/laravel-pwa": "^3.0",
