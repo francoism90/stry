@@ -3,8 +3,8 @@ import { useVideo } from '@/composables/video'
 import { show } from '@/routes/videos'
 import type { Video } from '@/types'
 import { watchedFraction } from '@/utils/duration'
-import { usePreferredReducedMotion } from '@vueuse/core'
-import { computed, ref } from 'vue'
+import { unrefElement, useEventListener, usePreferredReducedMotion } from '@vueuse/core'
+import { computed, ref, useTemplateRef } from 'vue'
 import VideoProgressBar from './VideoProgressBar.vue'
 import VideoTags from './VideoTags.vue'
 
@@ -23,6 +23,7 @@ const isSaved = ref(props.item.saved ?? false)
 
 const progressFraction = computed(() => watchedFraction(props.item.progress, props.item.duration))
 
+const card = useTemplateRef('card')
 const reducedMotion = usePreferredReducedMotion()
 const isPreviewing = ref(false)
 const isPreviewLoaded = ref(false)
@@ -30,6 +31,9 @@ const isPreviewLoaded = ref(false)
 /**
  * Loops the preview while a mouse hovers the card, and removes it when the mouse leaves, which
  * stops its download. Touch screens and visitors who prefer less motion keep the still thumbnail.
+ *
+ * The listeners go on the card's root: its header has pointer-events-none, so the link that covers
+ * the card receives the clicks, and the thumbnail itself never sees the pointer.
  */
 const startPreview = (event: PointerEvent): void => {
   if (!props.item.preview || event.pointerType !== 'mouse' || reducedMotion.value === 'reduce') return
@@ -42,6 +46,9 @@ const stopPreview = (): void => {
   isPreviewLoaded.value = false
 }
 
+useEventListener(() => unrefElement(card), 'pointerenter', startPreview)
+useEventListener(() => unrefElement(card), 'pointerleave', stopPreview)
+
 /**
  * Saves the video without reloading the list, so the infinite scroll keeps its pages.
  */
@@ -53,6 +60,7 @@ const save = (): void => {
 
 <template>
   <UBlogPost
+    ref="card"
     variant="naked"
     :title="item.title"
     :date="item.released ?? undefined"
@@ -66,11 +74,7 @@ const save = (): void => {
     }"
   >
     <template #header>
-      <div
-        class="relative overflow-hidden rounded-lg bg-muted"
-        @pointerenter="startPreview"
-        @pointerleave="stopPreview"
-      >
+      <div class="relative overflow-hidden rounded-lg bg-muted">
         <img
           v-if="item.thumb"
           :src="item.thumb"
