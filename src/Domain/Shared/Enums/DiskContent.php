@@ -17,6 +17,7 @@ enum DiskContent: string implements Enumerable
     case Conversions = 'conversions';
     case Thumbnails = 'thumbnails';
     case Reels = 'reels';
+    case Previews = 'previews';
     case Transcodes = 'transcodes';
     case Import = 'import';
     case Exports = 'exports';
@@ -30,6 +31,7 @@ enum DiskContent: string implements Enumerable
             self::Conversions => __('Conversions'),
             self::Thumbnails => __('Thumbnails'),
             self::Reels => __('Reels'),
+            self::Previews => __('Previews'),
             self::Transcodes => __('Transcodes'),
             self::Import => __('Import'),
             self::Exports => __('Exports'),
@@ -52,7 +54,7 @@ enum DiskContent: string implements Enumerable
     {
         return match ($this) {
             self::Videos, self::Captions => 'media',
-            self::Conversions, self::Thumbnails, self::Reels => 'conversions',
+            self::Conversions, self::Thumbnails, self::Reels, self::Previews => 'conversions',
             self::Transcodes => 'cache',
             self::Import => 'import',
             self::Exports => 'exports',
@@ -65,7 +67,7 @@ enum DiskContent: string implements Enumerable
      */
     public function requiresTemporaryUrls(): bool
     {
-        return in_array($this, [self::Conversions, self::Thumbnails, self::Reels], true);
+        return in_array($this, [self::Conversions, self::Thumbnails, self::Reels, self::Previews], true);
     }
 
     /**

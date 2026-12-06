@@ -62,8 +62,8 @@ function s3Disk(string $name, ?string $key = 'AKIAEXAMPLEKEY12', ?string $secret
         'path' => '',
         'visibility' => 'private',
         'serve' => false,
-        'contents' => ['conversions', 'thumbnails', 'reels'],
-        'default_for' => ['conversions', 'thumbnails', 'reels'],
+        'contents' => ['conversions', 'thumbnails', 'reels', 'previews'],
+        'default_for' => ['conversions', 'thumbnails', 'reels', 'previews'],
         'bucket' => 'conversions',
         'region' => 'us-east-1',
         'endpoint' => 'https://s3.example.com',
@@ -83,7 +83,7 @@ function storageDisks(array $extra = [], ?array $conversions = null): array
         localDisk('media', ['videos', 'captions'], ['videos', 'captions']),
         localDisk('import', ['import'], ['import']),
         localDisk('exports', ['exports'], ['exports']),
-        $conversions ?? localDisk('conversions', ['conversions', 'thumbnails', 'reels'], ['conversions', 'thumbnails', 'reels'], serve: true),
+        $conversions ?? localDisk('conversions', ['conversions', 'thumbnails', 'reels', 'previews'], ['conversions', 'thumbnails', 'reels', 'previews'], serve: true),
         localDisk('snapshots', ['snapshots'], ['snapshots']),
         ...$extra,
     ];
@@ -164,7 +164,7 @@ it('rejects two default disks for the same content', function () {
 
 it('rejects a local disk that does not serve its files for thumbnails', function () {
     $response = $this->actingAs($this->admin)->patch(action([StorageSettingsController::class, 'update']), [
-        'disks' => storageDisks(conversions: localDisk('conversions', ['conversions', 'thumbnails', 'reels'], ['conversions', 'thumbnails', 'reels'])),
+        'disks' => storageDisks(conversions: localDisk('conversions', ['conversions', 'thumbnails', 'reels', 'previews'], ['conversions', 'thumbnails', 'reels', 'previews'])),
     ]);
 
     $response->assertInvalid(['disks.3']);
