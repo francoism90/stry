@@ -6,6 +6,7 @@ namespace Domain\Videos\Listeners;
 
 use Domain\Videos\Events\VideoHasBeenAddedEvent;
 use Domain\Videos\Events\VideoHasBeenUpdatedEvent;
+use Domain\Videos\Pipes\CreateVideoPreview;
 use Domain\Videos\Pipes\ExtractVideoCaptions;
 use Domain\Videos\Pipes\ExtractVideoChapters;
 use Domain\Videos\Pipes\ExtractVideoThumbnails;
@@ -64,6 +65,7 @@ class ProcessVideo implements ShouldQueueAfterCommit
                 ExtractVideoCaptions::class,
                 ExtractVideoChapters::class,
                 ExtractVideoThumbnails::class,
+                CreateVideoPreview::class,
                 QueueVideoReel::class,
                 QueueVideoStream::class,
                 MarkVideoAsVerified::class,

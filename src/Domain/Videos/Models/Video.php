@@ -16,6 +16,7 @@ use Domain\Transcodes\Concerns\InteractsWithTranscodes;
 use Domain\Users\Concerns\InteractsWithUser;
 use Domain\Videos\Collections\VideoCollection;
 use Domain\Videos\Concerns\InteractsWithDirectPlay;
+use Domain\Videos\Concerns\InteractsWithPreviews;
 use Domain\Videos\Concerns\InteractsWithProgress;
 use Domain\Videos\Concerns\InteractsWithReels;
 use Domain\Videos\QueryBuilders\VideoQueryBuilder;
@@ -74,6 +75,7 @@ class Video extends Model implements HasMedia
     use InteractsWithMedia;
 
     use InteractsWithModelCache;
+    use InteractsWithPreviews;
     use InteractsWithProgress;
     use InteractsWithReels;
     use InteractsWithTranscodes;
@@ -183,6 +185,12 @@ class Video extends Model implements HasMedia
             ->useDisk(static::getReelsDisk())
             ->singleFile()
             ->acceptsMimeTypes(['video/av1', 'video/mp4']);
+
+        $this
+            ->addMediaCollection('previews')
+            ->useDisk(static::getPreviewsDisk())
+            ->singleFile()
+            ->acceptsMimeTypes(['image/webp']);
     }
 
     public function registerMediaConversions(?BaseMedia $media = null): void
@@ -449,6 +457,16 @@ class Video extends Model implements HasMedia
     {
         return Attribute::make(
             get: fn (): ?string => $this->thumbnailUrl(),
+        )->shouldCache();
+    }
+
+    /**
+     * @return Attribute<?string, never>
+     */
+    protected function preview(): Attribute
+    {
+        return Attribute::make(
+            get: fn (): ?string => $this->getPreviewUrl(),
         )->shouldCache();
     }
 

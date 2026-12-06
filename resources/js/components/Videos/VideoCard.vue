@@ -3,6 +3,7 @@ import { useVideo } from '@/composables/video'
 import { show } from '@/routes/videos'
 import type { Video } from '@/types'
 import { watchedFraction } from '@/utils/duration'
+import { usePreferredReducedMotion } from '@vueuse/core'
 import { computed, ref } from 'vue'
 import VideoProgressBar from './VideoProgressBar.vue'
 import VideoTags from './VideoTags.vue'
@@ -21,6 +22,25 @@ const { toggleSave } = useVideo()
 const isSaved = ref(props.item.saved ?? false)
 
 const progressFraction = computed(() => watchedFraction(props.item.progress, props.item.duration))
+
+const reducedMotion = usePreferredReducedMotion()
+const isPreviewing = ref(false)
+const isPreviewLoaded = ref(false)
+
+/**
+ * Plays the preview while a mouse hovers the card. It only loads on the first hover, and touch
+ * screens and visitors who prefer less motion keep the still thumbnail.
+ */
+const startPreview = (event: PointerEvent): void => {
+  if (!props.item.preview || event.pointerType !== 'mouse' || reducedMotion.value === 'reduce') return
+
+  isPreviewing.value = true
+}
+
+const stopPreview = (): void => {
+  isPreviewing.value = false
+  isPreviewLoaded.value = false
+}
 
 /**
  * Saves the video without reloading the list, so the infinite scroll keeps its pages.
@@ -46,7 +66,11 @@ const save = (): void => {
     }"
   >
     <template #header>
-      <div class="relative overflow-hidden rounded-lg bg-muted">
+      <div
+        class="relative overflow-hidden rounded-lg bg-muted"
+        @pointerenter="startPreview"
+        @pointerleave="stopPreview"
+      >
         <img
           v-if="item.thumb"
           :src="item.thumb"
@@ -61,6 +85,17 @@ const save = (): void => {
         <div
           v-else
           class="aspect-video w-full"
+        />
+
+        <img
+          v-if="isPreviewing && item.preview"
+          :src="item.preview"
+          alt=""
+          aria-hidden="true"
+          class="absolute inset-0 size-full object-cover transition-opacity duration-200"
+          :class="isPreviewLoaded ? 'opacity-100' : 'opacity-0'"
+          decoding="async"
+          @load="isPreviewLoaded = true"
         />
 
         <div

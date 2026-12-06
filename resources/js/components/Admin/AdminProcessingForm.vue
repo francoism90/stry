@@ -11,6 +11,7 @@ const form = useForm(update(), {
   extract_captions: true,
   extract_chapters: true,
   extract_storyboard: true,
+  create_previews: true,
   create_renditions: false,
   warm_streams: true,
   import_batch_size: 10,
@@ -23,6 +24,7 @@ onMounted(() =>
         extract_captions: data.extract_captions,
         extract_chapters: data.extract_chapters,
         extract_storyboard: data.extract_storyboard,
+        create_previews: data.create_previews,
         create_renditions: data.create_renditions,
         warm_streams: data.warm_streams,
         import_batch_size: data.import_batch_size,
@@ -116,6 +118,18 @@ const fieldClass = 'flex max-sm:flex-col justify-between items-start gap-4'
           :class="fieldClass"
         >
           <USwitch v-model="form.extract_storyboard" />
+        </UFormField>
+
+        <USeparator />
+
+        <UFormField
+          label="Create previews"
+          description="Make a short, silent preview of a video that plays when its card is hovered."
+          name="create_previews"
+          :error="form.errors.create_previews"
+          :class="fieldClass"
+        >
+          <USwitch v-model="form.create_previews" />
         </UFormField>
 
         <USeparator />
