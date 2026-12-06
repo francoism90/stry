@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6a0d8ceaef84ef22e492340e01b80ac5",
+    "content-hash": "fb2e2291929be4fd70badb5112d53ac3",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -1442,16 +1442,16 @@
         },
         {
             "name": "foxws/laravel-media",
-            "version": "0.9.0",
+            "version": "0.9.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/foxws/laravel-media.git",
-                "reference": "582187c3a7224ff47f7c9479b638c277b5e6c5fb"
+                "reference": "4469480657fde6d8725c4d8ed0f4f39cd49a016a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/foxws/laravel-media/zipball/582187c3a7224ff47f7c9479b638c277b5e6c5fb",
-                "reference": "582187c3a7224ff47f7c9479b638c277b5e6c5fb",
+                "url": "https://api.github.com/repos/foxws/laravel-media/zipball/4469480657fde6d8725c4d8ed0f4f39cd49a016a",
+                "reference": "4469480657fde6d8725c4d8ed0f4f39cd49a016a",
                 "shasum": ""
             },
             "require": {
@@ -1523,7 +1523,7 @@
             ],
             "support": {
                 "issues": "https://github.com/foxws/laravel-media/issues",
-                "source": "https://github.com/foxws/laravel-media/tree/0.9.0"
+                "source": "https://github.com/foxws/laravel-media/tree/0.9.1"
             },
             "funding": [
                 {
@@ -1531,8 +1531,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-06T13:00:33+00:00",
-            "published-time": "2026-12-06T13:24:02+00:00"
+            "time": "2026-12-06T15:44:27+00:00",
+            "published-time": "2026-12-06T15:59:51+00:00"
         },
         {
             "name": "foxws/laravel-modelcache",
