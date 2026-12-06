@@ -15,6 +15,12 @@ class PlaybackSettings extends Settings
 
     public bool $encryption = false;
 
+    /**
+     * Seconds the signed stream URLs given to the player stay valid, including every playlist,
+     * segment and key URL they lead to.
+     */
+    public int $url_lifetime = 14400;
+
     public int $refresh_before = 300;
 
     /**

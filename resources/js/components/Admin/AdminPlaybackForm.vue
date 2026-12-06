@@ -13,6 +13,7 @@ const renditionOptions = ref<PlaybackSettingsResponse['rendition_options']>([])
 const form = useForm<PlaybackSettings>(update(), {
   text_language: 'en',
   encryption: false,
+  url_lifetime: 14400,
   refresh_before: 0,
   completion_threshold: 0.95,
   renditions: [],
@@ -116,6 +117,22 @@ const renditions = computed({
           :class="fieldClass"
         >
           <USwitch v-model="form.encryption" />
+        </UFormField>
+
+        <USeparator />
+
+        <UFormField
+          label="URL lifetime"
+          description="How many seconds the signed stream URLs given to the player stay valid, including every segment they lead to."
+          name="url_lifetime"
+          :error="form.errors.url_lifetime"
+          :class="fieldClass"
+        >
+          <UInputNumber
+            v-model="form.url_lifetime"
+            class="w-56"
+            :min="60"
+          />
         </UFormField>
 
         <USeparator />

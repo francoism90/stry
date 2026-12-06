@@ -53,12 +53,16 @@ class RouteServiceProvider extends ServiceProvider
         Route::pattern('query', '.*');
     }
 
+    /**
+     * The stream's URLs are signed for a minute at least, and otherwise until the link the player
+     * started from expires, which lasts the URL lifetime in the playback settings.
+     */
     protected function configureMediaStreams(): void
     {
         MediaStream::define('videos', function (Video $video, CreateVideoDirectStream $action): DirectStream {
             Gate::authorize('view', $video);
 
             return $action->handle($video);
-        })->signed();
+        })->signed(lifetime: 60);
     }
 }

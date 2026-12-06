@@ -17,6 +17,7 @@ it('allows a super-admin to fetch playback settings', function () {
     $response->assertExactJson([
         'text_language' => Language::English->value,
         'encryption' => false,
+        'url_lifetime' => 14400,
         'refresh_before' => 300,
         'completion_threshold' => 0.95,
         'renditions' => [],
@@ -46,6 +47,7 @@ it('allows a super-admin to update playback settings', function () {
     $response = $this->actingAs($user)->patch(action([PlaybackSettingsController::class, 'update']), [
         'text_language' => 'nl',
         'encryption' => true,
+        'url_lifetime' => 1800,
         'refresh_before' => 120,
         'completion_threshold' => 0.9,
         'renditions' => [480, '2160', 1440],
@@ -58,6 +60,7 @@ it('allows a super-admin to update playback settings', function () {
 
     expect($settings->text_language)->toBe(Language::Dutch)
         ->and($settings->encryption)->toBeTrue()
+        ->and($settings->url_lifetime)->toBe(1800)
         ->and($settings->refresh_before)->toBe(120)
         ->and($settings->completion_threshold)->toBe(0.9)
         ->and($settings->renditions)->toBe([2160, 1440, 480]);
@@ -105,3 +108,18 @@ it('rejects a completion threshold outside the allowed range', function () {
 
     $response->assertInvalid(['completion_threshold']);
 });
+
+it('rejects a url lifetime the player cannot refresh in time', function (array $input, string $field) {
+    PlaybackSettings::fake(['url_lifetime' => 1800, 'refresh_before' => 300]);
+    $user = User::factory()->create();
+    $user->assignRole('super-admin');
+
+    $response = $this->actingAs($user)->patch(action([PlaybackSettingsController::class, 'update']), $input);
+
+    $response->assertInvalid([$field]);
+})->with([
+    'shorter than a minute' => [['url_lifetime' => 30, 'refresh_before' => 0], 'url_lifetime'],
+    'not longer than the saved refresh' => [['url_lifetime' => 300], 'url_lifetime'],
+    'a refresh not shorter than the saved lifetime' => [['refresh_before' => 1800], 'refresh_before'],
+    'a refresh not shorter than the new lifetime' => [['url_lifetime' => 600, 'refresh_before' => 900], 'refresh_before'],
+]);
