@@ -346,7 +346,7 @@ const fieldClass = 'flex max-sm:flex-col justify-between items-start gap-4'
           <UFormField
             v-else
             label="Serve files"
-            description="Let browsers load files through temporary URLs. Required for conversions, thumbnails and reels."
+            description="Let browsers load files through temporary URLs. Required for conversions, thumbnails, reels and previews."
             :error="error(index, 'serve')"
             :class="fieldClass"
           >

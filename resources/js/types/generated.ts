@@ -47,6 +47,7 @@ export type DiskContent =
   | 'conversions'
   | 'thumbnails'
   | 'reels'
+  | 'previews'
   | 'transcodes'
   | 'import'
   | 'exports'

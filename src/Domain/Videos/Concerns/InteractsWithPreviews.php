@@ -15,7 +15,7 @@ trait InteractsWithPreviews
 {
     public static function getPreviewsDisk(): string
     {
-        return DiskContent::Thumbnails->disk();
+        return DiskContent::Previews->disk();
     }
 
     public function hasPreview(): bool
