@@ -107,6 +107,18 @@ it('redirects to home after deleting a video', function () {
     $this->assertSoftDeleted($video);
 });
 
+it('redirects back to the library after deleting a video from it', function () {
+    $user = User::factory()->create();
+    $video = Video::factory()->for($user)->create();
+
+    $response = $this->actingAs($user)
+        ->from(action([VideoController::class, 'index'], ['page' => 2]))
+        ->delete(action([VideoController::class, 'destroy'], $video));
+
+    $response->assertRedirect(action([VideoController::class, 'index'], ['page' => 2]));
+    $this->assertSoftDeleted($video);
+});
+
 it('forbids a non-owner from deleting a video', function () {
     $user = User::factory()->create();
     $video = Video::factory()->create();

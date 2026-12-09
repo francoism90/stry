@@ -16,10 +16,12 @@ use Foxws\ScoutBuilder\AllowedFilter;
 use Foxws\ScoutBuilder\AllowedSort;
 use Foxws\ScoutBuilder\ScoutBuilder;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 use Modules\Api\Videos\Requests\VideoUpdateRequest;
@@ -119,7 +121,7 @@ class VideoController implements HasMiddleware
         return back();
     }
 
-    public function destroy(Video $video): RedirectResponse
+    public function destroy(Video $video, Request $request): RedirectResponse
     {
         Gate::authorize('delete', $video);
 
@@ -129,6 +131,10 @@ class VideoController implements HasMiddleware
         // Notify the user
         toast(title: (string) $video->name, description: __('The video has been deleted.'), type: 'warning');
 
-        return redirect()->route('home');
+        if (Str::before((string) $request->header('referer'), '?') === route('videos.show', $video)) {
+            return redirect()->route('home');
+        }
+
+        return back();
     }
 }
