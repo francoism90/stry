@@ -24,15 +24,6 @@ class VideoQueryBuilder extends Builder
      */
     public const int SHUFFLE_MODULUS = 1000003;
 
-    /**
-     * @param  iterable<array-key, string>  $ulids
-     * @return self<TModel>
-     */
-    public function options(iterable $ulids): self
-    {
-        return $this->whereIn('ulid', $ulids);
-    }
-
     /** @return self<TModel> */
     public function failed(): self
     {
