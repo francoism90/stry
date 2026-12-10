@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { QueryInjectionKey } from '@/composables/query'
+import { FilterToolbarActionsTarget, QueryInjectionKey } from '@/composables/query'
 import type { OptionItem } from '@/types'
 import { inject } from 'vue'
 
@@ -43,6 +43,11 @@ const { form, onSubmit } = inject(QueryInjectionKey)!
     </template>
 
     <template #right>
+      <div
+        :id="FilterToolbarActionsTarget.slice(1)"
+        class="flex items-center gap-2 empty:hidden"
+      />
+
       <USelect
         v-if="sorters"
         v-model="form.sort"

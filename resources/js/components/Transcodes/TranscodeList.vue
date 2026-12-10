@@ -1,8 +1,12 @@
 <script setup lang="ts">
+import TranscodeBulkDeleteController from '@/actions/Modules/Web/Transcodes/Controllers/TranscodeBulkDeleteController'
 import VideoDispatchTranscodeController from '@/actions/Modules/Web/Videos/Controllers/VideoDispatchTranscodeController'
 import TranscodeDeleteModal from '@/components/Transcodes/TranscodeDeleteModal.vue'
 import TranscodeImportModal from '@/components/Transcodes/TranscodeImportModal.vue'
+import BulkDeleteButton from '@/components/Ui/BulkDeleteButton.vue'
+import BulkToolbar from '@/components/Ui/BulkToolbar.vue'
 import ResourceRow from '@/components/Ui/ResourceRow.vue'
+import { useSelection } from '@/composables/selection'
 import type { Transcode, Video } from '@/types'
 import { router } from '@inertiajs/vue3'
 
@@ -21,6 +25,9 @@ const stateColors: Record<string, string> = {
 
 const description = (item: Transcode): string =>
   [item.encoder, item.file_size, item.error_message].filter(Boolean).join(' · ')
+
+// Bulk deleting is for the transcodes index; the list inside a video's edit modal stays as it is
+const { selected, allSelected, isSelected, toggle, clear } = useSelection(() => (props.video ? [] : props.items))
 
 const createTranscode = (): void =>
   void router.post(VideoDispatchTranscodeController.url(props.video!.id), {}, { preserveScroll: true })
@@ -65,54 +72,76 @@ const createTranscode = (): void =>
       </div>
     </div>
 
-    <ul
-      v-else-if="items.length"
-      class="flex flex-col gap-1"
-    >
-      <ResourceRow
-        v-for="item in items"
-        :key="item.id"
-        :title="video ? item.id : (item.resource?.label ?? item.id)"
-        :description="description(item)"
+    <template v-else-if="items.length">
+      <BulkToolbar
+        v-if="!video"
+        v-model:all-selected="allSelected"
+        :count="selected.length"
+        label="transcodes"
       >
-        <template #leading>
-          <span
-            class="grid size-10 shrink-0 place-items-center rounded-full bg-(--glass-strong)"
-            :class="stateColors[item.state.color ?? ''] ?? 'text-muted'"
-            aria-hidden="true"
-          >
-            <UIcon
-              :name="item.processing ? 'i-lucide-loader-circle' : item.state.icon || 'i-lucide-film'"
-              class="size-5"
-              :class="{ 'animate-spin': item.processing }"
+        <BulkDeleteButton
+          :url="TranscodeBulkDeleteController.url()"
+          field="transcodes"
+          :selected="selected"
+          singular="transcode"
+          plural="transcodes"
+          @done="clear"
+        />
+      </BulkToolbar>
+
+      <ul class="flex flex-col gap-1">
+        <ResourceRow
+          v-for="item in items"
+          :key="item.id"
+          :title="video ? item.id : (item.resource?.label ?? item.id)"
+          :description="description(item)"
+        >
+          <template #leading>
+            <UCheckbox
+              v-if="!video"
+              :model-value="isSelected(item)"
+              :aria-label="`Select transcode ${item.id}`"
+              @update:model-value="(value) => toggle(item, value)"
             />
-          </span>
-        </template>
 
-        <template #meta>
-          <UBadge
-            :label="item.state.label"
-            :color="item.state.color"
-            variant="subtle"
-            size="sm"
-            class="rounded-full"
-          />
-        </template>
+            <span
+              class="grid size-10 shrink-0 place-items-center rounded-full bg-(--glass-strong)"
+              :class="stateColors[item.state.color ?? ''] ?? 'text-muted'"
+              aria-hidden="true"
+            >
+              <UIcon
+                :name="item.processing ? 'i-lucide-loader-circle' : item.state.icon || 'i-lucide-film'"
+                class="size-5"
+                :class="{ 'animate-spin': item.processing }"
+              />
+            </span>
+          </template>
 
-        <template #actions>
-          <TranscodeDeleteModal :item="item">
-            <UButton
-              icon="i-lucide-trash-2"
-              :aria-label="`Delete transcode ${item.id}`"
-              color="error"
-              variant="ghost"
+          <template #meta>
+            <UBadge
+              :label="item.state.label"
+              :color="item.state.color"
+              variant="subtle"
               size="sm"
               class="rounded-full"
             />
-          </TranscodeDeleteModal>
-        </template>
-      </ResourceRow>
-    </ul>
+          </template>
+
+          <template #actions>
+            <TranscodeDeleteModal :item="item">
+              <UButton
+                icon="i-lucide-trash-2"
+                :aria-label="`Delete transcode ${item.id}`"
+                color="error"
+                variant="ghost"
+                size="sm"
+                class="rounded-full"
+              />
+            </TranscodeDeleteModal>
+          </template>
+        </ResourceRow>
+      </ul>
+    </template>
 
     <UEmpty
       v-else-if="!video"

@@ -16,6 +16,8 @@ use Modules\Web\Settings\Controllers\ReelSettingsController;
 use Modules\Web\Settings\Controllers\SnapshotSettingsController;
 use Modules\Web\Settings\Controllers\StorageSettingsController;
 use Modules\Web\Shuffle\Controllers\ShuffleController;
+use Modules\Web\Transcodes\Controllers\TranscodeBulkDeleteController;
+use Modules\Web\Users\Controllers\UserBulkDeleteController;
 use Modules\Web\Users\Controllers\UserSettingsController;
 use Modules\Web\Videos\Controllers\VideoBulkController;
 use Modules\Web\Videos\Controllers\VideoDispatchTranscodeController;
@@ -57,6 +59,16 @@ Route::prefix('/notifications')->name('notifications.')->group(function () {
 
 // Shuffle
 Route::get('/shuffle/{type}', ShuffleController::class)->name('shuffle');
+
+// Users
+Route::prefix('/users')->name('users.')->group(function () {
+    Route::post('/bulk-delete', UserBulkDeleteController::class)->name('bulk-delete');
+});
+
+// Transcodes
+Route::prefix('/transcodes')->name('transcodes.')->group(function () {
+    Route::post('/bulk-delete', TranscodeBulkDeleteController::class)->name('bulk-delete');
+});
 
 // Videos
 Route::prefix('/videos')->name('videos.')->group(function () {

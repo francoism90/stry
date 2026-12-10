@@ -1,11 +1,13 @@
 <script setup lang="ts">
+import BulkToolbar from '@/components/Ui/BulkToolbar.vue'
 import VideoBulkActions from '@/components/Videos/VideoBulkActions.vue'
 import VideoDeleteModal from '@/components/Videos/VideoDeleteModal.vue'
 import VideoEditModal from '@/components/Videos/VideoEditModal.vue'
 import VideoRow from '@/components/Videos/VideoRow.vue'
+import { useSelection } from '@/composables/selection'
 import { show } from '@/routes/videos'
 import type { OptionItem, Video } from '@/types'
-import { computed, ref, watch } from 'vue'
+import { ref } from 'vue'
 
 const props = defineProps<{
   items?: Video[] | undefined
@@ -15,36 +17,7 @@ const props = defineProps<{
 const editingItem = ref<Video>()
 const isEditModalOpen = ref(false)
 
-const selected = ref<string[]>([])
-
-// Drop selected videos that are no longer listed, for example after they were deleted
-watch(
-  () => props.items,
-  (items) => {
-    const ids = new Set(items?.map((item) => item.id))
-
-    selected.value = selected.value.filter((id) => ids.has(id))
-  },
-)
-
-const allSelected = computed<boolean | 'indeterminate'>({
-  get: () => {
-    if (!selected.value.length) {
-      return false
-    }
-
-    return selected.value.length === props.items?.length ? true : 'indeterminate'
-  },
-  set: (value) => {
-    selected.value = value === true ? (props.items?.map((item) => item.id) ?? []) : []
-  },
-})
-
-const isSelected = (item: Video): boolean => selected.value.includes(item.id)
-
-const toggle = (item: Video, value: boolean | 'indeterminate'): void => {
-  selected.value = value === true ? [...selected.value, item.id] : selected.value.filter((id) => id !== item.id)
-}
+const { selected, allSelected, isSelected, toggle, clear } = useSelection(() => props.items)
 
 const edit = (item: Video): void => {
   editingItem.value = item
@@ -73,21 +46,16 @@ const edit = (item: Video): void => {
     </div>
 
     <template v-else-if="items.length">
-      <div class="sticky top-0 z-10 flex items-center gap-3 rounded-lg bg-default/75 px-2 py-1 backdrop-blur">
-        <UCheckbox
-          v-model="allSelected"
-          aria-label="Select all videos"
-        />
-
-        <span class="flex-1 text-sm text-muted">
-          {{ selected.length ? `${selected.length} selected` : 'Select all' }}
-        </span>
-
+      <BulkToolbar
+        v-model:all-selected="allSelected"
+        :count="selected.length"
+        label="videos"
+      >
         <VideoBulkActions
           :selected="selected"
-          @done="selected = []"
+          @done="clear"
         />
-      </div>
+      </BulkToolbar>
 
       <ul class="flex flex-col gap-1">
         <VideoRow

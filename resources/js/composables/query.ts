@@ -7,6 +7,9 @@ export type QueryContext = ReturnType<typeof useQuery>
 // FilterToolbar (scope/sort) and GlobalSearch live in separate parts of the
 // layout tree, so they share one useQuery() instance via provide/inject
 // instead of each keeping its own copy of the query state.
+// Pages render their own controls, such as bulk actions, into this spot of the FilterToolbar
+export const FilterToolbarActionsTarget = '#filter-toolbar-actions'
+
 export const QueryInjectionKey: InjectionKey<QueryContext> = Symbol('query')
 
 export function useQuery(options: {
