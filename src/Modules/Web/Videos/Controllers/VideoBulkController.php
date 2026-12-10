@@ -29,7 +29,7 @@ class VideoBulkController implements HasMiddleware
         $action = $request->bulkAction();
 
         $videos = Video::query()
-            ->options($request->videoIds())
+            ->whereUlid($request->videoIds())
             ->get();
 
         $videos->each(fn (Video $video) => Gate::authorize($action->ability(), $video));
