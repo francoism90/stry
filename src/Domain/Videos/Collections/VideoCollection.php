@@ -35,4 +35,12 @@ class VideoCollection extends Collection
             $video->setWatchTimeFor($user, (float) data_get(json_decode($viewed->options ?? '[]', true), 'time', 0));
         });
     }
+
+    /**
+     * The combined size of the clips of every video, in bytes.
+     */
+    public function totalSizeInBytes(): int
+    {
+        return (int) $this->sum(fn (Video $video): int => (int) $video->total_size);
+    }
 }
