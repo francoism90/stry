@@ -45,7 +45,7 @@
         "typescript": "^6.0.3",
         "vite": "catalog:",
         "vite-plus": "catalog:",
-        "vue-tsc": "^3.4.0"
+        "vue-tsc": "^3.4.1"
     },
     "optionalDependencies": {
         "@laravel/multiplex": "^0.4.5"
