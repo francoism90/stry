@@ -24,6 +24,8 @@ const progressFraction = computed(() => watchedFraction(props.item.progress, pro
   <li
     class="group/row flex items-center gap-3 rounded-lg border border-transparent p-2 transition-colors hover:border-(--glass-border) hover:bg-(--glass)"
   >
+    <slot name="leading" />
+
     <ULink
       :to="show.url(item.id)"
       :aria-label="`Play ${item.title}`"

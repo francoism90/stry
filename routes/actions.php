@@ -17,6 +17,7 @@ use Modules\Web\Settings\Controllers\SnapshotSettingsController;
 use Modules\Web\Settings\Controllers\StorageSettingsController;
 use Modules\Web\Shuffle\Controllers\ShuffleController;
 use Modules\Web\Users\Controllers\UserSettingsController;
+use Modules\Web\Videos\Controllers\VideoBulkController;
 use Modules\Web\Videos\Controllers\VideoDispatchTranscodeController;
 use Modules\Web\Videos\Controllers\VideoExportController;
 use Modules\Web\Videos\Controllers\VideoImportController;
@@ -59,6 +60,7 @@ Route::get('/shuffle/{type}', ShuffleController::class)->name('shuffle');
 
 // Videos
 Route::prefix('/videos')->name('videos.')->group(function () {
+    Route::post('/bulk', VideoBulkController::class)->name('bulk');
     Route::post('/import', VideoImportController::class)->name('import');
     Route::post('/{video}/export', VideoExportController::class)->name('export');
     Route::post('/{video}/like', VideoLikeController::class)->name('like');
