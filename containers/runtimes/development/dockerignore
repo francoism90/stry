@@ -71,6 +71,7 @@ resources/js/routes
 resources/js/wayfinder
 skills-lock.json
 storage/**/*.php
+storage/app/library
 storage/debugbar/*
 storage/pail
 tests
