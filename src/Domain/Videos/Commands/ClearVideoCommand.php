@@ -7,6 +7,7 @@ namespace Domain\Videos\Commands;
 use Domain\Videos\Models\Video;
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Console\Isolatable;
+use Illuminate\Support\Number;
 
 use function Laravel\Prompts\confirm;
 use function Laravel\Prompts\info;
@@ -30,7 +31,7 @@ class ClearVideoCommand extends Command implements Isolatable
     {
         $videos = spin(
             message: 'Retrieving deleted videos...',
-            callback: fn () => Video::onlyTrashed()->lazy(),
+            callback: fn () => Video::onlyTrashed()->with('media')->get(),
         );
 
         if ($videos->isEmpty()) {
@@ -48,7 +49,12 @@ class ClearVideoCommand extends Command implements Isolatable
             ])->all(),
         );
 
-        if ($this->option('force') || confirm("Are you sure you want to force-delete these {$videos->count()} videos?")) {
+        $count = trans_choice(':count video|:count videos', $videos->count());
+        $totalSize = Number::fileSize($videos->totalSizeInBytes());
+
+        info("{$count}, {$totalSize} in total");
+
+        if ($this->option('force') || confirm("Force-delete {$count} ({$totalSize})?")) {
             $videos->each(function (Video $video) {
                 if (! $video->trashed()) {
                     return;
