@@ -1,18 +1,50 @@
 <script setup lang="ts">
+import VideoBulkActions from '@/components/Videos/VideoBulkActions.vue'
 import VideoDeleteModal from '@/components/Videos/VideoDeleteModal.vue'
 import VideoEditModal from '@/components/Videos/VideoEditModal.vue'
 import VideoRow from '@/components/Videos/VideoRow.vue'
 import { show } from '@/routes/videos'
 import type { OptionItem, Video } from '@/types'
-import { ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 
-defineProps<{
+const props = defineProps<{
   items?: Video[] | undefined
   chapters?: OptionItem[] | undefined
 }>()
 
 const editingItem = ref<Video>()
 const isEditModalOpen = ref(false)
+
+const selected = ref<string[]>([])
+
+// Drop selected videos that are no longer listed, for example after they were deleted
+watch(
+  () => props.items,
+  (items) => {
+    const ids = new Set(items?.map((item) => item.id))
+
+    selected.value = selected.value.filter((id) => ids.has(id))
+  },
+)
+
+const allSelected = computed<boolean | 'indeterminate'>({
+  get: () => {
+    if (!selected.value.length) {
+      return false
+    }
+
+    return selected.value.length === props.items?.length ? true : 'indeterminate'
+  },
+  set: (value) => {
+    selected.value = value === true ? (props.items?.map((item) => item.id) ?? []) : []
+  },
+})
+
+const isSelected = (item: Video): boolean => selected.value.includes(item.id)
+
+const toggle = (item: Video, value: boolean | 'indeterminate'): void => {
+  selected.value = value === true ? [...selected.value, item.id] : selected.value.filter((id) => id !== item.id)
+}
 
 const edit = (item: Video): void => {
   editingItem.value = item
@@ -40,63 +72,86 @@ const edit = (item: Video): void => {
       </div>
     </div>
 
-    <ul
-      v-else-if="items.length"
-      class="flex flex-col gap-1"
-    >
-      <VideoRow
-        v-for="item in items"
-        :key="item.id"
-        :item="item"
-      >
-        <template #meta>
-          <span class="dot-separated flex flex-wrap">
-            <span
-              v-for="detail in [item.filesize, item.disk, item.codec, item.resolution, item.bitrate].filter(Boolean)"
-              :key="detail"
-            >
-              {{ detail }}
+    <template v-else-if="items.length">
+      <div class="sticky top-0 z-10 flex items-center gap-3 rounded-lg bg-default/75 px-2 py-1 backdrop-blur">
+        <UCheckbox
+          v-model="allSelected"
+          aria-label="Select all videos"
+        />
+
+        <span class="flex-1 text-sm text-muted">
+          {{ selected.length ? `${selected.length} selected` : 'Select all' }}
+        </span>
+
+        <VideoBulkActions
+          :selected="selected"
+          @done="selected = []"
+        />
+      </div>
+
+      <ul class="flex flex-col gap-1">
+        <VideoRow
+          v-for="item in items"
+          :key="item.id"
+          :item="item"
+        >
+          <template #leading>
+            <UCheckbox
+              :model-value="isSelected(item)"
+              :aria-label="`Select ${item.title}`"
+              @update:model-value="(value) => toggle(item, value)"
+            />
+          </template>
+
+          <template #meta>
+            <span class="dot-separated flex flex-wrap">
+              <span
+                v-for="detail in [item.filesize, item.disk, item.codec, item.resolution, item.bitrate].filter(Boolean)"
+                :key="detail"
+              >
+                {{ detail }}
+              </span>
             </span>
-          </span>
-        </template>
+          </template>
 
-        <template #actions>
-          <div class="flex shrink-0 items-center gap-1">
-            <UButton
-              :to="show.url(item.id)"
-              icon="i-lucide-eye"
-              :aria-label="`Watch ${item.title}`"
-              color="neutral"
-              variant="ghost"
-              size="sm"
-              class="rounded-full text-muted hover:bg-(--glass-strong) hover:text-highlighted"
-            />
-
-            <UButton
-              v-if="item.manage"
-              icon="i-lucide-pencil"
-              :aria-label="`Edit ${item.title}`"
-              color="neutral"
-              variant="ghost"
-              size="sm"
-              class="rounded-full text-muted hover:bg-(--glass-strong) hover:text-highlighted"
-              @click="edit(item)"
-            />
-
-            <VideoDeleteModal :item="item">
+          <template #actions>
+            <div class="flex shrink-0 items-center gap-1">
               <UButton
-                icon="i-lucide-trash-2"
-                :aria-label="`Delete ${item.title}`"
-                color="error"
+                :to="show.url(item.id)"
+                icon="i-lucide-eye"
+                :aria-label="`Watch ${item.title}`"
+                color="neutral"
                 variant="ghost"
                 size="sm"
-                class="rounded-full"
+                class="rounded-full text-muted hover:bg-(--glass-strong) hover:text-highlighted"
               />
-            </VideoDeleteModal>
-          </div>
-        </template>
-      </VideoRow>
-    </ul>
+
+              <UButton
+                v-if="item.manage"
+                icon="i-lucide-pencil"
+                :aria-label="`Edit ${item.title}`"
+                color="neutral"
+                variant="ghost"
+                size="sm"
+                class="rounded-full text-muted hover:bg-(--glass-strong) hover:text-highlighted"
+                @click="edit(item)"
+              />
+
+              <VideoDeleteModal :item="item">
+                <UButton
+                  icon="i-lucide-trash-2"
+                  :aria-label="`Delete ${item.title}`"
+                  color="error"
+                  variant="ghost"
+                  size="sm"
+                  class="rounded-full"
+                />
+              </VideoDeleteModal>
+            </div>
+          </template>
+        </VideoRow>
+      </ul>
+    </template>
 
     <UEmpty
       v-else
