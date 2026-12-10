@@ -3,8 +3,10 @@ import VideoBulkActions from '@/components/Videos/VideoBulkActions.vue'
 import VideoDeleteModal from '@/components/Videos/VideoDeleteModal.vue'
 import VideoEditModal from '@/components/Videos/VideoEditModal.vue'
 import VideoRow from '@/components/Videos/VideoRow.vue'
+import { FilterToolbarActionsTarget } from '@/composables/query'
 import { show } from '@/routes/videos'
 import type { OptionItem, Video } from '@/types'
+import { useMounted } from '@vueuse/core'
 import { computed, ref, watch } from 'vue'
 
 const props = defineProps<{
@@ -16,6 +18,9 @@ const editingItem = ref<Video>()
 const isEditModalOpen = ref(false)
 
 const selected = ref<string[]>([])
+
+// Teleporting into the layout isn't rendered by SSR, so the controls join the filter bar once mounted
+const isMounted = useMounted()
 
 // Drop selected videos that are no longer listed, for example after they were deleted
 watch(
@@ -73,13 +78,16 @@ const edit = (item: Video): void => {
     </div>
 
     <template v-else-if="items.length">
-      <div class="sticky top-0 z-10 flex items-center gap-3 rounded-lg bg-default/75 px-2 py-1 backdrop-blur">
+      <Teleport
+        v-if="isMounted"
+        :to="FilterToolbarActionsTarget"
+      >
         <UCheckbox
           v-model="allSelected"
           aria-label="Select all videos"
         />
 
-        <span class="flex-1 text-sm text-muted">
+        <span class="text-sm text-muted tabular-nums">
           {{ selected.length ? `${selected.length} selected` : 'Select all' }}
         </span>
 
@@ -87,7 +95,7 @@ const edit = (item: Video): void => {
           :selected="selected"
           @done="selected = []"
         />
-      </div>
+      </Teleport>
 
       <ul class="flex flex-col gap-1">
         <VideoRow
