@@ -216,8 +216,8 @@ importers:
         version: 3.5.47(typescript@6.0.3)
     devDependencies:
       '@iconify-json/lucide':
-        specifier: ^1.2.164
-        version: 1.2.164
+        specifier: ^1.2.165
+        version: 1.2.165
       '@iconify/utils':
         specifier: ^3.1.8
         version: 3.1.8
@@ -333,8 +333,8 @@ packages:
     peerDependencies:
       vue: '>=3.3.0'
 
-  '@iconify-json/lucide@1.2.164':
-    resolution: {integrity: sha512-tbG4UZDVWl0pSHlp1ot+i8WpKeYLerBFj/I3UFlD9QeTtOvUwaI0o/2GwbR0F2muZOrQyVrMI+kceioRBt0hmQ==}
+  '@iconify-json/lucide@1.2.165':
+    resolution: {integrity: sha512-S0nKm59gQlAkDFmda2PTUMWJG+QytmeEUULwhlGKTCxdm4Q8S9/bnNN9GF26GR253h/u5RUEWaYkR0WclW3AcA==}
 
   '@iconify/collections@1.0.774':
     resolution: {integrity: sha512-bs87PFNYWfCwL0g6tjqzGbdF+bE+DJu/+dYAVud1QjBYc0Vou4ViI3p6/AXWSGSuFXkzwFCAJ9g2josIGIAWEA==}
@@ -3009,7 +3009,7 @@ snapshots:
       '@floating-ui/utils': 0.2.12
       vue: 3.5.47(typescript@6.0.3)
 
-  '@iconify-json/lucide@1.2.164':
+  '@iconify-json/lucide@1.2.165':
     dependencies:
       '@iconify/types': 2.0.0
 
