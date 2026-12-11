@@ -31,6 +31,8 @@ class PermissionSeeder extends Seeder
         Role::firstOrCreate(['name' => 'moderator'])
             ->syncPermissions(['publish videos', 'unpublish videos']);
 
+        Role::firstOrCreate(['name' => 'admin']);
+
         Role::firstOrCreate(['name' => 'super-admin'])
             ->syncPermissions(Permission::all());
     }
