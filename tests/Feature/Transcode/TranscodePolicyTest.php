@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Domain\Transcodes\Models\Transcode;
 use Domain\Users\Models\User;
+use Spatie\Permission\Models\Role;
 
 it('forbids regular users from listing and creating transcodes', function (string $ability) {
     $user = User::factory()->create();
@@ -33,6 +34,7 @@ it('forbids the owner from force deleting their transcode', function () {
 });
 
 it('lets admins do anything with transcodes', function (string $role, string $ability) {
+    Role::findOrCreate($role);
     $admin = User::factory()->create()->assignRole($role);
     $transcode = Transcode::factory()->create();
 
@@ -40,6 +42,7 @@ it('lets admins do anything with transcodes', function (string $role, string $ab
 })->with(['admin', 'super-admin'])->with(['view', 'update', 'delete', 'restore', 'forceDelete']);
 
 it('lets admins list and create transcodes', function (string $role, string $ability) {
+    Role::findOrCreate($role);
     $admin = User::factory()->create()->assignRole($role);
 
     expect($admin->can($ability, Transcode::class))->toBeTrue();

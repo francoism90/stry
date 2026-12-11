@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Domain\Users\Models\User;
+use Spatie\Permission\Models\Role;
 
 it('lets users view and update themselves', function (string $ability) {
     $user = User::factory()->create();
@@ -30,6 +31,7 @@ it('forbids regular users from listing and creating users', function (string $ab
 })->with(['viewAny', 'create']);
 
 it('lets admins act on regular users', function (string $ability) {
+    Role::findOrCreate('admin');
     $admin = User::factory()->create()->assignRole('admin');
     $user = User::factory()->create();
 
@@ -37,6 +39,7 @@ it('lets admins act on regular users', function (string $ability) {
 })->with(['view', 'update', 'delete', 'restore', 'forceDelete']);
 
 it('lets admins act on other admins', function () {
+    Role::findOrCreate('admin');
     $admin = User::factory()->create()->assignRole('admin');
     $otherAdmin = User::factory()->create()->assignRole('admin');
 
@@ -44,6 +47,7 @@ it('lets admins act on other admins', function () {
 });
 
 it('forbids admins from acting on super-admins', function (string $ability) {
+    Role::findOrCreate('admin');
     $admin = User::factory()->create()->assignRole('admin');
     $superAdmin = User::factory()->create()->assignRole('super-admin');
 
@@ -51,12 +55,14 @@ it('forbids admins from acting on super-admins', function (string $ability) {
 })->with(['view', 'update', 'delete', 'restore', 'forceDelete']);
 
 it('forbids admins from creating users', function () {
+    Role::findOrCreate('admin');
     $admin = User::factory()->create()->assignRole('admin');
 
     expect($admin->can('create', User::class))->toBeFalse();
 });
 
 it('lets admins list users', function () {
+    Role::findOrCreate('admin');
     $admin = User::factory()->create()->assignRole('admin');
 
     expect($admin->can('viewAny', User::class))->toBeTrue();

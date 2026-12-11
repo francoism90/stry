@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Domain\Users\Models\User;
 use Domain\Videos\Models\Video;
+use Spatie\Permission\Models\Role;
 
 it('lets any user view a verified video', function () {
     $user = User::factory()->create();
@@ -47,6 +48,7 @@ it('forbids regular users from listing and creating videos', function (string $a
 })->with(['viewAny', 'create']);
 
 it('lets admins do anything with videos', function (string $role, string $ability) {
+    Role::findOrCreate($role);
     $admin = User::factory()->create()->assignRole($role);
     $video = Video::factory()->pending()->create();
 
@@ -54,6 +56,7 @@ it('lets admins do anything with videos', function (string $role, string $abilit
 })->with(['admin', 'super-admin'])->with(['view', 'update', 'delete', 'restore', 'forceDelete']);
 
 it('lets admins list and create videos', function (string $role, string $ability) {
+    Role::findOrCreate($role);
     $admin = User::factory()->create()->assignRole($role);
 
     expect($admin->can($ability, Video::class))->toBeTrue();

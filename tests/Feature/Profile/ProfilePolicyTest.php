@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Domain\Profiles\Models\Profile;
 use Domain\Users\Models\User;
+use Spatie\Permission\Models\Role;
 
 it('lets any user list and create profiles', function (string $ability) {
     $user = User::factory()->create();
@@ -33,6 +34,7 @@ it('forbids the owner from force deleting their profile', function () {
 });
 
 it('lets admins do anything with profiles', function (string $role, string $ability) {
+    Role::findOrCreate($role);
     $admin = User::factory()->create()->assignRole($role);
     $profile = Profile::factory()->create();
 

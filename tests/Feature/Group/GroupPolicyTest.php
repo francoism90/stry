@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Domain\Groups\Models\Group;
 use Domain\Users\Models\User;
+use Spatie\Permission\Models\Role;
 
 it('lets any user list and create groups', function (string $ability) {
     $user = User::factory()->create();
@@ -54,6 +55,7 @@ it('forbids the owner from force deleting their custom group', function () {
 });
 
 it('lets admins do anything with groups', function (string $role, string $ability) {
+    Role::findOrCreate($role);
     $admin = User::factory()->create()->assignRole($role);
     $group = Group::factory()->mixer()->create();
 

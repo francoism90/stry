@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Domain\Chapters\Models\Chapter;
 use Domain\Users\Models\User;
 use Domain\Videos\Models\Video;
+use Spatie\Permission\Models\Role;
 
 it('lets any user view a chapter', function () {
     $user = User::factory()->create();
@@ -47,6 +48,7 @@ it('forbids the owner of the video from force deleting its chapters', function (
 });
 
 it('lets admins do anything with chapters', function (string $role, string $ability) {
+    Role::findOrCreate($role);
     $admin = User::factory()->create()->assignRole($role);
     $chapter = Chapter::factory()->create();
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Domain\Tags\Models\Tag;
 use Domain\Users\Models\User;
+use Spatie\Permission\Models\Role;
 
 it('lets any user list tags', function () {
     $user = User::factory()->create();
@@ -53,6 +54,7 @@ it('forbids the owner from force deleting their tag', function () {
 });
 
 it('lets admins do anything with tags', function (string $role, string $ability) {
+    Role::findOrCreate($role);
     $admin = User::factory()->create()->assignRole($role);
     $tag = Tag::factory()->for(User::factory())->create();
 
@@ -60,6 +62,7 @@ it('lets admins do anything with tags', function (string $role, string $ability)
 })->with(['admin', 'super-admin'])->with(['update', 'delete', 'restore', 'forceDelete']);
 
 it('lets admins create tags', function (string $role) {
+    Role::findOrCreate($role);
     $admin = User::factory()->create()->assignRole($role);
 
     expect($admin->can('create', Tag::class))->toBeTrue();

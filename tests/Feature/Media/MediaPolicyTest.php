@@ -6,6 +6,7 @@ use Domain\Media\Models\Media;
 use Domain\Users\Models\User;
 use Domain\Videos\Models\Video;
 use Illuminate\Support\Facades\Gate;
+use Spatie\Permission\Models\Role;
 
 it('lets any user view media', function () {
     $user = User::factory()->create();
@@ -37,6 +38,7 @@ it('forbids regular users from listing and creating media', function (string $ab
 })->with(['viewAny', 'create']);
 
 it('lets admins do anything with media', function (string $role, string $ability) {
+    Role::findOrCreate($role);
     $admin = User::factory()->create()->assignRole($role);
     $video = Video::factory()->create();
     createClipFor($video);
