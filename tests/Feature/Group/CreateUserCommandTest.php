@@ -5,16 +5,10 @@ declare(strict_types=1);
 use Domain\Users\Models\User;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Facades\Hash;
-use Spatie\Permission\Models\Role;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\BufferedOutput;
 
 use function Pest\Laravel\artisan;
-
-beforeEach(function () {
-    Role::firstOrCreate(['name' => 'admin', 'guard_name' => 'web']);
-    Role::firstOrCreate(['name' => 'super-admin', 'guard_name' => 'web']);
-});
 
 it('creates a user without a role by default', function () {
     artisan('users:create')
