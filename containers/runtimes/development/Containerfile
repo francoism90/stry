@@ -208,12 +208,14 @@ CMD []
 
 # The VS Code Dev Containers image (containers/devcontainer/devcontainer.json):
 # the development image plus Git and the GitHub and AWS CLIs, Claude Code,
-# the OpenAI Codex CLI and Laravel LSP. Build it with --target=devcontainer.
+# the OpenAI Codex CLI, Laravel LSP and the Playwright MCP server. Build it
+# with --target=devcontainer.
 FROM development AS devcontainer
 
 ARG CLAUDE_CLI="latest"
 ARG CODEX_CLI="latest"
 ARG AI_LARAVEL_LSP="latest"
+ARG PLAYWRIGHT_MCP="latest"
 ARG AI_NPM_PACKAGES=""
 
 ENV PATH="${PATH}:/home/docker/.local/bin"
@@ -253,6 +255,16 @@ fi
 # skip it, or to a version to pin it.
 RUN if [ "$CODEX_CLI" != "false" ]; then \
     npm install -g --prefix=/home/docker/.local @openai/codex@$CODEX_CLI \
+    && npm cache clean --force; \
+fi
+
+# The Playwright MCP server that .vscode/mcp.json starts, with the Chromium
+# it runs headless. The browser lives in the package's own node_modules
+# (PLAYWRIGHT_BROWSERS_PATH=0), so it can't go missing when npx updates the
+# server. Set PLAYWRIGHT_MCP=false to skip it, or to a version to pin it.
+RUN if [ "$PLAYWRIGHT_MCP" != "false" ]; then \
+    npm install -g --prefix=/home/docker/.local @playwright/mcp@$PLAYWRIGHT_MCP \
+    && playwright-mcp install-browser --no-shell --no-progress chromium \
     && npm cache clean --force; \
 fi
 

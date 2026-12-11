@@ -10,6 +10,14 @@
         "nuxt-ui": {
             "type": "http",
             "url": "https://ui.nuxt.com/mcp"
+        },
+        "playwright": {
+            "command": "playwright-mcp",
+            "args": [
+                "--browser",
+                "chromium",
+                "--headless"
+            ]
         }
     }
 }
