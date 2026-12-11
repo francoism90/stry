@@ -17,3 +17,9 @@ it('forbids regular users from joining the shared videos channel', function () {
 
     expect((new VideoLibraryChannel)->join($user))->toBeFalse();
 });
+
+it('allows admins to join the shared videos channel', function () {
+    $user = User::factory()->create()->assignRole('admin');
+
+    expect((new VideoLibraryChannel)->join($user))->toBeTrue();
+});
