@@ -12,10 +12,8 @@
             "url": "https://ui.nuxt.com/mcp"
         },
         "playwright": {
-            "command": "npx",
+            "command": "playwright-mcp",
             "args": [
-                "-y",
-                "@playwright/mcp@latest",
                 "--browser",
                 "chromium",
                 "--headless"
