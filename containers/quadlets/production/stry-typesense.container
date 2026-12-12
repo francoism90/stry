@@ -21,7 +21,7 @@ HealthStartupCmd=bash -c 'exec 3<>/dev/tcp/127.0.0.1/8108 && printf "GET /health
 HealthStartupInterval=1s
 HealthStartupTimeout=5s
 HealthCmd=bash -c 'exec 3<>/dev/tcp/127.0.0.1/8108 && printf "GET /health HTTP/1.0\r\n\r\n" >&3 && grep -q "\"ok\":true" <&3'
-HealthInterval=1m
+HealthInterval=5m
 HealthTimeout=5s
 HealthRetries=3
 
