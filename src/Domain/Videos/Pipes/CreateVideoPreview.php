@@ -83,12 +83,10 @@ class CreateVideoPreview
 
     /**
      * Silent 8-bit H.264 that every browser plays, with the index up front so playback starts
-     * while it downloads.
+     * while it downloads. The h264() preset sets both.
      */
     protected function format(): Format
     {
-        return Format::h264(crf: self::QUALITY)
-            ->withoutAudio()
-            ->withArguments(['-pix_fmt', 'yuv420p', '-movflags', '+faststart']);
+        return Format::h264(crf: self::QUALITY)->withoutAudio();
     }
 }

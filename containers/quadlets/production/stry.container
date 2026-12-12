@@ -29,7 +29,7 @@ HealthStartupCmd=curl -fsS -o /dev/null http://127.0.0.1:8000/up
 HealthStartupInterval=1s
 HealthStartupTimeout=5s
 HealthCmd=curl -fsS -o /dev/null http://127.0.0.1:8000/up
-HealthInterval=1m
+HealthInterval=5m
 HealthTimeout=5s
 HealthRetries=3
 

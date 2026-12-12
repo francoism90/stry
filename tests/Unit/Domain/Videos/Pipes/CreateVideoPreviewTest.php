@@ -50,7 +50,8 @@ it('joins evenly spaced moments of the clip into a silent h264 video kept on the
     Storage::disk('conversions')->assertExists($preview->getPathRelativeToRoot());
     Media::assertRan(Executable::FFMpeg, fn (array $arguments): bool => str_contains(implode(' ', $arguments), 'concat=n=6:v=1:a=0[joined];[joined]scale=640:-2[v]')
         && str_contains(implode(' ', $arguments), '-c:v libx264 -crf 28')
-        && str_contains(implode(' ', $arguments), '-movflags +faststart')
+        && substr_count(implode(' ', $arguments), '-pix_fmt yuv420p') === 1
+        && substr_count(implode(' ', $arguments), '-movflags +faststart') === 1
         && in_array('-an', $arguments, true));
 });
 
