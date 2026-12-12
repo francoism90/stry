@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Web\Settings\Controllers;
 
 use Domain\Shared\Enums\Locale;
+use Domain\Shared\Enums\Logging;
 use Foundation\Settings\GeneralSettings;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -42,6 +43,10 @@ class ApplicationSettingsController implements HasMiddleware
         // so backed-enum-typed properties need to already be enum instances, not raw strings.
         if (isset($validated['default_locale'])) {
             $validated['default_locale'] = Locale::from($validated['default_locale']);
+        }
+
+        if (isset($validated['logging'])) {
+            $validated['logging'] = Logging::from($validated['logging']);
         }
 
         $settings->fill($validated);

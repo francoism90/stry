@@ -16,7 +16,14 @@ const form = useForm<ApplicationSettings>(update(), {
   allow_registration: false,
   max_profiles_per_user: null,
   maintenance_message: null,
+  logging: 'errors',
 })
+
+const loggingChoices = [
+  { label: 'Errors', value: 'errors' },
+  { label: 'Errors and warnings', value: 'warnings' },
+  { label: 'Everything', value: 'everything' },
+]
 
 onMounted(() =>
   http.get(show.url(), {
@@ -168,6 +175,22 @@ const fieldClass = 'flex max-sm:flex-col justify-between items-start gap-4'
             :model-modifiers="{ nullable: true, string: true, trim: true }"
             class="w-56"
             :rows="3"
+          />
+        </UFormField>
+
+        <USeparator />
+
+        <UFormField
+          label="Logging"
+          description="What Stry writes to its log, which goes to the journal (journalctl --user -u 'stry*'). Everything also logs each job and the mails sent while MAIL_MAILER is log, password reset links among them, so only pick it while you look into a problem."
+          name="logging"
+          :error="form.errors.logging"
+          :class="fieldClass"
+        >
+          <USelect
+            v-model="form.logging"
+            class="w-56"
+            :items="loggingChoices"
           />
         </UFormField>
       </template>

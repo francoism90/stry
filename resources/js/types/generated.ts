@@ -9,6 +9,7 @@ export type ApplicationSettings = {
   allow_registration: boolean
   max_profiles_per_user: number | null
   maintenance_message: string | null
+  logging: Logging
 }
 export type ChapterSettings = {
   patterns: Record<string, string>
@@ -87,6 +88,7 @@ export type LengthAwarePaginator<TKey, TValue> = {
 }
 export type LengthAwarePaginatorInterface<TKey, TValue> = LengthAwarePaginator<TKey, TValue>
 export type Locale = 'en-US' | 'nl-NL'
+export type Logging = 'errors' | 'warnings' | 'everything'
 export type PaginatedDataCollection<TKey, TValue> = LengthAwarePaginator<TKey, TValue>
 export type PlaybackSettings = {
   text_language: Language
@@ -173,6 +175,7 @@ export type UserSettings = {
   player?: PlayerSettings | null
 }
 export type UserSorter = 'newest' | 'oldest'
+export type VideoBulkAction = 'delete' | 'attach-tags' | 'detach-tags' | 'process' | 'transcode'
 export type VideoFile = {
   disk: string
   path: string

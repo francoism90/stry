@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Foundation\Settings;
 
 use Domain\Shared\Enums\Locale;
+use Domain\Shared\Enums\Logging;
 use Spatie\LaravelSettings\Settings;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -22,6 +23,8 @@ class GeneralSettings extends Settings
     public ?int $max_profiles_per_user = null;
 
     public ?string $maintenance_message = null;
+
+    public Logging $logging = Logging::Errors;
 
     public static function group(): string
     {
