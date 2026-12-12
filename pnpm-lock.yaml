@@ -173,6 +173,7 @@ catalogs:
 
 overrides:
   vite@*: npm:@voidzero-dev/vite-plus-core@8.4.2000
+  vite:peer: '*'
 
 importers:
 
@@ -361,7 +362,7 @@ packages:
   '@inertiajs/vite@3.11.0':
     resolution: {integrity: sha512-BQDD++BbQ/Q7U2E3yPGYki/vkwC+pT2DNUXUItrGeMefLy8aBaJXftF979+hupU/V3rfXf1RpGZZRi+BcQ5jRQ==}
     peerDependencies:
-      vite: ^7.0.0 || ^8.0.0
+      vite: '*'
 
   '@inertiajs/vue3@3.11.0':
     resolution: {integrity: sha512-O1NnujzskjOWOI4OlGmZfNbpkzzO/PvHGQyMv2de6ntwc2UZvFHUa0UoGOgqV3bjJINMdjJdaU+mOkNPATVERQ==}
@@ -437,7 +438,7 @@ packages:
       '@nuxt/kit': ^4.0.0-0 || ^5.0.0-0
       nitro: '*'
       nitropack: ^2.0.0
-      vite: '>=6.0'
+      vite: '*'
     peerDependenciesMeta:
       nitro:
         optional: true
@@ -923,7 +924,7 @@ packages:
   '@tailwindcss/vite@4.3.5':
     resolution: {integrity: sha512-BCNiY0a1ZjdOHVqw7kyb7U72BwfMF3dfUuN+tQsLWky/J5JOI/r7abibglXfygrZhVO/3u3V+E25kkKTeMkXaQ==}
     peerDependencies:
-      vite: ^5.2.0 || ^6 || ^7 || ^8
+      vite: '*'
 
   '@tanstack/table-core@8.21.3':
     resolution: {integrity: sha512-ldZXEhOBb8Is7xLs01fR3YEc3DERiz5silj8tnGkFZytt1abEvl/GhUmCE0PMLaMPTa3Jk4HbKmRlHmu+gCftg==}
@@ -1266,7 +1267,7 @@ packages:
       oxc-parser: '>=0.98.0'
       rolldown: '>=1.0.0'
       unhead: ^3.5.5
-      vite: '>=6.4.6'
+      vite: '*'
       webpack: '>=5.0.0'
     peerDependenciesMeta:
       '@unhead/cli':
@@ -1289,7 +1290,7 @@ packages:
   '@unhead/vue@3.5.5':
     resolution: {integrity: sha512-hNT6/DL0AIboV0CISNlvuJehnLhITjA6uKRdCrWzAC+kR4eNdxMYkuwmYAQ7cE3giN9H2VZhQlieWPonfaYd2g==}
     peerDependencies:
-      vite: '>=6.4.6'
+      vite: '*'
       vue: '>=3.5.18'
       webpack: '>=5.0.0'
     peerDependenciesMeta:
@@ -1302,7 +1303,7 @@ packages:
     resolution: {integrity: sha512-ESHe2nVa454xILK3YHLF0NCbtk6CMib3VdxAcGuyis1P6amD5WtTxkPXrQc6s6NtGzqz/Nf9aNA22wJJA8rK7g==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
-      vite: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
+      vite: '*'
       vue: ^3.2.25 || ^3.6.0-rc.15
 
   '@vitest/browser-preview@5.1.2':
@@ -1319,7 +1320,7 @@ packages:
     resolution: {integrity: sha512-UGc97wUIy0Ji2+9GxzHEJiOhiwkaukgE7VYcUNnjpX3sWnwQ8XogmNXX4WyOukxYgKb8Nh2XFa7KId0ZjpmVhQ==}
     peerDependencies:
       msw: ^2.4.9 || ^3.0.0
-      vite: ^6.0.0 || ^7.0.0 || ^8.0.0
+      vite: '*'
     peerDependenciesMeta:
       msw:
         optional: true
@@ -2070,7 +2071,7 @@ packages:
     hasBin: true
     peerDependencies:
       fontaine: ^0.8.0 || ^1.0.0
-      vite: ^8.0.0
+      vite: '*'
     peerDependenciesMeta:
       fontaine:
         optional: true
@@ -2629,7 +2630,7 @@ packages:
   unhead@3.5.5:
     resolution: {integrity: sha512-HLrWOacH3qBUFN/LTTX4UEZPu6d0desJUhw73URNfy4FDj907lTpDbeogy6j+F/tePaY4jjUxapIUYRWyhLaSw==}
     peerDependencies:
-      vite: '>=6.4.6'
+      vite: '*'
     peerDependenciesMeta:
       vite:
         optional: true
@@ -2821,7 +2822,7 @@ packages:
       '@vitest/ui': 5.1.2
       happy-dom: '*'
       jsdom: '*'
-      vite: ^6.4.0 || ^7.0.0 || ^8.0.0
+      vite: '*'
     peerDependenciesMeta:
       '@edge-runtime/vm':
         optional: true
