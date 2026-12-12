@@ -590,18 +590,21 @@ Presets: `Format::copy()`, `h264()`, `hevc()`, `av1()`, `vp9()`, audio-only `aac
 <!-- Rate control and streams -->
 ```php
 use Foxws\Media\Encoding\Format;
+use Foxws\Media\Encoding\PixelFormat;
 
 Format::h264()->crf(20)->preset('slow');                    // constant quality
 Format::h264()->bitrate(2500, max: 3000, buffer: 6000);       // kbit/s; -b:v, -maxrate, -bufsize
 Format::h264()->bitrate(2500)->twoPass();                     // two passes, libx264 or libvpx-vp9 only
 Format::vp9(crf: 31)->bitrate(1800);                           // VP9 constrained quality
 Format::h264()->audioBitrate(128)->audioChannels(2)->sampleRate(48000);
+Format::hevc()->pixelFormat(PixelFormat::Yuv420p10le);        // replaces the preset's -pix_fmt; a string works too
 Format::h264()->withoutAudio();                                // also withoutVideo(), withoutSubtitles()
 Format::mp3(256);                                              // audio only
 ```
 
 - Two-pass needs `bitrate()`. Unsupported codecs or a missing bitrate throw `InvalidFormatException` before ffmpeg runs. The first pass's log file never ends up on the target disk.
-- `withArguments([...])` appends raw output options. For anything else, use `new Format(container: ..., videoCodec: VideoCodec::..., audioCodec: AudioCodec::...)` with named arguments.
+- `jpeg($quality)` takes 1-31 (lower is better) and `webp($quality)` 0-100 (higher is better), like `thumbnails()->format()`. Out of range throws `InvalidFormatException`.
+- `withArguments([...])` appends raw output options. Use `pixelFormat()` instead of a raw `-pix_fmt`, so it isn't passed twice. For anything else, use `new Format(container: ..., videoCodec: VideoCodec::..., audioCodec: AudioCodec::...)` with named arguments.
 
 <!-- Encoding on the GPU -->
 ```php
@@ -614,7 +617,7 @@ $media->ffmpeg()
     ->save('encoded.mp4');
 ```
 
-- **`hardware(?HardwareAcceleration)` on the ffmpeg builder** decodes and filters on the CPU, then uploads the frames at the end of the video chain (`uploadArguments()` before the inputs, `upload()` last in the `-vf` chain, after a watermark's overlay or a reel's joined filters) and encodes with `HardwareAcceleration::encoder()` and `quality()`. `Format::forHardware($hardware)` does the format part: the CRF becomes `quality()` unless a bitrate is set, the preset is dropped, and `-pix_fmt` is replaced (`yuv420p` for NVENC). Only H.264, HEVC and AV1 have hardware encoders.
+- **`hardware(?HardwareAcceleration)` on the ffmpeg builder** decodes and filters on the CPU, then uploads the frames at the end of the video chain (`uploadArguments()` before the inputs, `upload()` last in the `-vf` chain, after a watermark's overlay or a reel's joined filters) and encodes with `HardwareAcceleration::encoder()` and `quality()`. `Format::forHardware($hardware)` does the format part: the CRF becomes `quality()` unless a bitrate is set, the preset is dropped, and every `-pix_fmt`, also one from `withArguments()`, is replaced (`yuv420p` for NVENC, none for VAAPI and Quick Sync). Only H.264, HEVC and AV1 have hardware encoders.
 - **Fallback:** like `makePlayable()`, the builder calls `orCpu()` and encodes with the format as it is when the GPU can't be opened. `acceleration()` tells which one is used. Formats that don't encode video (`Format::copy()`, audio only, `jpeg()`; see `Format::encodesVideo()`) never check the GPU. Two passes with `hardware()` throw `InvalidFormatException`.
 
 ## Rendition ladders
