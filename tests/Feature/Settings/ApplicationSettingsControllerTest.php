@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Domain\Shared\Enums\Locale;
+use Domain\Shared\Enums\Logging;
 use Domain\Users\Models\User;
 use Foundation\Settings\GeneralSettings;
 use Modules\Web\Settings\Controllers\ApplicationSettingsController;
@@ -17,6 +18,7 @@ it('allows a super-admin to fetch application settings', function () {
     $response->assertJson([
         ...app(GeneralSettings::class)->toArray(),
         'default_locale' => Locale::EnUs->value,
+        'logging' => app(GeneralSettings::class)->logging->value,
     ]);
 });
 
@@ -55,4 +57,26 @@ it('denies a regular user from updating application settings', function () {
     ]);
 
     $response->assertForbidden();
+});
+
+it('saves what Stry logs', function () {
+    $user = User::factory()->create()->assignRole('super-admin');
+
+    $this->actingAs($user)
+        ->patch(action([ApplicationSettingsController::class, 'update']), ['logging' => 'everything'])
+        ->assertRedirect()
+        ->assertInertiaFlash('type', 'success');
+
+    expect(app(GeneralSettings::class)->logging)->toBe(Logging::Everything);
+});
+
+it('refuses a logging choice that is not one of the choices', function () {
+    $user = User::factory()->create()->assignRole('super-admin');
+    $logging = app(GeneralSettings::class)->logging;
+
+    $this->actingAs($user)
+        ->patch(action([ApplicationSettingsController::class, 'update']), ['logging' => 'debug'])
+        ->assertSessionHasErrors('logging');
+
+    expect(app(GeneralSettings::class)->logging)->toBe($logging);
 });

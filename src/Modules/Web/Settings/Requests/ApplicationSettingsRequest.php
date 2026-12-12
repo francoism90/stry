@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace Modules\Web\Settings\Requests;
 
 use Domain\Shared\Enums\Locale;
+use Domain\Shared\Enums\Logging;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
 
 class ApplicationSettingsRequest extends FormRequest
@@ -28,6 +30,7 @@ class ApplicationSettingsRequest extends FormRequest
             'allow_registration' => ['sometimes', 'boolean'],
             'max_profiles_per_user' => ['sometimes', 'nullable', 'integer', 'min:1'],
             'maintenance_message' => ['sometimes', 'nullable', 'string', 'max:1000'],
+            'logging' => ['sometimes', Rule::enum(Logging::class)],
         ];
     }
 }

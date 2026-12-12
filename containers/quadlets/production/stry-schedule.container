@@ -14,7 +14,9 @@ StartLimitBurst=5
 Image=ghcr.io/francoism90/stry:4
 AutoUpdate=registry
 HealthCmd=none
-Environment=APP_COMMAND="php -d variables_order=EGPCS /app/artisan schedule:work"
+# --whisper leaves out "No scheduled commands are ready to run.", which it
+# would otherwise write to the journal every minute.
+Environment=APP_COMMAND="php -d variables_order=EGPCS /app/artisan schedule:work --whisper"
 Environment=PHP_MEMORY_LIMIT=4096M
 UserNS=keep-id:uid=1000,gid=1000
 Secret=stry-env,target=/app/.env,mode=0400,uid=1000,gid=1000

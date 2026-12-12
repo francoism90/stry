@@ -28,12 +28,14 @@ A few settings are stored in the database instead of `.env`. Admins change them 
 
 | Settings class       | Admin tab   | What it covers                                                                       |
 | -------------------- | ----------- | ------------------------------------------------------------------------------------ |
-| `GeneralSettings`    | Application | Site name, timezone, default locale, registration, profiles per user                 |
+| `GeneralSettings`    | Application | Site name, timezone, default locale, registration, profiles per user, logging        |
 | `PlaybackSettings`   | Playback    | Subtitle language, stream encryption, URL refresh, completion threshold, renditions  |
 | `ChapterSettings`    | Chapters    | Patterns and the default type used to classify chapters automatically                |
 | `ProcessingSettings` | Processing  | Extracting captions, chapters and storyboards on import, and creating renditions     |
 | `ReelSettings`       | Reels       | Creating reels, their size, fit, frame rate, codec, quality, length, cuts and scenes |
 | `SnapshotSettings`   | Snapshots   | How often database snapshots are made, how many are kept and whether they're gzipped |
+
+Logging, under Application, picks what Stry writes to its log, which production sends to the journal: errors, errors and warnings, or everything (each job, and the mails `MAIL_MAILER=log` writes, password reset links among them). It applies at once to the web server, Horizon, Reverb and the scheduler, and replaces `LOG_LEVEL`, which only sets the choice it starts with.
 
 ### Shipping new defaults
 
