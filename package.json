@@ -19,11 +19,11 @@
         "@internationalized/date": "^3.12.4",
         "@laravel/echo-vue": "^2.6.3",
         "@laravel/passkeys": "^0.4.1",
-        "@nuxt/ui": "^4.13.1",
+        "@nuxt/ui": "^4.13.2",
         "@vueuse/core": "^15.1.0",
         "laravel-echo": "^2.6.3",
         "pusher-js": "^8.6.0",
-        "shaka-player": "^5.3.7",
+        "shaka-player": "^5.3.8",
         "tailwindcss": "^4.3.5",
         "vue": "^3.5.47"
     },
@@ -35,17 +35,17 @@
         "@tailwindcss/vite": "^4.3.5",
         "@tsconfig/node24": "^24.0.6",
         "@types/jsdom": "^30.0.0",
-        "@types/node": "^26.6.11",
+        "@types/node": "^26.6.12",
         "@vitejs/plugin-vue": "^6.1.1",
         "@vue/tsconfig": "^0.9.1",
-        "chokidar": "^6.0.0",
+        "chokidar": "^6.0.1",
         "jiti": "^2.7.0",
         "laravel-vite-plugin": "^3.2.1",
-        "playwright": "^1.65.2",
+        "playwright": "^1.66.0",
         "typescript": "^6.0.3",
         "vite": "catalog:",
         "vite-plus": "catalog:",
-        "vue-tsc": "^3.4.0"
+        "vue-tsc": "^3.4.1"
     },
     "optionalDependencies": {
         "@laravel/multiplex": "^0.4.5"
