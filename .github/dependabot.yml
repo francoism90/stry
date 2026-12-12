@@ -5,17 +5,15 @@ updates:
       schedule:
           interval: 'daily'
 
+    # The base images of both Containerfiles, tagged in their FROM lines.
     - package-ecosystem: 'docker'
-      directory: '/'
+      directories:
+          - '/containers/runtimes/development'
+          - '/containers/runtimes/production'
       schedule:
           interval: 'daily'
 
     - package-ecosystem: 'composer'
-      directory: '/'
-      schedule:
-          interval: 'daily'
-
-    - package-ecosystem: 'devcontainers'
       directory: '/'
       schedule:
           interval: 'daily'
