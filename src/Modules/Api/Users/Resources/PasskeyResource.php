@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Api\Users\Resources;
 
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Laravel\Passkeys\Passkey;
 
@@ -20,7 +21,7 @@ class PasskeyResource extends JsonResource
     /**
      * @return array<string, mixed>
      */
-    public function toArray($request): array
+    public function toArray(Request $request): array
     {
         return [
             'id' => $this->id,

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Api\Transcodes\Resources;
 
 use Domain\Transcodes\Models\Transcode;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\Api\Shared\Resources\ModelResource;
 
@@ -21,7 +22,7 @@ class TranscodeResource extends JsonResource
     /**
      * @return array<string, mixed>
      */
-    public function toArray($request): array
+    public function toArray(Request $request): array
     {
         return [
             'id' => $this->getRouteKey(),

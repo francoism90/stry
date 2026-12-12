@@ -6,6 +6,7 @@ namespace Modules\Api\Videos\Resources;
 
 use Domain\Groups\Enums\GroupType;
 use Domain\Videos\Models\Video;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -16,7 +17,7 @@ class VideoReelResource extends JsonResource
     /**
      * @return array<string, mixed>
      */
-    public function toArray($request): array
+    public function toArray(Request $request): array
     {
         $user = $request->user();
 

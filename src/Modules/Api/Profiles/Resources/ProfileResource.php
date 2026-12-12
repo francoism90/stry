@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Api\Profiles\Resources;
 
 use Domain\Profiles\Models\Profile;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -20,7 +21,7 @@ class ProfileResource extends JsonResource
     /**
      * @return array<string, mixed>
      */
-    public function toArray($request): array
+    public function toArray(Request $request): array
     {
         return [
             'id' => (string) $this->getRouteKey(),
