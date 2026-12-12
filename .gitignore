@@ -54,3 +54,4 @@ components.d.ts
 **/caddy
 Thumbs.db
 .vitest/
+/.playwright-mcp
