@@ -83,7 +83,7 @@ return [
         'redis-long' => [
             'driver' => 'redis',
             'connection' => env('REDIS_LONG_QUEUE_CONNECTION', 'default'),
-            'queue' => env('REDIS_QUEUE_LONG', 'default'),
+            'queue' => env('REDIS_QUEUE_LONG', 'processing'),
             'retry_after' => (int) env('REDIS_QUEUE_LONG_RETRY_AFTER', 14460),
             'block_for' => (int) env('REDIS_QUEUE_LONG_BLOCK_FOR', 5),
             'after_commit' => false,
