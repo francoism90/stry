@@ -7,18 +7,17 @@ namespace Domain\Media\Listeners;
 use Domain\Media\Actions\SetMediaStreams;
 use Domain\Media\Models\Media;
 use Illuminate\Contracts\Queue\ShouldQueueAfterCommit;
+use Illuminate\Queue\Attributes\Connection;
+use Illuminate\Queue\Attributes\Queue;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\Middleware\WithoutOverlapping;
 use Spatie\MediaLibrary\MediaCollections\Events\MediaHasBeenAddedEvent;
 
+#[Connection('redis-long')]
+#[Queue('processing')]
 class ProcessMedia implements ShouldQueueAfterCommit
 {
     use InteractsWithQueue;
-
-    /**
-     * @var string|null
-     */
-    public $queue = 'processing';
 
     /**
      * @var int
