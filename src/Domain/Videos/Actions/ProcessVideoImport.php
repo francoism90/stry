@@ -20,10 +20,13 @@ class ProcessVideoImport
             return;
         }
 
-        // Create a batch of jobs to process each video file
+        // A batch queues its jobs on its own connection and queue, not the ones the job declares
         Bus::batch($files
-            ->map(fn (VideoFile $file) => CreateVideo::dispatch($user, $file))
+            ->map(fn (VideoFile $file): CreateVideo => new CreateVideo($user, $file))
             ->all()
-        )->dispatch();
+        )
+            ->onConnection('redis-long')
+            ->onQueue('processing')
+            ->dispatch();
     }
 }

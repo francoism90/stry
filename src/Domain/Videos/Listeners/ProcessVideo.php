@@ -14,18 +14,17 @@ use Domain\Videos\Pipes\MarkVideoAsVerified;
 use Domain\Videos\Pipes\QueueVideoReel;
 use Domain\Videos\Pipes\QueueVideoStream;
 use Illuminate\Contracts\Queue\ShouldQueueAfterCommit;
+use Illuminate\Queue\Attributes\Connection;
+use Illuminate\Queue\Attributes\Queue;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\Middleware\WithoutOverlapping;
 use Illuminate\Support\Facades\Pipeline;
 
+#[Connection('redis-long')]
+#[Queue('processing')]
 class ProcessVideo implements ShouldQueueAfterCommit
 {
     use InteractsWithQueue;
-
-    /**
-     * @var string|null
-     */
-    public $queue = 'processing';
 
     /**
      * @var int

@@ -11,15 +11,19 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldBeUniqueUntilProcessing;
 use Illuminate\Contracts\Queue\ShouldQueueAfterCommit;
 use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Queue\Attributes\Connection;
+use Illuminate\Queue\Attributes\Queue;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\Middleware\WithoutOverlapping;
 use Illuminate\Queue\SerializesModels;
 
 /**
  * Probes and indexes the clip of a video and converts its embedded subtitles before it's first
- * played, since indexing reads the whole file. Runs on its own queue with few workers, so a
- * backfill of the library doesn't hold up processing or saturate the disks.
+ * played, since indexing reads the whole file. Runs on the processing queue, whose few workers
+ * keep a backfill of the library from saturating the disks.
  */
+#[Connection('redis-long')]
+#[Queue('processing')]
 class WarmVideoStream implements ShouldBeUniqueUntilProcessing, ShouldQueueAfterCommit
 {
     use Dispatchable;
@@ -54,11 +58,7 @@ class WarmVideoStream implements ShouldBeUniqueUntilProcessing, ShouldQueueAfter
 
     public function __construct(
         public Video $video,
-    ) {
-        $this
-            ->onConnection('redis-long')
-            ->onQueue('background');
-    }
+    ) {}
 
     public function handle(CreateVideoDirectStream $action): void
     {

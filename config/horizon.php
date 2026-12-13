@@ -108,7 +108,6 @@ return [
         'redis:broadcasts' => 30,
         'redis-media:media' => 15,
         'redis-long:processing' => 600,
-        'redis-long:background' => 86400,
     ],
 
     /*
@@ -209,8 +208,7 @@ return [
     */
 
     'defaults' => [
-        // One pool for both queues, broadcasts first: with "auto" balancing every
-        // queue gets its own pool, and minProcesses idle workers in each of them.
+
         'default' => [
             'connection' => 'redis',
             'queue' => ['broadcasts', 'default'],
@@ -227,23 +225,6 @@ return [
             'nice' => 0,
         ],
 
-        'processing' => [
-            'connection' => 'redis-long',
-            'queue' => ['processing'],
-            'balance' => 'auto',
-            'autoScalingStrategy' => 'size',
-            'minProcesses' => (int) env('QUEUE_PROCESSING_MIN_PROCESSES', 1),
-            'maxProcesses' => (int) env('QUEUE_PROCESSING_MAX_PROCESSES', 10),
-            'balanceMaxShift' => 1,
-            'balanceCooldown' => 3,
-            'maxTime' => 0,
-            'maxJobs' => 0,
-            'memory' => 1536,
-            'tries' => 3,
-            'timeout' => 14400,
-            'nice' => 10,
-        ],
-
         'media' => [
             'connection' => 'redis-media',
             'queue' => ['media'],
@@ -251,29 +232,33 @@ return [
             'autoScalingStrategy' => 'time',
             'minProcesses' => (int) env('QUEUE_MEDIA_MIN_PROCESSES', 1),
             'maxProcesses' => (int) env('QUEUE_MEDIA_MAX_PROCESSES', 10),
-            'balanceMaxShift' => 2,
+            'balanceMaxShift' => 5,
             'balanceCooldown' => 3,
             'maxTime' => 0,
             'maxJobs' => 0,
             'memory' => 256,
             'tries' => 1,
             'timeout' => 300,
-            'nice' => 5,
+            'nice' => 0,
         ],
 
-        'background' => [
+        'processing' => [
             'connection' => 'redis-long',
-            'queue' => ['background'],
-            'balance' => false,
-            'minProcesses' => (int) env('QUEUE_BACKGROUND_MIN_PROCESSES', 1),
-            'maxProcesses' => (int) env('QUEUE_BACKGROUND_MAX_PROCESSES', 2),
+            'queue' => ['processing'],
+            'balance' => 'auto',
+            'autoScalingStrategy' => 'size',
+            'minProcesses' => (int) env('QUEUE_PROCESSING_MIN_PROCESSES', 1),
+            'maxProcesses' => (int) env('QUEUE_PROCESSING_MAX_PROCESSES', 5),
+            'balanceMaxShift' => 1,
+            'balanceCooldown' => 3,
             'maxTime' => 0,
             'maxJobs' => 0,
-            'memory' => 256,
+            'memory' => 1536,
             'tries' => 3,
-            'timeout' => 1800,
+            'timeout' => 14400,
             'nice' => 19,
         ],
+
     ],
 
     'environments' => [
@@ -281,21 +266,18 @@ return [
             'default' => [],
             'processing' => [],
             'media' => [],
-            'background' => [],
         ],
 
         'staging' => [
             'default' => [],
             'processing' => [],
             'media' => [],
-            'background' => [],
         ],
 
         'local' => [
             'default' => [],
             'processing' => [],
             'media' => [],
-            'background' => [],
         ],
     ],
 

@@ -14,11 +14,15 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldBeUniqueUntilProcessing;
 use Illuminate\Contracts\Queue\ShouldQueueAfterCommit;
 use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Queue\Attributes\Connection;
+use Illuminate\Queue\Attributes\Queue;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\Middleware\WithoutOverlapping;
 use Illuminate\Queue\SerializesModels;
 use Throwable;
 
+#[Connection('redis-long')]
+#[Queue('processing')]
 class ExportVideo implements ShouldBeUniqueUntilProcessing, ShouldQueueAfterCommit
 {
     use Dispatchable;
@@ -60,11 +64,7 @@ class ExportVideo implements ShouldBeUniqueUntilProcessing, ShouldQueueAfterComm
         public Video $video,
         public User $user,
         public bool $deleteAfterExport = false,
-    ) {
-        $this
-            ->onConnection('redis-long')
-            ->onQueue('processing');
-    }
+    ) {}
 
     public function handle(): void
     {

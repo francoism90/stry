@@ -13,10 +13,14 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldBeUniqueUntilProcessing;
 use Illuminate\Contracts\Queue\ShouldQueueAfterCommit;
 use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Queue\Attributes\Connection;
+use Illuminate\Queue\Attributes\Queue;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\Middleware\WithoutOverlapping;
 use Illuminate\Queue\SerializesModels;
 
+#[Connection('redis-long')]
+#[Queue('processing')]
 class CreateVideo implements ShouldBeUniqueUntilProcessing, ShouldQueueAfterCommit
 {
     use Batchable;
@@ -58,11 +62,7 @@ class CreateVideo implements ShouldBeUniqueUntilProcessing, ShouldQueueAfterComm
     public function __construct(
         public User $user,
         public VideoFile $file,
-    ) {
-        $this
-            ->onConnection('redis-long')
-            ->onQueue('processing');
-    }
+    ) {}
 
     public function retryUntil(): CarbonInterface
     {
