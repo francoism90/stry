@@ -60,15 +60,33 @@ export function getShaka(): typeof shaka | undefined {
   return instance
 }
 
-// shaka.util.Error is only critical at CRITICAL severity; any other thrown Error always is.
-export function isCriticalError(error: shaka.util.Error | Error): boolean {
+// shaka.util.Error doesn't extend Error, so it's checked first. Shaka reports every HTTP failure
+// (a 404 manifest, a 403 segment) as RECOVERABLE, but only retries them for live streams: on VOD
+// playback stops unless Shaka switched to another stream and marked the error as handled.
+export function isCriticalError(error: shaka.util.Error | Error, isLive = false): boolean {
   const ShakaError = instance?.util.Error
 
   if (ShakaError && error instanceof ShakaError) {
-    return error.severity === ShakaError.Severity.CRITICAL
+    if (error.code === ShakaError.Code.LOAD_INTERRUPTED) {
+      return false
+    }
+
+    if (error.severity === ShakaError.Severity.CRITICAL) {
+      return true
+    }
+
+    return !isLive && !error.handled && error.category === ShakaError.Category.NETWORK
   }
 
   return error instanceof Error
+}
+
+// A rejected player.load() always leaves nothing playing, whatever its severity, unless a newer
+// load() interrupted it.
+export function isLoadInterrupted(error: shaka.util.Error | Error): boolean {
+  const ShakaError = instance?.util.Error
+
+  return ShakaError !== undefined && error instanceof ShakaError && error.code === ShakaError.Code.LOAD_INTERRUPTED
 }
 
 // Chrome reports a false positive for canPlayType('application/vnd.apple.mpegurl') without

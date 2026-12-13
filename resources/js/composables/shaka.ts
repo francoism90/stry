@@ -1,7 +1,7 @@
 import { usePlaylist } from '@/composables/playlist'
 import { useSettings } from '@/composables/settings'
 import { useVideo } from '@/composables/video'
-import { configureOverlay, isCriticalError, loadShaka, resolveAssetUri } from '@/plugins/shaka'
+import { configureOverlay, isCriticalError, isLoadInterrupted, loadShaka, resolveAssetUri } from '@/plugins/shaka'
 import type { Playlist, Video } from '@/types'
 import { tryOnScopeDispose, useThrottleFn } from '@vueuse/core'
 import type shaka from 'shaka-player/dist/shaka-player.ui'
@@ -148,7 +148,7 @@ export function useShaka(
 
       scheduleAssetRefresh(playlist)
     } catch (err) {
-      onErrorEvent(new CustomEvent('error', { detail: err }))
+      onLoadError(err as shaka.util.Error | Error)
     }
   }
 
@@ -175,7 +175,7 @@ export function useShaka(
 
       scheduleAssetRefresh(playlist)
     } catch (err) {
-      onErrorEvent(new CustomEvent('error', { detail: err }))
+      onLoadError(err as shaka.util.Error | Error)
     }
   }
 
@@ -211,7 +211,15 @@ export function useShaka(
   const onErrorEvent = (event: Event) => {
     const detail = (event as CustomEvent).detail as shaka.util.Error | Error
 
-    if (isCriticalError(detail)) {
+    if (isCriticalError(detail, player.value?.isLive() ?? false)) {
+      error.value = detail
+    }
+
+    console.error('Shaka Player Error:', detail)
+  }
+
+  const onLoadError = (detail: shaka.util.Error | Error) => {
+    if (!isLoadInterrupted(detail)) {
       error.value = detail
     }
 
@@ -323,8 +331,9 @@ export function useShaka(
         if (playlistModel) {
           if (loaded.value === false) {
             await load(playlistModel, startsAt)
-          } else if (isPlaylistReplacement(playlistModel, current.value)) {
-            // Swap in a newly issued manifest (e.g. after the previous one expired) without a full re-initialize.
+          } else if (error.value !== null || isPlaylistReplacement(playlistModel, current.value)) {
+            // Swap in a newly issued manifest (e.g. after the previous one expired) without a full
+            // re-initialize, and retry the same one after a playback error (the Refresh action).
             await replace(playlistModel)
           }
         }
