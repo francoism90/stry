@@ -55,7 +55,7 @@
         "typesense/typesense-php": "^6.1.1"
     },
     "require-dev": {
-        "aws/aws-sdk-php": "^3.413.2",
+        "aws/aws-sdk-php": "^3.414.0",
         "barryvdh/laravel-ide-helper": "^3.8",
         "fakerphp/faker": "^1.24.1",
         "larastan/larastan": "^3.16.0",
@@ -63,7 +63,7 @@
         "laravel/doctor": "^0.1.0",
         "laravel/pail": "^1.3.0",
         "laravel/pao": "^1.1.6",
-        "laravel/pint": "^1.32.3",
+        "laravel/pint": "^1.32.4",
         "laravel/telescope": "^5.29.0",
         "mockery/mockery": "^1.6.15",
         "nunomaduro/collision": "^8.9.6",
