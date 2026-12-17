@@ -6,6 +6,13 @@
                 "artisan",
                 "boost:mcp"
             ]
+        },
+        "nuxt-ui": {
+            "type": "http",
+            "url": "https://ui.nuxt.com/mcp",
+            "tools": [
+                "*"
+            ]
         }
     }
 }
