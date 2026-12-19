@@ -14,9 +14,9 @@ Route::name('api.')->prefix('v1')->group(function () {
     // Tags
     Route::apiResource('tags', TagController::class)->only('index');
 
-    // VOD - Direct play
+    // VOD - Direct play: unthrottled, since seeking requests many segments at once and the URLs are signed
     Route::withoutMiddleware('throttle:api')
-        ->middleware(['throttle:vod', 'cache.bypass'])
+        ->middleware('cache.bypass')
         ->group(fn () => Route::mediaStream('direct/{video}', 'videos'));
 
     // VOD - Analytics
