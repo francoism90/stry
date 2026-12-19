@@ -99,11 +99,12 @@ RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
 
 # The extensions beyond PHP's own (OPcache is built in) that Laravel,
 # Horizon, passkeys (bcmath), the media library (exif, gd) and Composer
-# (zip) use. redis is pinned to 6.4.0RC3, the first release with PHP 8.6
+# (zip) use. The PHP 8.6 image is built without mbstring, which Laravel
+# needs. redis is pinned to 6.4.0RC3, the first release with PHP 8.6
 # fixes; the installer doesn't list it for 8.6 yet, hence
 # --unsupported-extensions=force. Drop both once 6.4.0 is out.
-RUN install-php-extensions --install-composer --unsupported-extensions=force \
-    bcmath exif gd intl pcntl pdo_pgsql redis:6.4.0RC3 zip
+RUN install-php-extensions --install-composer --unsupported-extensions=force --download-retry=3 \
+    bcmath exif gd intl mbstring pcntl pdo_pgsql redis:6.4.0RC3 zip
 
 # The official image lets frankenphp bind ports below 1024 through a file
 # capability, which can't start in a container without capabilities
