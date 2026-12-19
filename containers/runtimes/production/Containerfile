@@ -14,6 +14,12 @@ ARG FFMPEG_VERSION=9.1
 # Node.js major:
 FROM docker.io/library/node:26-trixie-slim AS node
 
+# PHP extension installer. The FrankenPHP image ships the older
+# docker-php-extension-installer, which needs PECL; PHP 8.6 images have no
+# PEAR, and redis and Xdebug for 8.6 are on Packagist. Its successor
+# installs from Packagist, so it replaces the bundled one.
+FROM ghcr.io/mlocati/install-php-extensions:0.13.0 AS php-extensions
+
 # Rust release that compiles ab-av1. Pinned, as a moving tag such as
 # "latest" changes the builder's base image and rebuilds ab-av1 from scratch.
 FROM docker.io/rust:1.100-trixie AS builder
@@ -44,6 +50,8 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
 # PHP version of the official FrankenPHP image (Debian trixie). Move to
 # another one once the extensions below support it.
 FROM docker.io/dunglas/frankenphp:1-php8.6-trixie AS runtime
+
+COPY --from=php-extensions /usr/bin/install-php-extensions /usr/local/bin/install-php-extensions
 
 ARG UID=1000
 ARG GID=1000
@@ -92,9 +100,10 @@ RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
 # The extensions beyond PHP's own (OPcache is built in) that Laravel,
 # Horizon, passkeys (bcmath), the media library (exif, gd) and Composer
 # (zip) use. redis is pinned to 6.4.0RC3, the first release with PHP 8.6
-# fixes; move to 6.4.0 once it's out.
-RUN install-php-extensions @composer \
-    bcmath exif gd intl pcntl pdo_pgsql redis-6.4.0RC3 zip
+# fixes; the installer doesn't list it for 8.6 yet, hence
+# --unsupported-extensions=force. Drop both once 6.4.0 is out.
+RUN install-php-extensions --install-composer --unsupported-extensions=force \
+    bcmath exif gd intl pcntl pdo_pgsql redis:6.4.0RC3 zip
 
 # The official image lets frankenphp bind ports below 1024 through a file
 # capability, which can't start in a container without capabilities
