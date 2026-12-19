@@ -13,6 +13,8 @@ use Foxws\Media\Encryption\EncryptionKey;
 use Foxws\Media\Facades\Media;
 use Foxws\Media\Facades\MediaStream;
 use Foxws\Media\Testing\FakeProbe;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 use Modules\Web\Videos\Controllers\VideoController;
@@ -87,6 +89,19 @@ it('keeps the segments valid as long as the link they came from', function () {
 
     $this->travel(11)->minutes();
     $this->actingAs($user)->get($segmentUrl)->assertForbidden();
+});
+
+it('keeps serving the segments while the user seeks', function () {
+    RateLimiter::for('vod', fn () => Limit::perMinute(1));
+
+    $user = User::factory()->create();
+    $video = Video::factory()->create();
+    createDirectPlayClip($video);
+
+    $manifest = simplexml_load_string((string) $this->actingAs($user)->get($video->getDirectPlayDashUrl())->assertOk()->getContent());
+    $segmentUrl = (string) $manifest->Period->AdaptationSet[0]->Representation->SegmentList->SegmentURL[1]['media'];
+
+    $this->actingAs($user)->get($segmentUrl)->assertOk();
 });
 
 it('has nothing to play before the video has a clip', function () {

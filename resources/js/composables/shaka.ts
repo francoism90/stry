@@ -74,16 +74,8 @@ export function useShaka(
           restrictions: Number.isFinite(maxHeight) ? { maxHeight } : {},
         },
         streaming: {
-          retryParameters: {
-            baseDelay: 100,
-          },
           // Lets Shaka use Safari's native HLS engine (more reliable AirPlay/PiP) instead of MSE; no-op elsewhere.
           preferNativeHls: true,
-        },
-        manifest: {
-          retryParameters: {
-            baseDelay: 100,
-          },
         },
       })
 
