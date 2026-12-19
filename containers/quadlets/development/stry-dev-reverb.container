@@ -21,6 +21,7 @@ NetworkAlias=systemd-stry-reverb
 ExposeHostPort=6001
 
 [Service]
+SuccessExitStatus=143
 Restart=always
 RestartSec=5
 TimeoutStartSec=120
