@@ -42,9 +42,8 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
     cargo install ab-av1 --root /usr/local
 
 # PHP version of the official FrankenPHP image (Debian trixie). Move to
-# another one once the extensions below support it (redis and Xdebug don't
-# support 8.6 yet).
-FROM docker.io/dunglas/frankenphp:1-php8.5-trixie AS runtime
+# another one once the extensions below support it.
+FROM docker.io/dunglas/frankenphp:1-php8.6-trixie AS runtime
 
 ARG UID=1000
 ARG GID=1000
@@ -92,9 +91,10 @@ RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
 
 # The extensions beyond PHP's own (OPcache is built in) that Laravel,
 # Horizon, passkeys (bcmath), the media library (exif, gd) and Composer
-# (zip) use
+# (zip) use. redis is pinned to 6.4.0RC3, the first release with PHP 8.6
+# fixes; move to 6.4.0 once it's out.
 RUN install-php-extensions @composer \
-    bcmath exif gd intl pcntl pdo_pgsql redis zip
+    bcmath exif gd intl pcntl pdo_pgsql redis-6.4.0RC3 zip
 
 # The official image lets frankenphp bind ports below 1024 through a file
 # capability, which can't start in a container without capabilities
