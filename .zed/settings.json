@@ -1,28 +1,102 @@
 {
     "context_servers": {
+        "context7": {
+            "url": "https://mcp.context7.com/mcp"
+        },
         "laravel-boost": {
             "command": "php",
             "args": ["artisan", "boost:mcp"],
             "remote": true
         },
         "nuxt-ui": {
-            "command": "npx",
-            "args": ["-y", "mcp-remote", "https://ui.nuxt.com/mcp"],
-            "remote": true
+            "url": "https://ui.nuxt.com/mcp"
         }
     },
     "languages": {
         "CSS": {
-            "language_servers": ["tailwindcss-intellisense-css", "!vscode-css-language-server", "..."]
+            "language_servers": ["tailwindcss-intellisense-css", "!vscode-css-language-server", "..."],
+            "format_on_save": "on",
+            "prettier": { "allowed": false },
+            "formatter": [{ "language_server": { "name": "oxfmt" } }]
+        },
+        "JavaScript": {
+            "format_on_save": "on",
+            "prettier": { "allowed": false },
+            "code_actions_on_format": { "source.fixAll.oxc": true },
+            "formatter": [{ "language_server": { "name": "oxfmt" } }]
+        },
+        "JSON": {
+            "format_on_save": "on",
+            "prettier": { "allowed": false },
+            "formatter": [{ "language_server": { "name": "oxfmt" } }]
+        },
+        "JSONC": {
+            "format_on_save": "on",
+            "prettier": { "allowed": false },
+            "formatter": [{ "language_server": { "name": "oxfmt" } }]
+        },
+        "Markdown": {
+            "format_on_save": "on",
+            "prettier": { "allowed": false },
+            "formatter": [{ "language_server": { "name": "oxfmt" } }]
+        },
+        "PHP": {
+            "format_on_save": "on",
+            "prettier": { "allowed": false },
+            "formatter": {
+                "external": {
+                    "command": "php",
+                    "arguments": ["vendor/bin/pint", "--stdin-filename={buffer_path}"]
+                }
+            }
+        },
+        "TSX": {
+            "format_on_save": "on",
+            "prettier": { "allowed": false },
+            "code_actions_on_format": { "source.fixAll.oxc": true },
+            "formatter": [{ "language_server": { "name": "oxfmt" } }]
+        },
+        "TypeScript": {
+            "format_on_save": "on",
+            "prettier": { "allowed": false },
+            "code_actions_on_format": { "source.fixAll.oxc": true },
+            "formatter": [{ "language_server": { "name": "oxfmt" } }]
+        },
+        "Vue.js": {
+            "format_on_save": "on",
+            "prettier": { "allowed": false },
+            "code_actions_on_format": { "source.fixAll.oxc": true },
+            "formatter": [{ "language_server": { "name": "oxfmt" } }]
+        },
+        "YAML": {
+            "format_on_save": "on",
+            "prettier": { "allowed": false },
+            "formatter": [{ "language_server": { "name": "oxfmt" } }]
         }
     },
     "lsp": {
+        "oxfmt": {
+            "initialization_options": {
+                "settings": {
+                    "fmt.disableNestedConfig": true,
+                    "run": "onSave"
+                }
+            }
+        },
+        "oxlint": {
+            "initialization_options": {
+                "settings": {
+                    "fixKind": "safe_fix",
+                    "run": "onType"
+                }
+            }
+        },
         "tailwindcss-language-server": {
             "settings": {
                 "classAttributes": ["class", "className", "ngClass", "class:list", "ui"],
                 "classFunctions": ["cva", "cx", "tv"],
-                "configFile": "resources/css/app.css",
                 "experimental": {
+                    "configFile": "resources/css/app.css",
                     "classRegex": [
                         ":\\s*?[\"'`]([^\"'`]*).*?,",
                         "(?:const|let|var)\\s+[\\w$_][_\\w\\d]*\\s*=\\s*['\\\"](.*?)['\\\"]",
@@ -35,6 +109,9 @@
                         ["\\s*.className\\s*=\\s*['\\\"](.*?)['\\\"]"],
                         ["classList.(?:add|remove|toggle)\\(([^)]*)\\)", "(?:'|\"|`)([^\"'`]*)(?:'|\"|`)"]
                     ]
+                },
+                "includeLanguages": {
+                    "blade": "html"
                 }
             }
         }

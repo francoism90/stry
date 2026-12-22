@@ -11,6 +11,11 @@
     },
     "remoteUser": "docker",
     "containerUser": "docker",
+    "customizations": {
+        "zed": {
+            "extensions": ["blade", "oxc", "php", "vue"]
+        }
+    },
     "runArgs": [
         "--security-opt=label=disable",
         "--network=systemd-stry-dev",
