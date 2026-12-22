@@ -13,7 +13,7 @@
     "containerUser": "docker",
     "customizations": {
         "zed": {
-            "extensions": ["blade", "oxc", "php", "vue"]
+            "extensions": ["blade", "laravel-official", "oxc", "php", "vue"]
         }
     },
     "runArgs": [
