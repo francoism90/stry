@@ -1286,16 +1286,16 @@
         },
         {
             "name": "foxws/laravel-ddd",
-            "version": "2.0.1",
+            "version": "2.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/foxws/laravel-ddd.git",
-                "reference": "83f434d097df9e37e76b4474d99a836034b9a3ab"
+                "reference": "d49ce687d28abbf121e94f246d27a6067d8a6c5d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/foxws/laravel-ddd/zipball/83f434d097df9e37e76b4474d99a836034b9a3ab",
-                "reference": "83f434d097df9e37e76b4474d99a836034b9a3ab",
+                "url": "https://api.github.com/repos/foxws/laravel-ddd/zipball/d49ce687d28abbf121e94f246d27a6067d8a6c5d",
+                "reference": "d49ce687d28abbf121e94f246d27a6067d8a6c5d",
                 "shasum": ""
             },
             "require": {
@@ -1349,7 +1349,7 @@
             ],
             "support": {
                 "issues": "https://github.com/foxws/laravel-ddd/issues",
-                "source": "https://github.com/foxws/laravel-ddd/tree/2.0.1"
+                "source": "https://github.com/foxws/laravel-ddd/tree/2.0.2"
             },
             "funding": [
                 {
@@ -1357,8 +1357,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-22T20:44:04+00:00",
-            "published-time": "2026-11-23T09:21:01+00:00"
+            "time": "2026-12-24T14:05:17+00:00",
+            "published-time": "2026-12-24T14:29:54+00:00"
         },
         {
             "name": "foxws/laravel-essentials",
@@ -1621,16 +1621,16 @@
         },
         {
             "name": "foxws/laravel-podman",
-            "version": "8.1.0",
+            "version": "8.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/foxws/laravel-podman.git",
-                "reference": "69659eac800156c29426f0f7000ca14a5a9105e7"
+                "reference": "9844614ed218dd183cdf24d26b94a5994d2987fc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/foxws/laravel-podman/zipball/69659eac800156c29426f0f7000ca14a5a9105e7",
-                "reference": "69659eac800156c29426f0f7000ca14a5a9105e7",
+                "url": "https://api.github.com/repos/foxws/laravel-podman/zipball/9844614ed218dd183cdf24d26b94a5994d2987fc",
+                "reference": "9844614ed218dd183cdf24d26b94a5994d2987fc",
                 "shasum": ""
             },
             "require": {
@@ -1694,7 +1694,7 @@
             ],
             "support": {
                 "issues": "https://github.com/foxws/laravel-podman/issues",
-                "source": "https://github.com/foxws/laravel-podman/tree/8.1.0"
+                "source": "https://github.com/foxws/laravel-podman/tree/8.2.0"
             },
             "funding": [
                 {
@@ -1702,8 +1702,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-30T17:22:45+00:00",
-            "published-time": "2026-11-30T17:39:54+00:00"
+            "time": "2026-12-24T14:06:39+00:00",
+            "published-time": "2026-12-24T14:29:53+00:00"
         },
         {
             "name": "foxws/laravel-pwa",
@@ -1871,16 +1871,16 @@
         },
         {
             "name": "foxws/laravel-scout-builder",
-            "version": "2.1.0",
+            "version": "2.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/foxws/laravel-scout-builder.git",
-                "reference": "64875a93766bea16e3eecd3490bfb25462715e45"
+                "reference": "87060385345edbe2d8e4a79c506cdd8d7fc811c5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/foxws/laravel-scout-builder/zipball/64875a93766bea16e3eecd3490bfb25462715e45",
-                "reference": "64875a93766bea16e3eecd3490bfb25462715e45",
+                "url": "https://api.github.com/repos/foxws/laravel-scout-builder/zipball/87060385345edbe2d8e4a79c506cdd8d7fc811c5",
+                "reference": "87060385345edbe2d8e4a79c506cdd8d7fc811c5",
                 "shasum": ""
             },
             "require": {
@@ -1938,7 +1938,7 @@
             ],
             "support": {
                 "issues": "https://github.com/foxws/laravel-scout-builder/issues",
-                "source": "https://github.com/foxws/laravel-scout-builder/tree/2.1.0"
+                "source": "https://github.com/foxws/laravel-scout-builder/tree/2.2.0"
             },
             "funding": [
                 {
@@ -1946,8 +1946,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-22T21:05:35+00:00",
-            "published-time": "2026-11-23T09:21:00+00:00"
+            "time": "2026-12-24T14:05:53+00:00",
+            "published-time": "2026-12-24T14:29:53+00:00"
         },
         {
             "name": "foxws/laravel-scout-relations",
@@ -3878,16 +3878,16 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.10.15",
+            "version": "2.11.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "6834fd5fd833f721fdfe2786b91a06516a47acd9"
+                "reference": "8d54a11cf9b4eb10e4a528937bc55a184a17ae2f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/6834fd5fd833f721fdfe2786b91a06516a47acd9",
-                "reference": "6834fd5fd833f721fdfe2786b91a06516a47acd9",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/8d54a11cf9b4eb10e4a528937bc55a184a17ae2f",
+                "reference": "8d54a11cf9b4eb10e4a528937bc55a184a17ae2f",
                 "shasum": ""
             },
             "require": {
@@ -3924,7 +3924,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-main": "2.11-dev"
+                    "dev-main": "2.12-dev"
                 }
             },
             "autoload": {
@@ -3977,8 +3977,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-18T04:09:16+00:00",
-            "published-time": "2026-12-18T04:16:28+00:00"
+            "time": "2026-12-24T13:22:45+00:00",
+            "published-time": "2026-12-24T13:23:12+00:00"
         },
         {
             "name": "league/config",
@@ -9202,27 +9202,27 @@
         },
         {
             "name": "spomky-labs/pki-framework",
-            "version": "1.6.4",
+            "version": "1.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Spomky-Labs/pki-framework.git",
-                "reference": "7768557b0dfce77f4be5fa45085fedf195b3b589"
+                "reference": "1b1f82dcc32c7d88257d73262899748160bbf135"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Spomky-Labs/pki-framework/zipball/7768557b0dfce77f4be5fa45085fedf195b3b589",
-                "reference": "7768557b0dfce77f4be5fa45085fedf195b3b589",
+                "url": "https://api.github.com/repos/Spomky-Labs/pki-framework/zipball/1b1f82dcc32c7d88257d73262899748160bbf135",
+                "reference": "1b1f82dcc32c7d88257d73262899748160bbf135",
                 "shasum": ""
             },
             "require": {
                 "brick/math": "^0.10|^0.11|^0.12|^0.13|^0.14|^0.15|^0.16|^0.17|^0.18|^0.19|^0.20|^1.0",
                 "ext-mbstring": "*",
-                "php": ">=8.1"
+                "php": ">=8.1",
+                "symfony/polyfill-intl-normalizer": "^1.20"
             },
             "require-dev": {
                 "ext-gmp": "*",
                 "ext-openssl": "*",
-                "roave/security-advisories": "dev-latest",
                 "symfony/string": "^6.4|^7.0|^8.0",
                 "symfony/var-dumper": "^6.4|^7.0|^8.0"
             },
@@ -9230,7 +9230,7 @@
                 "ext-bcmath": "For better performance (or GMP)",
                 "ext-gmp": "For better performance (or BCMath)",
                 "ext-openssl": "For OpenSSL based cyphering",
-                "ext-sodium": "To verify Ed25519 signatures where the OpenSSL extension has no EdDSA"
+                "ext-sodium": "To verify Ed25519 signatures and derive missing Ed25519 and X25519 public keys where the OpenSSL extension cannot"
             },
             "type": "library",
             "autoload": {
@@ -9285,7 +9285,7 @@
             ],
             "support": {
                 "issues": "https://github.com/Spomky-Labs/pki-framework/issues",
-                "source": "https://github.com/Spomky-Labs/pki-framework/tree/1.6.4"
+                "source": "https://github.com/Spomky-Labs/pki-framework/tree/1.7.0"
             },
             "funding": [
                 {
@@ -9297,8 +9297,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-05T22:21:51+00:00",
-            "published-time": "2026-12-05T22:27:39+00:00"
+            "time": "2026-12-23T21:13:03+00:00",
+            "published-time": "2026-12-24T10:18:23+00:00"
         },
         {
             "name": "symfony/clock",
