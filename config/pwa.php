@@ -40,15 +40,28 @@ return [
     | Define URL path prefixes that the service worker should never intercept
     | or cache. Any request whose pathname starts with one of these values
     | will be passed directly to the network, bypassing all SW logic.
+    | PWA_IGNORE_PATHS takes a comma-separated list, e.g. "/api/,/admin/".
     |
     */
 
-    'ignore_paths' => (array) env('PWA_IGNORE_PATHS', [
+    'ignore_paths' => env('PWA_IGNORE_PATHS', [
         '/api/',
         '/livewire/',
         '/_inertia/',
         '/actions/',
     ]),
+
+    /*
+    |--------------------------------------------------------------------------
+    | PWA Service Worker Cache Size
+    |--------------------------------------------------------------------------
+    |
+    | The number of assets the service worker keeps in its cache. When there
+    | are more, the oldest are removed first. Set to 0 for no limit.
+    |
+    */
+
+    'max_cache_entries' => (int) env('PWA_MAX_CACHE_ENTRIES', 500),
 
     /*
     |--------------------------------------------------------------------------
@@ -129,8 +142,7 @@ return [
     | Define the icons for your PWA manifest. Each icon entry supports a
     | "disk" key (any configured Laravel filesystem disk) and a "path"
     | relative to that disk's root. The URL is resolved at generation time
-    | via Storage::disk()->url(). Set "disk" to null to fall back to the
-    | asset() helper with "path" used as-is.
+    | via Storage::disk()->url(). Set "disk" to null to fall back to a path.
     |
     */
 
