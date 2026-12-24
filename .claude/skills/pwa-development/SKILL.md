@@ -65,6 +65,7 @@ The service worker is disabled by default when `APP_ENV` is `local`. Set `PWA_EN
 
 - Don't write `manifest.json` or `sw.js` by hand; change `config/pwa.php` and run `pwa:generate`.
 - Add new XHR or API prefixes the service worker must never cache to `pwa.ignore_paths`.
+- `pwa.max_cache_entries` limits the cached assets (default `500`, oldest removed first); `0` turns the limit off.
 - `pwa.update_interval` is in hours (default `24`); `0` turns off periodic update checks.
 
 ## References

@@ -91,6 +91,9 @@ return [
     | worker isn't held after the player gave up. Schedule "media:prune" to
     | delete old segments; they are packaged again when requested.
     |
+    | Encrypted streams keep each segment encrypted with its key next to the
+    | unencrypted one, so it's encrypted once instead of on every request.
+    |
     | After a segment is requested, the next look_ahead segments are packaged
     | ahead of their requests, and a playlist or manifest request packages the
     | first ones: "queue" dispatches a PackageSegments job on the look-ahead
