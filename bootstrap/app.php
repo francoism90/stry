@@ -6,6 +6,8 @@ use Foundation\Http\Middleware\AddCspHeaders;
 use Foundation\Http\Middleware\SetCacheHeaders;
 use Foxws\Essentials\Csp\Middleware\AddHorizonCspNonce;
 use Foxws\Essentials\Csp\Middleware\AddTelescopeCspNonce;
+use Foxws\ScoutBuilder\Exceptions\InvalidQuery;
+use Foxws\ScoutBuilder\Exceptions\UnsupportedEngineFeature;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -22,6 +24,7 @@ use Spatie\Permission\Middleware\RoleOrPermissionMiddleware;
 use Spatie\ResponseCache\Middlewares\CacheResponse;
 use Spatie\ResponseCache\Middlewares\DoNotCacheResponse;
 use Support\Inertia\Middleware\HandleInertiaRequests;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 $basePath = $_ENV['APP_BASE_PATH'] ?? dirname(__DIR__);
 
@@ -86,6 +89,11 @@ return Application::configure(basePath: $basePath)
     ->withExceptions(function (Exceptions $exceptions): void {
         // Secrets are never stored as old input after a failed validation, such as those of the storage disks
         $exceptions->dontFlash(['disks', 'token']);
+
+        // A filter, sort or include that isn't allowed is the client's mistake; an unsupported search engine is ours
+        $exceptions->map(fn (InvalidQuery $exception) => $exception instanceof UnsupportedEngineFeature
+            ? $exception
+            : new BadRequestHttpException($exception->getMessage(), $exception));
 
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),

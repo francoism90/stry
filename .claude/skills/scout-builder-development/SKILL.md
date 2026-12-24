@@ -15,7 +15,7 @@ Use this skill when a Laravel application turns HTTP query parameters into Larav
 
 - It is spatie/laravel-query-builder for Scout: the same `allowedFilters()` / `allowedSorts()` / `allowedIncludes()` style, on a Scout `Builder` instead of an Eloquent one.
 - Only what you explicitly allow is accepted. An unknown filter, sort or include throws `InvalidFilterQuery`, `InvalidSortQuery` or `InvalidIncludeQuery` (all extend `InvalidArgumentException`), unless disabled in the config. So does `InvalidFilterValue`, for a value a filter can't use. Render them as a `400` in the app's exception handler if clients send these parameters.
-- Request parameters: `?query=` (search term), `?filter[name]=`, `?sort=-a,b`, `?include=a,b` and `?page[number]=&page[size]=`. Scalars are cast (`'true'`, `'42'`, `'null'`), also after validation: read it from the `FormRequest` with `validated()` where the exact string matters, such as a `007` code.
+- Request parameters: `?query=` (search term), `?filter[name]=`, `?sort=-a,b`, `?include=a,b` and `?page[number]=&page[size]=`. Scalars are cast (`'true'`, `'42'`, `'null'`), also after validation: read it from the `FormRequest` with `validated()` where the exact string matters, such as a `1.10` version. Numbers with leading zeros (`007`) or too long for an integer stay strings.
 
 ## Workflow
 
