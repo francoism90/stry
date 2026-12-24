@@ -37,7 +37,7 @@ Every configurable implements `Foxws\Essentials\Contracts\Configurable` (`enable
 | `ForceRootUrl` | Opt-in (commented out by default), outside `local`, with an `app.url` | `URL::useOrigin()` with `app.url` |
 | `ForceSecurePassword` | Running in production | `Password::defaults()` — 12–64 chars, mixed case, numbers, symbols, "uncompromised" |
 | `ImmutableDates` | Always | `Date::use(CarbonImmutable::class)` |
-| `ModelShouldBeStrict` | Always | `Model::shouldBeStrict()` |
+| `ModelShouldBeStrict` | Always | `Model::shouldBeStrict()`; in production, violations are reported instead of thrown |
 | `ModelUnguard` | Opt-in (commented out by default) | `Model::unguard()` |
 | `PreventStrayRequests` | Running unit tests | `Http::preventStrayRequests()` |
 | `ProhibitDestructiveCommands` | Running in production | `DB::prohibitDestructiveCommands()` |

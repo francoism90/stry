@@ -103,7 +103,7 @@ php artisan scout:index-relations "App\Models\Author"
 - Don't add your own `saved`/`deleted` observers to re-index the same relations; the trait already does.
 - `enabled` is read when the model class **boots**, once per process. Changing it at runtime (or in a test after the model was used) has no effect until the models are booted again — in tests, set it before the first use or call `Model::clearBootedModels()`.
 - Updates that skip model events (`Author::query()->update()`, `saveQuietly()`, a parent deleted by a database cascade) don't trigger re-indexing. Call `reindexSearchableRelations()` or the Artisan command afterwards. Related rows that a database cascade deletes stay in the search index, since Scout never sees them deleted.
-- Creating a parent doesn't re-index; a child moved to another parent isn't removed from the old parent's relations until that parent is re-indexed.
+- Creating a parent doesn't re-index. A child whose searchable `belongsTo` or `morphTo` relation moves to another parent re-indexes both parents.
 - With `scout.after_commit` enabled, re-indexing inside a transaction waits for the commit and is skipped on a rollback. The related keys are still read inside the save or delete; enable `scout.queue` so `searchable()` dispatches jobs instead of indexing in the request.
 - `withoutSyncingToSearch()` on the related model, `shouldBeSearchable()` and `scout.soft_delete` are honoured like in Scout's own observer.
 - In `toSearchableArray()`, read the parent null-safely (`$this->author?->name`): after the parent is deleted, its related models are re-indexed without it.
