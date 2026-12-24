@@ -18,7 +18,7 @@ FROM docker.io/library/node:26-trixie-slim AS node
 # docker-php-extension-installer, which needs PECL; PHP 8.6 images have no
 # PEAR, and redis and Xdebug for 8.6 are on Packagist. Its successor
 # installs from Packagist, so it replaces the bundled one.
-FROM ghcr.io/mlocati/install-php-extensions:0.13.0 AS php-extensions
+FROM ghcr.io/mlocati/install-php-extensions:0.14.1 AS php-extensions
 
 # Rust release that compiles ab-av1. Pinned, as a moving tag such as
 # "latest" changes the builder's base image and rebuilds ab-av1 from scratch.
