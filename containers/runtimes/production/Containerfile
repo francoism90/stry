@@ -18,7 +18,9 @@ FROM docker.io/library/node:26-trixie-slim AS node
 # docker-php-extension-installer, which needs PECL; PHP 8.6 images have no
 # PEAR, and redis and Xdebug for 8.6 are on Packagist. Its successor
 # installs from Packagist, so it replaces the bundled one.
-FROM ghcr.io/mlocati/install-php-extensions:0.13.0 AS php-extensions
+# FrankenPHP releases after 1.14.2 should bundle it, making this stage
+# unnecessary.
+FROM ghcr.io/mlocati/install-php-extensions:0.14.1 AS php-extensions
 
 # Rust release that compiles ab-av1. Pinned, as a moving tag such as
 # "latest" changes the builder's base image and rebuilds ab-av1 from scratch.
@@ -100,11 +102,9 @@ RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
 # The extensions beyond PHP's own (OPcache is built in) that Laravel,
 # Horizon, passkeys (bcmath), the media library (exif, gd) and Composer
 # (zip) use. The PHP 8.6 image is built without mbstring, which Laravel
-# needs. redis is pinned to 6.4.0RC3, the first release with PHP 8.6
-# fixes; the installer doesn't list it for 8.6 yet, hence
-# --unsupported-extensions=force. Drop both once 6.4.0 is out.
-RUN install-php-extensions --install-composer --unsupported-extensions=force --download-retry=3 \
-    bcmath exif gd intl mbstring pcntl pdo_pgsql redis:6.4.0RC3 zip
+# needs.
+RUN install-php-extensions --install-composer --download-retry=3 \
+    bcmath exif gd intl mbstring pcntl pdo_pgsql redis zip
 
 # The official image lets frankenphp bind ports below 1024 through a file
 # capability, which can't start in a container without capabilities
