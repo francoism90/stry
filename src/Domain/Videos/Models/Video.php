@@ -32,6 +32,7 @@ use Illuminate\Broadcasting\PrivateChannel;
 use Illuminate\Database\Eloquent\Attributes\CollectedBy;
 use Illuminate\Database\Eloquent\Attributes\RouteKey;
 use Illuminate\Database\Eloquent\Attributes\UseEloquentBuilder;
+use Illuminate\Database\Eloquent\Attributes\UseResource;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -40,6 +41,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Number;
 use Laravel\Scout\Searchable;
+use Modules\Api\Videos\Resources\VideoResource;
 use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
@@ -55,6 +57,7 @@ use Support\MediaLibrary\TemporaryUrls;
  */
 #[CollectedBy(VideoCollection::class)]
 #[UseEloquentBuilder(VideoQueryBuilder::class)]
+#[UseResource(VideoResource::class)]
 #[RouteKey('ulid')]
 class Video extends Model implements HasMedia
 {

@@ -20,6 +20,7 @@ use Illuminate\Broadcasting\Channel;
 use Illuminate\Database\Eloquent\Attributes\CollectedBy;
 use Illuminate\Database\Eloquent\Attributes\RouteKey;
 use Illuminate\Database\Eloquent\Attributes\UseEloquentBuilder;
+use Illuminate\Database\Eloquent\Attributes\UseResource;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -31,6 +32,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Scout\Searchable;
+use Modules\Api\Groups\Resources\GroupResource;
 use Spatie\EloquentSortable\Sortable;
 use Spatie\EloquentSortable\SortableTrait;
 use Spatie\MediaLibrary\HasMedia;
@@ -39,6 +41,7 @@ use Spatie\Translatable\HasTranslations;
 
 #[CollectedBy(GroupCollection::class)]
 #[UseEloquentBuilder(GroupQueryBuilder::class)]
+#[UseResource(GroupResource::class)]
 #[RouteKey('ulid')]
 class Group extends Model implements HasMedia, Sortable
 {

@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Modules\Web\Media\Responses;
 
 use Domain\Media\Models\Media;
+use Illuminate\Http\Resources\Json\JsonResource;
 use Inertia\PropertyContext;
 use Inertia\ProvidesInertiaProperty;
-use Modules\Api\Media\Resources\MediaResource;
 
 readonly class MediaResourceProperty implements ProvidesInertiaProperty
 {
@@ -17,15 +17,15 @@ readonly class MediaResourceProperty implements ProvidesInertiaProperty
 
     public function toInertiaProperty(PropertyContext $context): mixed
     {
-        return once(fn (): ?MediaResource => $this->getResource());
+        return once(fn (): ?JsonResource => $this->getResource());
     }
 
-    protected function getResource(): ?MediaResource
+    protected function getResource(): ?JsonResource
     {
         if (! $this->media) {
             return null;
         }
 
-        return MediaResource::make($this->media->loadMissing('model'));
+        return $this->media->loadMissing('model')->toResource();
     }
 }

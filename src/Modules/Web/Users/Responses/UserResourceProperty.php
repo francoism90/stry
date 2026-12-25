@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Modules\Web\Users\Responses;
 
 use Domain\Users\Models\User;
+use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Gate;
 use Inertia\PropertyContext;
 use Inertia\ProvidesInertiaProperty;
-use Modules\Api\Users\Resources\UserResource;
 
 readonly class UserResourceProperty implements ProvidesInertiaProperty
 {
@@ -22,10 +22,10 @@ readonly class UserResourceProperty implements ProvidesInertiaProperty
 
     public function toInertiaProperty(PropertyContext $context): mixed
     {
-        return once(fn (): ?UserResource => $this->getResource());
+        return once(fn (): ?JsonResource => $this->getResource());
     }
 
-    protected function getResource(): ?UserResource
+    protected function getResource(): ?JsonResource
     {
         if (! $this->user) {
             return null;
@@ -35,6 +35,6 @@ readonly class UserResourceProperty implements ProvidesInertiaProperty
             $this->user->loadMissing('roles', 'permissions');
         }
 
-        return UserResource::make($this->user->append($this->appends ?? []));
+        return $this->user->append($this->appends ?? [])->toResource();
     }
 }

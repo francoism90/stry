@@ -32,6 +32,6 @@ readonly class VideoQueueProperty implements ProvidesInertiaProperty
         return app(GetSimilarVideos::class)
             ->handle(video: $this->video, limit: $this->limit ?? 16)
             ->loadMissing('tags')
-            ->toResourceCollection(VideoResource::class);
+            ->toResourceCollection();
     }
 }
