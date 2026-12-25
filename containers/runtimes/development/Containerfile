@@ -14,14 +14,6 @@ ARG FFMPEG_VERSION=9.1
 # Node.js major:
 FROM docker.io/library/node:26-trixie-slim AS node
 
-# PHP extension installer. The FrankenPHP image ships the older
-# docker-php-extension-installer, which needs PECL; PHP 8.6 images have no
-# PEAR, and redis and Xdebug for 8.6 are on Packagist. Its successor
-# installs from Packagist, so it replaces the bundled one.
-# FrankenPHP releases after 1.14.2 should bundle it, making this stage
-# unnecessary.
-FROM ghcr.io/mlocati/install-php-extensions:0.14.1 AS php-extensions
-
 # Rust release that compiles ab-av1. Pinned, as a moving tag such as
 # "latest" changes the builder's base image and rebuilds ab-av1 from scratch.
 FROM docker.io/rust:1.100-trixie AS builder
@@ -52,8 +44,6 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
 # PHP version of the official FrankenPHP image (Debian trixie). Move to
 # another one once the extensions below support it.
 FROM docker.io/dunglas/frankenphp:1-php8.6-trixie AS runtime
-
-COPY --from=php-extensions /usr/bin/install-php-extensions /usr/local/bin/install-php-extensions
 
 ARG UID=1000
 ARG GID=1000
