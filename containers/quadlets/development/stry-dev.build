@@ -8,6 +8,9 @@
 # look for a relative File= or IgnoreFile= in the service's own directory.
 ImageTag=localhost/stry-dev:latest
 Target=development
+# Picks up new base images, such as FrankenPHP releases. Unlike "always", it
+# falls back to the local image when the registry can't be reached.
+Pull=newer
 BuildArg=UID=%U
 BuildArg=GID=%G
 SetWorkingDirectory=%h/projects/stry
