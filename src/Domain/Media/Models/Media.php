@@ -9,15 +9,18 @@ use Domain\Media\Concerns\InteractsWithThumbnails;
 use Domain\Media\QueryBuilders\MediaQueryBuilder;
 use Illuminate\Broadcasting\Channel;
 use Illuminate\Database\Eloquent\Attributes\UseEloquentBuilder;
+use Illuminate\Database\Eloquent\Attributes\UseResource;
 use Illuminate\Database\Eloquent\BroadcastsEvents;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Number;
 use Illuminate\Support\Str;
+use Modules\Api\Media\Resources\MediaResource;
 use Spatie\MediaLibrary\MediaCollections\Models\Media as BaseMedia;
 
 #[UseEloquentBuilder(MediaQueryBuilder::class)]
+#[UseResource(MediaResource::class)]
 class Media extends BaseMedia
 {
     use BroadcastsEvents;

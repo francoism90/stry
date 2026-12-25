@@ -7,14 +7,17 @@ namespace Domain\Chapters\Models;
 use Database\Factories\ChapterFactory;
 use Domain\Chapters\Enums\ChapterType;
 use Domain\Videos\Models\Video;
+use Illuminate\Database\Eloquent\Attributes\UseResource;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Modules\Api\Chapters\Resources\ChapterResource;
 use Spatie\EloquentSortable\Sortable;
 use Spatie\EloquentSortable\SortableTrait;
 
+#[UseResource(ChapterResource::class)]
 class Chapter extends Model implements Sortable
 {
     /** @use HasFactory<ChapterFactory> */

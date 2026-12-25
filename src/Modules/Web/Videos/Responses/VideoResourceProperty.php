@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Modules\Web\Videos\Responses;
 
 use Domain\Videos\Models\Video;
+use Illuminate\Http\Resources\Json\JsonResource;
 use Inertia\PropertyContext;
 use Inertia\ProvidesInertiaProperty;
-use Modules\Api\Videos\Resources\VideoResource;
 
 readonly class VideoResourceProperty implements ProvidesInertiaProperty
 {
@@ -21,19 +21,18 @@ readonly class VideoResourceProperty implements ProvidesInertiaProperty
 
     public function toInertiaProperty(PropertyContext $context): mixed
     {
-        return once(fn (): ?VideoResource => $this->getResource());
+        return once(fn (): ?JsonResource => $this->getResource());
     }
 
-    protected function getResource(): ?VideoResource
+    protected function getResource(): ?JsonResource
     {
         if (! $this->video) {
             return null;
         }
 
-        return VideoResource::make(
-            $this->video
-                ->loadMissing('media', 'tags', 'user', 'chapters')
-                ->append($this->appends ?? []),
-        );
+        return $this->video
+            ->loadMissing('media', 'tags', 'user', 'chapters')
+            ->append($this->appends ?? [])
+            ->toResource();
     }
 }

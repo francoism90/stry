@@ -20,11 +20,13 @@ use Illuminate\Broadcasting\Channel;
 use Illuminate\Database\Eloquent\Attributes\CollectedBy;
 use Illuminate\Database\Eloquent\Attributes\RouteKey;
 use Illuminate\Database\Eloquent\Attributes\UseEloquentBuilder;
+use Illuminate\Database\Eloquent\Attributes\UseResource;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Laravel\Scout\Searchable;
+use Modules\Api\Profiles\Resources\ProfileResource;
 use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
@@ -33,6 +35,7 @@ use Support\MediaLibrary\TemporaryUrls;
 
 #[CollectedBy(ProfileCollection::class)]
 #[UseEloquentBuilder(ProfileQueryBuilder::class)]
+#[UseResource(ProfileResource::class)]
 #[RouteKey('ulid')]
 class Profile extends Model implements HasMedia
 {

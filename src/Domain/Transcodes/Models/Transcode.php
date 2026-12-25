@@ -22,6 +22,7 @@ use Illuminate\Database\Eloquent\Attributes\CollectedBy;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Attributes\RouteKey;
 use Illuminate\Database\Eloquent\Attributes\UseEloquentBuilder;
+use Illuminate\Database\Eloquent\Attributes\UseResource;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -31,6 +32,7 @@ use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Number;
 use Laravel\Scout\Searchable;
+use Modules\Api\Transcodes\Resources\TranscodeResource;
 use Spatie\ModelStates\HasStates;
 
 /**
@@ -39,6 +41,7 @@ use Spatie\ModelStates\HasStates;
 #[ObservedBy(TranscodeObserver::class)]
 #[CollectedBy(TranscodeCollection::class)]
 #[UseEloquentBuilder(TranscodeQueryBuilder::class)]
+#[UseResource(TranscodeResource::class)]
 #[RouteKey('ulid')]
 class Transcode extends Model
 {

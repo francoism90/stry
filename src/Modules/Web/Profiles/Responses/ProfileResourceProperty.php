@@ -5,18 +5,18 @@ declare(strict_types=1);
 namespace Modules\Web\Profiles\Responses;
 
 use Domain\Profiles\Models\Profile;
+use Illuminate\Http\Resources\Json\JsonResource;
 use Inertia\PropertyContext;
 use Inertia\ProvidesInertiaProperty;
-use Modules\Api\Profiles\Resources\ProfileResource;
 
 readonly class ProfileResourceProperty implements ProvidesInertiaProperty
 {
     public function toInertiaProperty(PropertyContext $context): mixed
     {
-        return once(fn (): ?ProfileResource => $this->getResource());
+        return once(fn (): ?JsonResource => $this->getResource());
     }
 
-    protected function getResource(): ?ProfileResource
+    protected function getResource(): ?JsonResource
     {
         $profile = Profile::current();
 
@@ -24,6 +24,6 @@ readonly class ProfileResourceProperty implements ProvidesInertiaProperty
             return null;
         }
 
-        return ProfileResource::make($profile);
+        return $profile->toResource();
     }
 }

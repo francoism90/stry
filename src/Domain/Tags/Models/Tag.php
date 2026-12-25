@@ -23,6 +23,7 @@ use Illuminate\Broadcasting\Channel;
 use Illuminate\Database\Eloquent\Attributes\CollectedBy;
 use Illuminate\Database\Eloquent\Attributes\RouteKey;
 use Illuminate\Database\Eloquent\Attributes\UseEloquentBuilder;
+use Illuminate\Database\Eloquent\Attributes\UseResource;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -30,6 +31,7 @@ use Illuminate\Database\Eloquent\Relations\MorphPivot;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Collection;
 use Laravel\Scout\Searchable;
+use Modules\Api\Tags\Resources\TagResource;
 use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
@@ -38,6 +40,7 @@ use Support\MediaLibrary\TemporaryUrls;
 
 #[CollectedBy(TagCollection::class)]
 #[UseEloquentBuilder(TagQueryBuilder::class)]
+#[UseResource(TagResource::class)]
 #[RouteKey('ulid')]
 class Tag extends BaseTag implements HasMedia
 {

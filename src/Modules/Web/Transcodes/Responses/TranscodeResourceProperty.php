@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Modules\Web\Transcodes\Responses;
 
 use Domain\Transcodes\Models\Transcode;
+use Illuminate\Http\Resources\Json\JsonResource;
 use Inertia\PropertyContext;
 use Inertia\ProvidesInertiaProperty;
-use Modules\Api\Transcodes\Resources\TranscodeResource;
 
 readonly class TranscodeResourceProperty implements ProvidesInertiaProperty
 {
@@ -17,15 +17,15 @@ readonly class TranscodeResourceProperty implements ProvidesInertiaProperty
 
     public function toInertiaProperty(PropertyContext $context): mixed
     {
-        return once(fn (): ?TranscodeResource => $this->getResource());
+        return once(fn (): ?JsonResource => $this->getResource());
     }
 
-    protected function getResource(): ?TranscodeResource
+    protected function getResource(): ?JsonResource
     {
         if (! $this->transcode) {
             return null;
         }
 
-        return TranscodeResource::make($this->transcode->loadMissing('transcodable'));
+        return $this->transcode->loadMissing('transcodable')->toResource();
     }
 }

@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Modules\Web\Tags\Responses;
 
 use Domain\Tags\Models\Tag;
+use Illuminate\Http\Resources\Json\JsonResource;
 use Inertia\PropertyContext;
 use Inertia\ProvidesInertiaProperty;
-use Modules\Api\Tags\Resources\TagResource;
 
 readonly class TagResourceProperty implements ProvidesInertiaProperty
 {
@@ -21,20 +21,19 @@ readonly class TagResourceProperty implements ProvidesInertiaProperty
 
     public function toInertiaProperty(PropertyContext $context): mixed
     {
-        return once(fn (): ?TagResource => $this->getResource());
+        return once(fn (): ?JsonResource => $this->getResource());
     }
 
-    protected function getResource(): ?TagResource
+    protected function getResource(): ?JsonResource
     {
         if (! $this->tag) {
             return null;
         }
 
-        return TagResource::make(
-            $this->tag
-                ->loadMissing('relatables.related')
-                ->loadCount('videos')
-                ->append($this->appends ?? []),
-        );
+        return $this->tag
+            ->loadMissing('relatables.related')
+            ->loadCount('videos')
+            ->append($this->appends ?? [])
+            ->toResource();
     }
 }

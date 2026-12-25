@@ -35,6 +35,6 @@ readonly class VideoTranscodesProperty implements ProvidesInertiaProperty
             ->latest()
             ->limit($this->limit ?? 10)
             ->get()
-            ->toResourceCollection(TranscodeResource::class);
+            ->toResourceCollection();
     }
 }

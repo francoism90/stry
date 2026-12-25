@@ -35,6 +35,6 @@ readonly class VideoMediaProperty implements ProvidesInertiaProperty
             ->latest()
             ->limit($this->limit ?? 10)
             ->get()
-            ->toResourceCollection(MediaResource::class);
+            ->toResourceCollection();
     }
 }

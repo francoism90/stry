@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Modules\Web\Groups\Responses;
 
 use Domain\Groups\Models\Group;
+use Illuminate\Http\Resources\Json\JsonResource;
 use Inertia\PropertyContext;
 use Inertia\ProvidesInertiaProperty;
-use Modules\Api\Groups\Resources\GroupResource;
 
 readonly class GroupResourceProperty implements ProvidesInertiaProperty
 {
@@ -21,15 +21,15 @@ readonly class GroupResourceProperty implements ProvidesInertiaProperty
 
     public function toInertiaProperty(PropertyContext $context): mixed
     {
-        return once(fn (): ?GroupResource => $this->getResource());
+        return once(fn (): ?JsonResource => $this->getResource());
     }
 
-    protected function getResource(): ?GroupResource
+    protected function getResource(): ?JsonResource
     {
         if (! $this->group) {
             return null;
         }
 
-        return GroupResource::make($this->group->loadCount('groupables')->append($this->appends ?? []));
+        return $this->group->loadCount('groupables')->append($this->appends ?? [])->toResource();
     }
 }
