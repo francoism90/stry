@@ -6,6 +6,7 @@
         "EditorConfig.EditorConfig",
         "laravel.vscode-laravel",
         "VoidZero.vite-plus-extension-pack",
-        "Vue.volar"
+        "Vue.volar",
+        "xdebug.php-debug"
     ]
 }

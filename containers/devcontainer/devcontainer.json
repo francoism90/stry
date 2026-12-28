@@ -11,7 +11,16 @@
     },
     "remoteUser": "docker",
     "containerUser": "docker",
+    // Xdebug connects to the editor inside this container, and only when a
+    // command asks for it with XDEBUG_SESSION=1.
+    "containerEnv": {
+        "XDEBUG_MODE": "debug",
+        "XDEBUG_CONFIG": "client_host=127.0.0.1"
+    },
     "customizations": {
+        "vscode": {
+            "extensions": ["xdebug.php-debug"]
+        },
         "zed": {
             "extensions": ["blade", "laravel-official", "oxc", "php", "vue"]
         }

@@ -53,6 +53,11 @@ fi
 
 export PHP_MEMORY_LIMIT
 
+# Xdebug only reads its mode from the environment, so pass on the one in
+# /app/.env. It stays off by default.
+XDEBUG_MODE="$(env_setting XDEBUG_MODE off)"
+export XDEBUG_MODE
+
 # Ensure APP_KEY is provided in runtime configuration
 if ! grep -q '^APP_KEY=.' /app/.env && [ -z "${APP_KEY:-}" ]; then
     GENERATED_KEY="$(${PHP_CLI} key:generate --show || true)"
