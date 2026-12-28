@@ -44,12 +44,7 @@ return [
     |
     */
 
-    'ignore_paths' => env('PWA_IGNORE_PATHS', [
-        '/api/',
-        '/livewire/',
-        '/_inertia/',
-        '/actions/',
-    ]),
+    'ignore_paths' => env('PWA_IGNORE_PATHS', ['/api/']),
 
     /*
     |--------------------------------------------------------------------------
