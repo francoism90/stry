@@ -22,7 +22,7 @@
         "foxws/laravel-media": "^1.0.1",
         "foxws/laravel-modelcache": "^3.0",
         "foxws/laravel-podman": "^8.2",
-        "foxws/laravel-pwa": "^3.1",
+        "foxws/laravel-pwa": "^3.1.1",
         "foxws/laravel-relatable": "^3.0",
         "foxws/laravel-scout-builder": "^2.2.1",
         "foxws/laravel-scout-relations": "^2.1",
