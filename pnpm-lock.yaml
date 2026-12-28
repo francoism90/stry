@@ -184,19 +184,19 @@ importers:
         version: 5.0.6(vue@3.5.48(typescript@6.0.3))
       '@inertiajs/vue3':
         specifier: ^3.12.0
-        version: 3.12.0(@laravel/echo-vue@2.6.4(pusher-js@8.6.0)(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
+        version: 3.12.0(@laravel/echo-vue@2.6.5(pusher-js@8.6.0)(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
       '@internationalized/date':
         specifier: ^3.12.4
         version: 3.12.4
       '@laravel/echo-vue':
-        specifier: ^2.6.4
-        version: 2.6.4(pusher-js@8.6.0)(vue@3.5.48(typescript@6.0.3))
+        specifier: ^2.6.5
+        version: 2.6.5(pusher-js@8.6.0)(vue@3.5.48(typescript@6.0.3))
       '@laravel/passkeys':
         specifier: ^0.4.2
         version: 0.4.2(react@19.3.1)(vue@3.5.48(typescript@6.0.3))
       '@nuxt/ui':
         specifier: ^4.13.3
-        version: 4.13.3(6c15020cf3655a1ea2d572e34bb9e613)
+        version: 4.13.3(a18e8874f3344f03f334a58ca9774b7f)
       '@vueuse/core':
         specifier: ^15.1.0
         version: 15.1.0(vue@3.5.48(typescript@6.0.3))
@@ -395,8 +395,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@laravel/echo-vue@2.6.4':
-    resolution: {integrity: sha512-ZE1wkFe4Snb8K6nmQJygOJhghFdgRGDnly+hn+N00v2+ZoCs6gY3eH5U+AyJTNC6Pql84d6TM/UT122s+EU4aQ==}
+  '@laravel/echo-vue@2.6.5':
+    resolution: {integrity: sha512-z2IFiuMbnAQNHHqk7bjATLPtkqRwgbzJc+1/ZbhrrqRc7x3oefECrhdr5fJYQ6SeCoYEoExnnyWZNZdHkvMhlQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
       pusher-js: '*'
@@ -3048,14 +3048,14 @@ snapshots:
     transitivePeerDependencies:
       - axios
 
-  '@inertiajs/vue3@3.12.0(@laravel/echo-vue@2.6.4(pusher-js@8.6.0)(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))':
+  '@inertiajs/vue3@3.12.0(@laravel/echo-vue@2.6.5(pusher-js@8.6.0)(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))':
     dependencies:
       '@inertiajs/core': 3.12.0
       es-toolkit: 1.54.0
       laravel-precognition: 2.2.0
       vue: 3.5.48(typescript@6.0.3)
     optionalDependencies:
-      '@laravel/echo-vue': 2.6.4(pusher-js@8.6.0)(vue@3.5.48(typescript@6.0.3))
+      '@laravel/echo-vue': 2.6.5(pusher-js@8.6.0)(vue@3.5.48(typescript@6.0.3))
     transitivePeerDependencies:
       - axios
 
@@ -3086,7 +3086,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@laravel/echo-vue@2.6.4(pusher-js@8.6.0)(vue@3.5.48(typescript@6.0.3))':
+  '@laravel/echo-vue@2.6.5(pusher-js@8.6.0)(vue@3.5.48(typescript@6.0.3))':
     dependencies:
       vue: 3.5.48(typescript@6.0.3)
     optionalDependencies:
@@ -3258,7 +3258,7 @@ snapshots:
       pkg-types: 2.4.0
       std-env: 4.3.0
 
-  '@nuxt/ui@4.13.3(6c15020cf3655a1ea2d572e34bb9e613)':
+  '@nuxt/ui@4.13.3(a18e8874f3344f03f334a58ca9774b7f)':
     dependencies:
       '@floating-ui/dom': 1.8.1
       '@iconify/vue': 5.0.6(vue@3.5.48(typescript@6.0.3))
@@ -3326,7 +3326,7 @@ snapshots:
       vaul-vue: 0.4.1(reka-ui@2.11.0(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
       vue-component-type-helpers: 3.4.4
     optionalDependencies:
-      '@inertiajs/vue3': 3.12.0(@laravel/echo-vue@2.6.4(pusher-js@8.6.0)(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
+      '@inertiajs/vue3': 3.12.0(@laravel/echo-vue@2.6.5(pusher-js@8.6.0)(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
       '@internationalized/date': 3.12.4
     transitivePeerDependencies:
       - '@azure/app-configuration'
