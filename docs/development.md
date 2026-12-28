@@ -129,7 +129,7 @@ Install the [PHP Debug](https://marketplace.visualstudio.com/items?itemName=xdeb
 XDEBUG_SESSION=1 php artisan test --filter=testMethodName
 ```
 
-**In the app** (`stry-dev`), Xdebug is off. Set `XDEBUG_MODE=debug` in `.env`, restart `stry-dev`, and open the checkout in VS Code on the host. Octane keeps the app running between requests, so Xdebug ignores browser extensions and `XDEBUG_TRIGGER`. Add `xdebug_break();` where you want to stop instead. Once it has connected, the breakpoints you set in the editor work too, until that worker restarts.
+**In the app** (`stry-dev`), Xdebug is off. Set `XDEBUG_MODE=debug` in `.env`, restart `stry-dev`, and open the checkout in VS Code on the host. Then add `XDEBUG_TRIGGER=1` to a URL, or use an Xdebug browser extension, to debug that request. You can also add `xdebug_break();` to the code where you want to stop.
 
 Set `XDEBUG_MODE=off` again when you're done, as Xdebug slows down every request.
 
