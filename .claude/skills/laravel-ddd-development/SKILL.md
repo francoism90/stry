@@ -129,4 +129,3 @@ Read before executing:
 ## Enums with labels
 
 - With foxws/laravel-essentials installed, generate enums with `--type=enumerable` instead of `--type=enum`: the stub implements `Foxws\Essentials\Contracts\Enumerable`, uses `Foxws\Essentials\Concerns\HasLabels`, and writes `label()` as an exhaustive `match ($this)`. Replace the `Example` case with the real cases
-

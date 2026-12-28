@@ -56,7 +56,7 @@
     },
     "require-dev": {
         "aws/aws-sdk-php": "^3.415.6",
-        "barryvdh/laravel-ide-helper": "^3.8",
+        "barryvdh/laravel-ide-helper": "^3.9",
         "fakerphp/faker": "^1.24.1",
         "larastan/larastan": "^3.16.0",
         "laravel/boost": "^2.11.2",

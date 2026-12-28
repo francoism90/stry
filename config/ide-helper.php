@@ -41,6 +41,32 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Write meta views
+    |--------------------------------------------------------------------------
+    |
+    | Set to false to leave the views out of the generated PhpStorm meta file,
+    | e.g. when another plugin already provides view name completion.
+    |
+    */
+
+    'meta_views' => true,
+
+    /*
+    |--------------------------------------------------------------------------
+    | PhpStorm meta relative config keys
+    |--------------------------------------------------------------------------
+    |
+    | Write config keys that start with the base path (e.g. the absolute path
+    | in 'filesystems.links') relative to it, with forward slashes, so the meta
+    | file is the same on every machine and OS. Set to false to keep the
+    | absolute path in those keys.
+    |
+    */
+
+    'meta_relative_config_keys' => true,
+
+    /*
+    |--------------------------------------------------------------------------
     | Fluent helpers
     |--------------------------------------------------------------------------
     |
@@ -49,6 +75,19 @@ return [
     */
 
     'include_fluent' => true,
+
+    /*
+    |--------------------------------------------------------------------------
+    | Complete stub generation
+    |--------------------------------------------------------------------------
+    |
+    | Set to true to generate complete class stubs including all methods,
+    | can also detail the classes with an array; e.g.
+    | `[\Illuminate\Http\Request::class]`
+    |
+    */
+
+    'include_complete_stubs' => false,
 
     /*
     |--------------------------------------------------------------------------
@@ -85,6 +124,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Write the model in builder return types
+    |--------------------------------------------------------------------------
+    |
+    | Set to false to write `Builder<static>` instead of `Builder<static>|Model`
+    | as return type of query methods, scopes, magic where and builder methods.
+    | Recommended when using Larastan, as the union breaks its type inference.
+    |
+    */
+
+    'write_model_in_builder_return_types' => true,
+
+    /*
+    |--------------------------------------------------------------------------
     | Write model relation count and exists properties
     |--------------------------------------------------------------------------
     |
@@ -94,7 +146,7 @@ return [
     */
 
     'write_model_relation_count_properties' => true,
-    'write_model_relation_exists_properties' => true,
+    'write_model_relation_exists_properties' => false,
 
     /*
     |--------------------------------------------------------------------------
@@ -177,6 +229,28 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Model connection resolver
+    |--------------------------------------------------------------------------
+    |
+    | A class that resolves/configures the database connection before
+    | ide-helper introspects each model's table columns. This is called
+    | before getPropertiesFromTable() so you can set the correct schema,
+    | search_path, or tenant context.
+    |
+    | The class must implement:
+    | Barryvdh\LaravelIdeHelper\Contracts\ModelConnectionResolverInterface
+    |
+    | Example use case: Stancl Tenancy with PostgreSQL schemas-per-tenant.
+    | Set this to a class that initialises a tenant context before column
+    | introspection, then reverts it after.
+    |
+    */
+
+    'model_connection_resolver' => null,
+    // 'model_connection_resolver' => App\Support\IdeHelper\TenantConnectionResolver::class,
+
+    /*
+    |--------------------------------------------------------------------------
     | Extra classes
     |--------------------------------------------------------------------------
     |
@@ -206,29 +280,29 @@ return [
     ],
 
     /*
-     |--------------------------------------------------------------------------
-     | Support for camel cased models
-     |--------------------------------------------------------------------------
-     |
-     | There are some Laravel packages (such as Eloquence) that allow for accessing
-     | Eloquent model properties via camel case, instead of snake case.
-     |
-     | Enabling this option will support these packages by saving all model
-     | properties as camel case, instead of snake case.
-     |
-     | For example, normally you would see this:
-     |
-     |  * @property \Illuminate\Support\Carbon $created_at
-     |  * @property \Illuminate\Support\Carbon $updated_at
-     |
-     | With this enabled, the properties will be this:
-     |
-     |  * @property \Illuminate\Support\Carbon $createdAt
-     |  * @property \Illuminate\Support\Carbon $updatedAt
-     |
-     | Note, it is currently an all-or-nothing option.
-     |
-     */
+    |--------------------------------------------------------------------------
+    | Support for camel cased models
+    |--------------------------------------------------------------------------
+    |
+    | There are some Laravel packages (such as Eloquence) that allow for accessing
+    | Eloquent model properties via camel case, instead of snake case.
+    |
+    | Enabling this option will support these packages by saving all model
+    | properties as camel case, instead of snake case.
+    |
+    | For example, normally you would see this:
+    |
+    |  * @property \Illuminate\Support\Carbon $created_at
+    |  * @property \Illuminate\Support\Carbon $updated_at
+    |
+    | With this enabled, the properties will be this:
+    |
+    |  * @property \Illuminate\Support\Carbon $createdAt
+    |  * @property \Illuminate\Support\Carbon $updatedAt
+    |
+    | Note, it is currently an all-or-nothing option.
+    |
+    */
     'model_camel_case_properties' => false,
 
     /*
@@ -253,7 +327,7 @@ return [
     | magic methods and properties.
     |
     */
-    'include_class_docblocks' => true,
+    'include_class_docblocks' => false,
 
     /*
     |--------------------------------------------------------------------------
@@ -326,6 +400,9 @@ return [
     | When set to true (default), this option enforces nullable Eloquent relationships.
     | However, in cases where the application logic ensures the presence of related
     | records it may be desirable to set this option to false to avoid unwanted null warnings.
+    |
+    | Polymorphic (morphTo) keys never have a foreign key constraint, so they follow
+    | the same rule.
     |
     | Default: true
     | A not null column with no foreign key constraint will have a "nullable" relationship.
