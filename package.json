@@ -21,7 +21,7 @@
         "@laravel/passkeys": "^0.4.2",
         "@nuxt/ui": "^4.13.3",
         "@vueuse/core": "^15.1.0",
-        "laravel-echo": "^2.6.4",
+        "laravel-echo": "^2.6.5",
         "pusher-js": "^8.6.0",
         "shaka-player": "^5.4.0",
         "tailwindcss": "^4.3.5",
