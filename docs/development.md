@@ -151,6 +151,7 @@ The devcontainer (see [above](#vs-code-dev-containers)) also has the `claude` an
 
 ```bash
 lpod stry-dev artisan test
+lpod stry-dev artisan test --parallel
 lpod stry-dev artisan test --filter=testMethodName
 lpod stry-dev bin pint
 lpod stry-dev bin larastan

@@ -109,4 +109,4 @@ jobs:
                   vp build
 
             - name: Execute tests
-              run: php artisan test
+              run: php artisan test --parallel
