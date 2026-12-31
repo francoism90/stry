@@ -51,7 +51,7 @@ uses(
         // Setup database
         $this->seed();
 
-        // Give each parallel worker its own disks, Redis keys and search collections
+        // Give each parallel worker its own disks and Redis keys
         if (ParallelTesting::token()) {
             setUpParallelWorker();
         }
@@ -61,19 +61,16 @@ uses(
 /**
  * The disks come from the storage settings, which the application reads when it boots. A parallel
  * worker only switches to its own database after that, so the disks are registered again. Redis
- * and Typesense are shared by all workers, whose databases give out the same ids.
+ * is shared by all workers, whose databases give out the same ids.
  */
 function setUpParallelWorker(): void
 {
     $disks = app(RegisterStorageDisks::class);
     $disks->handle();
 
-    $prefix = 'test_'.ParallelTesting::token().'_';
-
     config([
         'filesystems.fingerprint' => $disks->fingerprint(),
-        'database.redis.options.prefix' => config('database.redis.options.prefix').$prefix,
-        'scout.prefix' => config('scout.prefix').$prefix,
+        'database.redis.options.prefix' => config('database.redis.options.prefix').'test_'.ParallelTesting::token().'_',
     ]);
 
     app()->forgetInstance('redis');
