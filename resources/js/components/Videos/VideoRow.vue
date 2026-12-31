@@ -29,7 +29,7 @@ const progressFraction = computed(() => watchedFraction(props.item.progress, pro
     <ULink
       :to="show.url(item.id)"
       :aria-label="`Play ${item.title}`"
-      class="relative aspect-video w-24 shrink-0 overflow-hidden rounded-lg bg-muted sm:w-32"
+      class="relative aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-muted max-sm:hidden"
     >
       <img
         v-if="item.thumb"
