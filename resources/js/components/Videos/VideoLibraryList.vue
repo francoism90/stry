@@ -37,7 +37,7 @@ const edit = (item: Video): void => {
         :key="i"
         class="flex items-center gap-3 p-2"
       >
-        <USkeleton class="aspect-video w-24 shrink-0 rounded-lg bg-(--glass) sm:w-32" />
+        <USkeleton class="aspect-video w-32 shrink-0 rounded-lg bg-(--glass) max-sm:hidden" />
         <div class="flex flex-1 flex-col gap-2">
           <USkeleton class="h-3.5 w-1/2 rounded-sm bg-(--glass)" />
           <USkeleton class="h-3 w-1/3 rounded-sm bg-(--glass)" />
