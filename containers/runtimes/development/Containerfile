@@ -16,7 +16,7 @@ FROM docker.io/library/node:26-trixie-slim AS node
 
 # Rust release that compiles ab-av1. Pinned, as a moving tag such as
 # "latest" changes the builder's base image and rebuilds ab-av1 from scratch.
-FROM docker.io/rust:1.100-trixie AS builder
+FROM docker.io/rust:1.101-trixie AS builder
 
 ARG FFMPEG_RELEASE
 ARG FFMPEG_BUILD
